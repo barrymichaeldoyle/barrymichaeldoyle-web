@@ -30,7 +30,7 @@ const SECTIONS: LegalSection[] = [
         list: [
           'Free plan. Logging by text and voice, your dashboard and your progress are free, up to 20 messages a day. You get 5 coach replies a week for advice, plans and reviews. Questions about your health are always answered in full.',
           'Trial. New accounts get Plus for 14 days at no charge. No payment details are needed, and nothing is charged when it ends.',
-          'Plus. A subscription with no weekly limit on coach replies, training plans towards your events, meals logged from a photo and up to 60 messages a day. It is billed monthly or yearly.',
+          'Plus. A subscription with no weekly limit on coach replies, training plans towards your events, meals logged from a photo and up to 100 messages a day. It is billed monthly or yearly.',
         ],
       },
       'Apple takes payment through your App Store account. The price is shown in the app before you buy. A subscription renews at the end of each period until you cancel, and Apple charges your account within 24 hours before the period ends. Cancel at least 24 hours before then, in your App Store settings, to stop the next charge. You keep Plus until the period you paid for ends.',
