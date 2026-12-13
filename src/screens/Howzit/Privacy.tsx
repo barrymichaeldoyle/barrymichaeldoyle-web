@@ -1,0 +1,120 @@
+import { HOWZIT_OPERATOR, HOWZIT_UPDATED } from './legal';
+import { LegalPage, type LegalSection } from './LegalPage';
+
+const SECTIONS: LegalSection[] = [
+  {
+    heading: 'Who we are',
+    blocks: [
+      `Howzit: Health Coach is operated by ${HOWZIT_OPERATOR}, a company registered in South Africa. Where this policy says “we”, it means that company. We are the responsible party under the Protection of Personal Information Act (POPIA).`,
+    ],
+  },
+  {
+    heading: 'What we collect',
+    blocks: [
+      {
+        list: [
+          'Your account details. Your email address and the sign-in method you chose. Our sign-in provider, Clerk, holds these and your password. We never see your password.',
+          'What you tell us about yourself. Your name, sex, year of birth, height, weight, activity level and goal, and whether you are pregnant or breastfeeding if you choose to say. The app uses these to work out your daily targets.',
+          'What you log. The food you eat, your workouts, your weigh-ins, the events you are training for and your training plans.',
+          'Your conversation with the coach. The messages you send, the photos you attach, the replies, and the short notes the coach keeps about you, such as an allergy or a food you avoid. You can read those notes on the Profile screen.',
+          'Reminder settings and a push token. The token is an address for your phone that lets a reminder reach it.',
+          'Your plan. Whether you are on the free plan, the trial or Plus, and when a paid period ends. Apple takes the payment. We never see your card details.',
+          'Technical records. Our backend providers log the usual server data: IP address, the function requested and the time. For each coach reply we also store which AI model wrote it and what it cost us.',
+        ],
+      },
+      'Some of this is information about your health. We collect it only because you give it to us, and we use it only to coach you.',
+      'We do not collect your location. There are no analytics and no advertising trackers in Howzit. When you dictate a message, your phone turns the speech into text. The audio never reaches us.',
+    ],
+  },
+  {
+    heading: 'Why we use it',
+    blocks: [
+      {
+        list: [
+          'To run your account, keep your log and show you your progress. Our legal basis is the contract you accept by using Howzit.',
+          'To write the coach’s replies. Health information is used for this with your consent, which you give by entering it. You can withdraw that consent by deleting the information or your account.',
+          'To send the reminders you switch on.',
+          'To know which plan you are on and apply its limits.',
+          'To keep the service running and investigate abuse. Our legal basis is our legitimate interest in a working, safe service.',
+        ],
+      },
+      'We do not sell your information, and we do not use it for advertising.',
+    ],
+  },
+  {
+    heading: 'How the AI coach works',
+    blocks: [
+      'The coach is an AI model made by Anthropic. When you send a message, we send Anthropic that message, any photo attached to it, your recent conversation, your profile, your recent log and the coach’s notes about you. Anthropic returns the reply.',
+      'Anthropic processes this on our behalf. Under its commercial terms it does not use what we send to train its models. It may keep requests for a limited time to check for abuse.',
+      'No person at Howzit reads your conversation unless you ask us to for support.',
+    ],
+  },
+  {
+    heading: 'Who else processes it',
+    blocks: [
+      'We use a small number of providers. Each one handles only what its job needs.',
+      {
+        list: [
+          'Clerk, for sign-in. It holds your email address and password.',
+          'Convex, for our database and file storage. It holds everything you put in the app.',
+          'Anthropic, for the coach’s replies, as described above.',
+          'RevenueCat, for subscriptions. It receives an anonymous account identifier and your purchase records from Apple. It does not receive your name, your email address or anything you log.',
+          'Apple, for payment and for delivering notifications to your phone.',
+          'Expo, for sending push notifications. It receives your push token and the text of the notification.',
+        ],
+      },
+      'These providers store and process data in the United States and other countries outside South Africa. We use providers that commit to protecting it to a standard comparable to POPIA.',
+    ],
+  },
+  {
+    heading: 'How long we keep it',
+    blocks: [
+      'We keep your information for as long as you have an account. You can delete your account in the app at any time: open Profile and choose Delete account. That removes your profile, your log, your conversation, your photos and the coach’s notes from our database straight away, and then removes your sign-in.',
+      'Server logs held by our providers expire on their own schedules, usually within 30 days. Apple and RevenueCat keep purchase records as the law and their own policies require.',
+    ],
+  },
+  {
+    heading: 'Your rights',
+    blocks: [
+      {
+        list: [
+          'See what we hold about you. Most of it is visible in the app, and you can ask us for a copy.',
+          'Correct it. You can edit your details, targets and log in the app.',
+          'Delete it, as described above.',
+          'Object to how we use it, or withdraw your consent.',
+          'Complain to the Information Regulator of South Africa at inforegulator.org.za if you think we have handled your information wrongly. If you live in the EU or the UK, you can complain to your local data protection authority.',
+        ],
+      },
+      'We would like the chance to fix a problem first, so please write to us.',
+    ],
+  },
+  {
+    heading: 'How we protect it',
+    blocks: [
+      'Data travels over encrypted connections and is encrypted where it is stored. Every request to our backend checks who you are, and you can only read your own data. No system is perfectly secure. If a breach affects you, we will tell you and the Information Regulator as the law requires.',
+    ],
+  },
+  {
+    heading: 'Children',
+    blocks: [
+      'Howzit is for adults. Do not use it if you are under 18. We do not knowingly collect information from children, and we delete it if we learn we have.',
+    ],
+  },
+  {
+    heading: 'Changes to this policy',
+    blocks: [
+      'When we change this policy we update the date at the top. If a change affects how we use your information in a way you would not expect, we tell you in the app before it takes effect.',
+    ],
+  },
+];
+
+export function HowzitPrivacyScreen() {
+  return (
+    <LegalPage
+      title="Howzit privacy policy"
+      updated={HOWZIT_UPDATED}
+      intro="What Howzit collects, why, who processes it and how to get it deleted."
+      sections={SECTIONS}
+    />
+  );
+}

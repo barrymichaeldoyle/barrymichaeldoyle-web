@@ -101,6 +101,9 @@ const staticPages = [
   { path: '/', changefreq: 'weekly', priority: '1.0' },
   { path: '/blog/', changefreq: 'weekly', priority: '0.8' },
   { path: '/sudoku/', changefreq: 'monthly', priority: '0.6' },
+  { path: '/howzit/', changefreq: 'monthly', priority: '0.6' },
+  { path: '/howzit/privacy/', changefreq: 'yearly', priority: '0.3' },
+  { path: '/howzit/terms/', changefreq: 'yearly', priority: '0.3' },
 ];
 
 const urls = [
