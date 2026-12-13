@@ -16,7 +16,7 @@ const SECTIONS: LegalSection[] = [
           'Your account details. Your email address and the sign-in method you chose. Our sign-in provider, Clerk, holds these and your password. We never see your password.',
           'What you tell us about yourself. Your name, sex, year of birth, height, weight, activity level and goal, and whether you are pregnant or breastfeeding if you choose to say. The app uses these to work out your daily targets.',
           'What you log. The food you eat, your workouts, your weigh-ins, the events you are training for and your training plans.',
-          'Apple Health figures, only if you connect Apple Health on the Profile screen. Your active energy, steps, sleep, resting heart rate and heart rate variability for today and yesterday. Howzit reads these and never writes to Apple Health. Disconnecting deletes the figures we hold. We do not use them for advertising and do not sell them.',
+          'Apple Health data, only if you connect Apple Health, which the app offers when you set up and on the Profile screen. Your active energy, steps, sleep, resting heart rate and heart rate variability for each day, starting with the four weeks before you connect. Your workouts and weigh-ins from the same period, which are added to your log. Your height, date of birth and sex, read once on your phone to fill in the set-up questions. We store only the answers you then confirm, and we keep your year of birth, not the date. Howzit reads these and never writes to Apple Health. Disconnecting deletes the daily figures we hold. Workouts and weigh-ins already added to your log stay there until you remove them or delete your account. We do not use any of this for advertising and do not sell it.',
           'Your conversation with the coach. The messages you send, the photos you attach, the replies, and the short notes the coach keeps about you, such as an allergy or a food you avoid. You can read those notes on the Profile screen.',
           'Reminder settings and a push token. The token is an address for your phone that lets a reminder reach it.',
           'Your plan. Whether you are on the free plan, the trial or Plus, and when a paid period ends. Apple takes the payment. We never see your card details.',
@@ -46,7 +46,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'How the AI coach works',
     blocks: [
-      'The coach is an AI model made by Anthropic. When you send a message, we send Anthropic that message, any photo attached to it, your recent conversation, your profile, your recent log, your Apple Health figures if you have connected them and the coach’s notes about you. Anthropic returns the reply.',
+      'The coach is an AI model made by Anthropic. When you send a message, we send Anthropic that message, any photo attached to it, your recent conversation, your profile, your recent log, your Apple Health figures and imported workouts and weigh-ins if you have connected it and the coach’s notes about you. Anthropic returns the reply.',
       'Anthropic processes this on our behalf. Under its commercial terms it does not use what we send to train its models. It may keep requests for a limited time to check for abuse.',
       'No person at Howzit reads your conversation unless you ask us to for support.',
     ],

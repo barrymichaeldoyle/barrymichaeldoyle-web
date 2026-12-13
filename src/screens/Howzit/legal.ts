@@ -7,7 +7,7 @@ export const HOWZIT_OPERATOR =
 
 export const HOWZIT_CONTACT_EMAIL = 'barry@barrymichaeldoyle.com';
 
-export const HOWZIT_UPDATED = '13 December 2026';
+export const HOWZIT_UPDATED = '14 December 2026';
 
 export const APPLE_EULA_URL =
   'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';
