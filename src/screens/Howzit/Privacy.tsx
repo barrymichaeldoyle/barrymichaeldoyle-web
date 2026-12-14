@@ -49,6 +49,8 @@ const SECTIONS: LegalSection[] = [
       'The coach is an AI model made by Anthropic. When you send a message, we send Anthropic that message, any photo attached to it, your recent conversation, your profile, your recent log, your Apple Health figures and imported workouts and weigh-ins if you have connected it and the coach’s notes about you. Anthropic returns the reply.',
       'Anthropic processes this on our behalf. Under its commercial terms it does not use what we send to train its models. It may keep requests for a limited time to check for abuse.',
       'No person at Howzit reads your conversation unless you ask us to for support.',
+      'What the AI decides. The coach writes its replies, estimates the energy and protein in food you describe or photograph, logs what you tell it to log, and suggests training and meal plans. Your daily targets come from a fixed formula in our code. The coach changes them only when you ask it to, and our code refuses targets below safe limits. Estimates can be wrong, and every one can be changed or removed in the app. The coach gives general fitness and nutrition guidance. It does not diagnose, treat or replace a doctor.',
+      'You choose what it sees. Device data reaches the coach only after you connect a source, and disconnecting stops it at once. Deleting a log entry, a coach note or your account removes it from what the coach is sent.',
     ],
   },
   {
