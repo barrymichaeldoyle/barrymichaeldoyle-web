@@ -1,4 +1,9 @@
-import { APPLE_EULA_URL, HOWZIT_OPERATOR, HOWZIT_UPDATED } from './legal';
+import {
+  APPLE_EULA_URL,
+  HOWZIT_CONTACT_EMAIL,
+  HOWZIT_OPERATOR,
+  HOWZIT_UPDATED,
+} from './legal';
 import { LegalPage, type LegalSection } from './LegalPage';
 
 const SECTIONS: LegalSection[] = [
@@ -55,6 +60,18 @@ const SECTIONS: LegalSection[] = [
         ],
       },
       'We may suspend an account that breaks these rules.',
+    ],
+  },
+  {
+    heading: 'Garmin',
+    blocks: [
+      'If you connect Garmin Connect, your use of it stays under Garmin’s own terms. Howzit is not made, sponsored or endorsed by Garmin, and Garmin is not responsible for Howzit, for the coach’s advice or for any support. Garmin data reaches Howzit as Garmin provides it, without any promise from Garmin or from us that it is complete or accurate. Garmin may change or end that access, and we may then have to stop offering the connection.',
+    ],
+  },
+  {
+    heading: 'Reporting misuse',
+    blocks: [
+      `If you see Howzit being misused, or someone else’s data in your account, write to ${HOWZIT_CONTACT_EMAIL}. We look into every report.`,
     ],
   },
   {
