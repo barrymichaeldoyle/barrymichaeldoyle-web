@@ -9,7 +9,11 @@ export function HeroSection() {
         <h1 className="text-cyan-400 [text-shadow:0_0_16px_rgba(34,211,238,0.6)]">
           Barry Michael Doyle
         </h1>
-        <h2 className="flex flex-1 justify-end gap-2 text-end text-cyan-400 [text-shadow:0_0_12px_rgba(34,211,238,0.6)]">
+        {/*
+          Deliberately not a heading: it's a decorative restatement of the h1,
+          so it stays out of the document outline.
+        */}
+        <p className="flex flex-1 justify-end gap-2 text-end text-2xl leading-6 font-semibold text-cyan-400 [text-shadow:0_0_12px_rgba(34,211,238,0.6)] md:text-[2rem] md:leading-10 lg:text-[2.25rem] lg:leading-12">
           <LazyRotatingText
             texts={TITLES.map((title) => title.replaceAll(' Engineer', ''))}
             staggerFrom="last"
@@ -18,7 +22,7 @@ export function HeroSection() {
             rotationInterval={2500}
           />{' '}
           Engineer
-        </h2>
+        </p>
         <div className="flex w-full justify-end">
           <DevElement className="color-white w-129 max-w-full" />
         </div>

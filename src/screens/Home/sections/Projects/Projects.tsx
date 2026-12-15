@@ -54,17 +54,21 @@ export function ProjectsSection() {
               <p className="text-sm text-muted-foreground">
                 {project.description}
               </p>
-              <div className="flex flex-wrap gap-2">
+              <ul
+                aria-label={`${project.name} tags`}
+                className="flex list-none flex-wrap gap-2 p-0"
+              >
                 {project.tags.map((tag) => (
-                  <Badge
-                    key={tag}
-                    variant="secondary"
-                    className="bg-cyan-400/90 text-xs text-black"
-                  >
-                    {tag}
-                  </Badge>
+                  <li key={tag}>
+                    <Badge
+                      variant="secondary"
+                      className="bg-cyan-400/90 text-xs text-black"
+                    >
+                      {tag}
+                    </Badge>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </CardContent>
           </Card>
         ))}

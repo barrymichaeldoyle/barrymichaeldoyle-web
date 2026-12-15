@@ -123,3 +123,28 @@ export function articleJsonLd(post: BlogPostMeta) {
     },
   };
 }
+
+export function serviceJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    '@id': `${SITE_URL}/work-with-me/#service`,
+    name: 'Weekend software projects',
+    serviceType: 'Web and mobile development',
+    description:
+      'Small, well-scoped web and mobile projects built on weekends: landing pages, event apps, wedding sites, registries, QR menus and small internal tools. Fixed scope, fixed price, fixed end date.',
+    url: `${SITE_URL}/work-with-me/`,
+    provider: {
+      '@id': `${SITE_URL}/#person`,
+    },
+    areaServed: {
+      '@type': 'Place',
+      name: 'Worldwide, remote',
+    },
+    audience: {
+      '@type': 'Audience',
+      audienceType:
+        'Small businesses, event organisers and individuals needing a small, well-scoped build',
+    },
+  };
+}

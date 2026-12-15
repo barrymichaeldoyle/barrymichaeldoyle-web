@@ -13,7 +13,11 @@ export function canonicalRedirectUrl(requestUrl: string): URL | undefined {
     return undefined;
   }
 
-  url.hostname = canonicalHostname;
+  // Only ever rewrite the host for the www variant. Rewriting it unconditionally
+  // sent local requests off to the production domain.
+  if (isWww) {
+    url.hostname = canonicalHostname;
+  }
   if (needsTrailingSlash) {
     url.pathname = `${url.pathname}/`;
   }

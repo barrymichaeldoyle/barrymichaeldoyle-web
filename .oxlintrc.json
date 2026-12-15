@@ -126,6 +126,12 @@
   },
   "overrides": [
     {
+      "files": ["src/server.ts", "src/features/**/submit.ts"],
+      "rules": {
+        "no-console": "off"
+      }
+    },
+    {
       "files": [
         "**/*.spec.{ts,tsx}",
         "**/*.test.{ts,tsx}",

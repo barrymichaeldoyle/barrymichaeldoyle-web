@@ -17,6 +17,11 @@
   "assets": {
     "run_worker_first": [
       "/*",
+      // Vite's own dev URLs. The worker must not see these, or the router's
+      // trailing-slash redirect breaks every module and stylesheet in dev.
+      "!/@*",
+      "!/src/*",
+      "!/node_modules/*",
       "!/assets/*",
       "!/*.png",
       "!/*.webp",

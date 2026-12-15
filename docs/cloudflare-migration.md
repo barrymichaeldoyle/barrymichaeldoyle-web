@@ -67,7 +67,7 @@ nitro({
   preset: 'cloudflare_module',
   compatibilityDate: '2024-09-19',
   cloudflare: { deployConfig: true, nodeCompat: true },
-})
+});
 ```
 
 Leave the `tanstackStart()` prerender block alone. It is doing the heavy
@@ -138,12 +138,12 @@ Five MX records on `@`, all Google Workspace:
 
 Four TXT records:
 
-| Name                | Value                                   |
-| ------------------- | --------------------------------------- |
-| `@`                 | `v=spf1 include:_spf.google.com ~all`   |
-| `@`                 | the OpenAI verification value below     |
-| `_dmarc`            | `v=DMARC1; p=none;`                     |
-| `google._domainkey` | the DKIM value you captured             |
+| Name                | Value                                 |
+| ------------------- | ------------------------------------- |
+| `@`                 | `v=spf1 include:_spf.google.com ~all` |
+| `@`                 | the OpenAI verification value below   |
+| `_dmarc`            | `v=DMARC1; p=none;`                   |
+| `google._domainkey` | the DKIM value you captured           |
 
 The OpenAI domain verification value, which is one line:
 

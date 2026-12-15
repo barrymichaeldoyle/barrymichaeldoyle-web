@@ -398,7 +398,7 @@ const ProfileCardComponent = ({
           </div>
           <div className="pc-content">
             <div className="pc-details">
-              <h3>{name}</h3>
+              <p className="pc-name">{name}</p>
               <p>{title}</p>
             </div>
           </div>

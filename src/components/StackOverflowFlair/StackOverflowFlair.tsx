@@ -15,6 +15,7 @@ export function StackOverflowFlair() {
         rel="noopener noreferrer"
         className="inline-flex items-center gap-1.5 text-sm"
         title={`${data.displayName} on Stack Overflow - ${data.reputation.toLocaleString()} reputation`}
+        aria-label={`${data.displayName} on Stack Overflow: ${data.reputation.toLocaleString()} reputation, ${data.badgeCounts.gold} gold, ${data.badgeCounts.silver} silver and ${data.badgeCounts.bronze} bronze badges`}
       >
         <StackOverflow className="h-4 w-4" />
 
@@ -39,7 +40,9 @@ function BadgeCount({ count, color }: { count: number; color: string }) {
 
   return (
     <span className="flex items-center gap-0.5">
-      <span style={{ color }}>●</span>
+      <span aria-hidden="true" style={{ color }}>
+        ●
+      </span>
       {count}
     </span>
   );

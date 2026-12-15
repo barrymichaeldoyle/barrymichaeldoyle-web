@@ -447,7 +447,7 @@
   border-radius: 25px;
 }
 
-.pc-details h3 {
+.pc-details .pc-name {
   font-weight: 600;
   margin: 0;
   font-size: 2rem;
@@ -507,7 +507,7 @@
     max-width: 350px;
   }
 
-  .pc-details h3 {
+  .pc-details .pc-name {
     font-size: 1.5rem;
     line-height: 2rem;
   }

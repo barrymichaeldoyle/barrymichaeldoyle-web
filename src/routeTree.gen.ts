@@ -11,7 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BlogRouteImport } from './routes/blog'
+import { Route as CvRouteImport } from './routes/cv'
 import { Route as SudokuRouteImport } from './routes/sudoku'
+import { Route as WorkWithMeRouteImport } from './routes/work-with-me'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as HowzitIndexRouteImport } from './routes/howzit.index'
@@ -28,9 +30,19 @@ const BlogRoute = BlogRouteImport.update({
   path: '/blog',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CvRoute = CvRouteImport.update({
+  id: '/cv',
+  path: '/cv',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SudokuRoute = SudokuRouteImport.update({
   id: '/sudoku',
   path: '/sudoku',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkWithMeRoute = WorkWithMeRouteImport.update({
+  id: '/work-with-me',
+  path: '/work-with-me',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -62,7 +74,9 @@ const HowzitTermsRoute = HowzitTermsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/cv': typeof CvRoute
   '/sudoku': typeof SudokuRoute
+  '/work-with-me': typeof WorkWithMeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/howzit/privacy': typeof HowzitPrivacyRoute
   '/howzit/terms': typeof HowzitTermsRoute
@@ -71,7 +85,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cv': typeof CvRoute
   '/sudoku': typeof SudokuRoute
+  '/work-with-me': typeof WorkWithMeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/howzit/privacy': typeof HowzitPrivacyRoute
   '/howzit/terms': typeof HowzitTermsRoute
@@ -82,7 +98,9 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/blog': typeof BlogRouteWithChildren
+  '/cv': typeof CvRoute
   '/sudoku': typeof SudokuRoute
+  '/work-with-me': typeof WorkWithMeRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/howzit/privacy': typeof HowzitPrivacyRoute
   '/howzit/terms': typeof HowzitTermsRoute
@@ -94,7 +112,9 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/blog'
+    | '/cv'
     | '/sudoku'
+    | '/work-with-me'
     | '/blog/$slug'
     | '/howzit/privacy'
     | '/howzit/terms'
@@ -103,7 +123,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cv'
     | '/sudoku'
+    | '/work-with-me'
     | '/blog/$slug'
     | '/howzit/privacy'
     | '/howzit/terms'
@@ -113,7 +135,9 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/blog'
+    | '/cv'
     | '/sudoku'
+    | '/work-with-me'
     | '/blog/$slug'
     | '/howzit/privacy'
     | '/howzit/terms'
@@ -124,7 +148,9 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BlogRoute: typeof BlogRouteWithChildren
+  CvRoute: typeof CvRoute
   SudokuRoute: typeof SudokuRoute
+  WorkWithMeRoute: typeof WorkWithMeRoute
   HowzitPrivacyRoute: typeof HowzitPrivacyRoute
   HowzitTermsRoute: typeof HowzitTermsRoute
   HowzitIndexRoute: typeof HowzitIndexRoute
@@ -146,11 +172,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cv': {
+      id: '/cv'
+      path: '/cv'
+      fullPath: '/cv'
+      preLoaderRoute: typeof CvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sudoku': {
       id: '/sudoku'
       path: '/sudoku'
       fullPath: '/sudoku'
       preLoaderRoute: typeof SudokuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work-with-me': {
+      id: '/work-with-me'
+      path: '/work-with-me'
+      fullPath: '/work-with-me'
+      preLoaderRoute: typeof WorkWithMeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -206,7 +246,9 @@ const BlogRouteWithChildren = BlogRoute._addFileChildren(BlogRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BlogRoute: BlogRouteWithChildren,
+  CvRoute: CvRoute,
   SudokuRoute: SudokuRoute,
+  WorkWithMeRoute: WorkWithMeRoute,
   HowzitPrivacyRoute: HowzitPrivacyRoute,
   HowzitTermsRoute: HowzitTermsRoute,
   HowzitIndexRoute: HowzitIndexRoute,

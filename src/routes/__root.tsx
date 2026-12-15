@@ -10,7 +10,7 @@ import { Footer } from '~/components/layout/Footer';
 import { Header } from '~/components/layout/Header';
 import { LazyAurora } from '~/components/lazy/LazyAurora';
 import { NotFound } from '~/components/NotFound';
-import { OG_IMAGE, SITE_URL, TITLES } from '~/constants';
+import { OG_IMAGE, SITE_URL } from '~/constants';
 import { seo } from '~/lib/seo';
 import appCss from '~/styles/app.css?url';
 
@@ -21,8 +21,9 @@ export const Route = createRootRoute({
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
       { name: 'theme-color', content: '#060010' },
       ...seo({
-        title: 'Barry Michael Doyle - Staff Engineer',
-        description: `Barry Michael Doyle - ${TITLES.join(' | ')}`,
+        title: 'Barry Michael Doyle - Staff Engineer & Side Project Builder',
+        description:
+          'Software engineer in Cape Town with 13+ years across fintech, healthcare and crypto. I build products for fun, and take on small, well-scoped weekend projects.',
         image: OG_IMAGE,
         url: SITE_URL,
       }),
@@ -30,7 +31,6 @@ export const Route = createRootRoute({
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-      { rel: 'preload', href: '/barry.webp', as: 'image', type: 'image/webp' },
       {
         rel: 'alternate',
         type: 'application/rss+xml',
@@ -72,7 +72,7 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         </main>
         <Footer />
         <Scripts />
-        <div className="absolute -z-1 h-[50vh] w-full bg-background">
+        <div className="absolute -z-1 h-[50vh] w-full bg-background print:hidden">
           <LazyAurora speed={0.5} amplitude={1} />
         </div>
       </body>

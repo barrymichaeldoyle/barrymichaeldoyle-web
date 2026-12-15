@@ -11,6 +11,12 @@ const blogPages = Object.keys(blogPostsMeta).map((slug) => ({
 }));
 
 export default defineConfig({
+  // Cloudflare Workers pin `Date` to the Unix epoch while module top-level code
+  // runs, so anything derived from the current year at import time prerenders as
+  // 1970. Bake the build year in instead.
+  define: {
+    __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()),
+  },
   resolve: {
     tsconfigPaths: true,
   },
@@ -40,6 +46,8 @@ export default defineConfig({
       pages: [
         { path: '/' },
         { path: '/blog' },
+        { path: '/cv' },
+        { path: '/work-with-me' },
         { path: '/sudoku' },
         { path: '/howzit' },
         { path: '/howzit/privacy' },

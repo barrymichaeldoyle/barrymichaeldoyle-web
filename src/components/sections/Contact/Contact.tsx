@@ -33,20 +33,17 @@ export function ContactSection({ hideLink }: ContactSectionProps) {
         </LinkWrapper>
 
         <p>
-          I&apos;m always open to discussing new opportunities, interesting
-          projects, or ways to collaborate.
-        </p>
-        <br />
-        <p>
-          Reach out via email or connect with me on{' '}
-          <a href={links.linkedin} target="_blank" rel="noopener noreferrer">
-            LinkedIn
-          </a>{' '}
-          or{' '}
+          Want to chat about dev tools, F1, or a weekend project idea? Reach out
+          on{' '}
           <a href={links.twitter} target="_blank" rel="noopener noreferrer">
             X
-          </a>
-          .
+          </a>{' '}
+          or by email.
+        </p>
+        <br />
+        <p className="text-sm text-muted-foreground">
+          I&apos;m happily employed full time and not looking for roles, but
+          I&apos;m always up for a good conversation.
         </p>
         <div className="flex flex-row items-center justify-center gap-4 pt-4 sm:flex-row">
           <Button variant="neon" size="lg" className="w-fit" asChild>

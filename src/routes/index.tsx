@@ -7,7 +7,11 @@ import { HomeScreen } from '~/screens/Home/Home';
 
 export const Route = createFileRoute('/')({
   head: () => ({
-    links: [canonicalLink(`${SITE_URL}/`)],
+    links: [
+      canonicalLink(`${SITE_URL}/`),
+      // Only the homepage renders the ProfileCard that uses this image.
+      { rel: 'preload', href: '/barry.webp', as: 'image', type: 'image/webp' },
+    ],
   }),
   component: Home,
 });

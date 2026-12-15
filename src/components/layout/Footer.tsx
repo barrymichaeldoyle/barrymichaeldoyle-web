@@ -2,21 +2,21 @@ import { Link } from '@tanstack/react-router';
 import { Code2, MapPin } from 'lucide-react';
 import { LazyParticles } from '~/components/lazy/LazyParticles';
 import { StackOverflowFlair } from '~/components/StackOverflowFlair/StackOverflowFlair';
-import { links, TITLES, YEARS_EXPERIENCE } from '~/constants';
+import { CURRENT_YEAR, links, TITLES, YEARS_EXPERIENCE } from '~/constants';
 
 import { SocialButtons } from '../socials/SocialButtons';
 
 export function Footer() {
   return (
-    <footer className="relative bg-background-secondary">
+    <footer className="relative bg-background-secondary print:hidden">
       <div className="relative z-10 w-full px-4 pt-12 pb-4 sm:px-8">
         {/* Main Footer Content */}
         <div className="mb-8 grid grid-cols-1 items-start gap-8 md:grid-cols-4">
           {/* Professional Info */}
           <div className="text-center md:text-left">
-            <h3 className="mb-3 text-lg font-semibold text-foreground">
+            <p className="mb-3 text-lg font-semibold text-foreground">
               Barry Michael Doyle
-            </h3>
+            </p>
             <div className="space-y-2 text-sm text-muted-foreground">
               <div className="flex items-center justify-center gap-2 md:justify-start">
                 <MapPin className="h-4 w-4 flex-shrink-0" />
@@ -28,15 +28,21 @@ export function Footer() {
 
           {/* Navigation Links */}
           <div className="text-center md:text-left">
-            <h4 className="mb-3 text-sm font-semibold text-foreground">
+            <h2 className="mb-3 text-sm font-semibold text-foreground">
               Navigation
-            </h4>
+            </h2>
             <div className="space-y-2 text-sm">
               <Link to="/" className="link block">
                 Home
               </Link>
+              <Link to="/work-with-me/" className="link block">
+                Work With Me
+              </Link>
               <Link to="/blog/" className="link block">
                 Blog
+              </Link>
+              <Link to="/cv/" className="link block">
+                CV
               </Link>
             </div>
           </div>
@@ -51,9 +57,9 @@ export function Footer() {
 
           {/* Professional Titles */}
           <div className="text-center md:text-right">
-            <h4 className="mb-3 text-sm font-semibold text-foreground">
+            <h2 className="mb-3 text-sm font-semibold text-foreground">
               Professional Roles
-            </h4>
+            </h2>
             <div className="space-y-1 text-sm text-muted-foreground">
               {TITLES.map((title) => (
                 <em
@@ -86,8 +92,7 @@ export function Footer() {
             {/* Copyright */}
             <div className="text-center text-sm text-muted-foreground">
               <p>
-                &copy; {new Date().getFullYear()} Barry Michael Doyle. All
-                rights reserved.
+                &copy; {CURRENT_YEAR} Barry Michael Doyle. All rights reserved.
               </p>
             </div>
           </div>

@@ -1,5 +1,5 @@
 import { Link, useLocation } from '@tanstack/react-router';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { sections } from '~/constants';
 import { cn } from '~/lib/utils';
 
@@ -9,22 +9,36 @@ export function Header() {
   const { pathname, hash } = useLocation();
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    // The image usually finishes loading before hydration attaches onLoad, so
+    // without this the placeholder pulses forever and the logo never appears.
+    const image = imageRef.current;
+    if (!image?.complete) {
+      return;
+    }
+
+    if (image.naturalWidth > 0) {
+      setImageLoaded(true);
+    } else {
+      setImageError(true);
+    }
+  }, []);
 
   const hideLogo = pathname === '/';
   const showLogo = !hideLogo;
   const isAbout = hash === sections.about;
-  const isExperience = hash === sections.experience;
   const isProjects = hash === sections.projects;
   const isContact = hash === sections.contact;
-  const isHome =
-    pathname === '/' && !isAbout && !isExperience && !isProjects && !isContact;
+  const isHome = pathname === '/' && !isAbout && !isProjects && !isContact;
 
   const hideHashSections = showLogo;
 
   return (
     <header
       className={cn(
-        'fixed top-0 right-0 left-0 z-50 flex p-2',
+        'fixed top-0 right-0 left-0 z-50 flex p-2 print:hidden',
         hideLogo && 'justify-end'
       )}
     >
@@ -56,6 +70,7 @@ export function Header() {
               <picture>
                 <source srcSet="/profile.webp" type="image/webp" />
                 <img
+                  ref={imageRef}
                   src="/profile.png"
                   alt="Barry Michael Doyle"
                   fetchPriority="high"
@@ -92,18 +107,6 @@ export function Header() {
             About
           </NavLink>
           <NavLink
-            active={isExperience}
-            to={
-              pathname === '/'
-                ? `#${sections.experience}`
-                : `/#${sections.experience}`
-            }
-            hideOnSm={hideHashSections}
-            hideOnXs
-          >
-            Experience
-          </NavLink>
-          <NavLink
             active={isProjects}
             to={
               pathname === '/'
@@ -127,8 +130,18 @@ export function Header() {
           >
             Contact
           </NavLink>
+          <NavLink
+            active={pathname.startsWith('/work-with-me')}
+            to="/work-with-me/"
+            hideOnXs
+          >
+            Work With Me
+          </NavLink>
           <NavLink active={pathname.includes('/blog')} to="/blog/">
             Blog
+          </NavLink>
+          <NavLink active={pathname.startsWith('/cv')} to="/cv/">
+            CV
           </NavLink>
         </nav>
       </div>

@@ -172,6 +172,32 @@
     filter: brightness(1.2);
   }
 
+  /* Print styles - used by the "Download PDF" button on /cv */
+  @media print {
+    html,
+    body {
+      background: #fff !important;
+      color: #000 !important;
+      min-height: 0;
+    }
+
+    body * {
+      color: #000 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      text-shadow: none !important;
+    }
+
+    main {
+      padding-top: 0 !important;
+      max-width: none !important;
+    }
+
+    a {
+      text-decoration: underline;
+    }
+  }
+
   /* Syntax highlighting styles - GitHub-like theme */
   .hljs {
     color: #c9d1d9;

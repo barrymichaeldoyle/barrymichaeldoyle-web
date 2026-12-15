@@ -9,7 +9,15 @@ export const SITE_URL = 'https://barrymichaeldoyle.com';
 export const OG_IMAGE = `${SITE_URL}/og.webp`;
 export const SUDOKU_OG_IMAGE = `${SITE_URL}/sudoku-og.png`;
 
-export const YEARS_EXPERIENCE = new Date().getFullYear() - 2013;
+const CAREER_START_YEAR = 2013;
+
+/**
+ * `new Date()` returns the Unix epoch while module top-level code runs on
+ * Cloudflare Workers, so this is derived from the build year instead.
+ */
+export const CURRENT_YEAR = __BUILD_YEAR__;
+
+export const YEARS_EXPERIENCE = CURRENT_YEAR - CAREER_START_YEAR;
 
 export const links: Record<string, string> = {
   github: 'https://github.com/barrymichaeldoyle',
@@ -31,7 +39,6 @@ export const links: Record<string, string> = {
 
 export const sections = {
   about: 'about',
-  experience: 'experience',
   projects: 'projects',
   contact: 'contact',
 };
