@@ -2,7 +2,7 @@ import {
   APPLE_EULA_URL,
   HOWZIT_CONTACT_EMAIL,
   HOWZIT_OPERATOR,
-  HOWZIT_UPDATED,
+  HOWZIT_TERMS_UPDATED,
 } from './legal';
 import { LegalPage, type LegalSection } from './LegalPage';
 
@@ -111,7 +111,7 @@ export function HowzitTermsScreen() {
   return (
     <LegalPage
       title="Howzit terms of use"
-      updated={HOWZIT_UPDATED}
+      updated={HOWZIT_TERMS_UPDATED}
       intro="The agreement between you and us when you use Howzit."
       sections={SECTIONS}
     />

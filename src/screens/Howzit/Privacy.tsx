@@ -1,4 +1,4 @@
-import { HOWZIT_OPERATOR, HOWZIT_UPDATED } from './legal';
+import { HOWZIT_OPERATOR, HOWZIT_PRIVACY_UPDATED } from './legal';
 import { LegalPage, type LegalSection } from './LegalPage';
 
 const SECTIONS: LegalSection[] = [
@@ -33,7 +33,7 @@ const SECTIONS: LegalSection[] = [
           'Reminder settings and a push token. The token is an address for your phone that lets a reminder reach it.',
           'Your plan. Whether you are on the free plan, the trial or Plus, and when a paid period ends. Apple takes the payment. We never see your card details.',
           'Technical records. Our backend providers log the usual server data: IP address, the function requested and the time. For each coach reply we also store which AI model wrote it and what it cost us.',
-          'Crash reports. If the app crashes or hits an error, it sends a report with the error, where in the app it happened, the app version and your phone’s model and iOS version. A report holds nothing you typed, logged or photographed, and it is not tied to your account.',
+          'Crash reports. If the app crashes or hits an error, it sends a report with the error, where in the app it happened, the app version and your phone’s model and system version (iOS or Android). A report holds nothing you typed, logged or photographed, and it is not tied to your account.',
         ],
       },
       'Some of this is information about your health. We collect it only because you give it to us, and we use it only to coach you.',
@@ -87,7 +87,7 @@ const SECTIONS: LegalSection[] = [
           'Anthropic, for the coach’s replies, as described above.',
           'Resend, which emails us the coach’s weekly reports and the feedback you send from the app. It receives the text of those reports, and your feedback with the details listed above.',
           'RevenueCat, for subscriptions. It receives an anonymous account identifier and your purchase records from Apple. It does not receive your name, your email address or anything you log.',
-          'Apple, for payment and for delivering notifications to your phone.',
+          'Apple, for payment and for delivering notifications to an iPhone. On Android, Google Play provides the app. Plus cannot be bought there yet, and reminders are set on the phone itself.',
           'Garmin, only if you connect it. Garmin sends us the data you chose to share, we send Garmin a planned workout when you ask us to, and we tell Garmin when you disconnect or delete your account. Garmin’s own privacy policy covers what it holds about you.',
           'Expo, for sending push notifications. It receives your push token and the text of the notification.',
           'Sentry, for crash reports, as described above.',
@@ -142,7 +142,7 @@ export function HowzitPrivacyScreen() {
   return (
     <LegalPage
       title="Howzit privacy policy"
-      updated={HOWZIT_UPDATED}
+      updated={HOWZIT_PRIVACY_UPDATED}
       intro="What Howzit collects, why, who processes it and how to get it deleted."
       sections={SECTIONS}
     />
