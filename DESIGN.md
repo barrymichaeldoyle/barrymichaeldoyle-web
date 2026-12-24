@@ -58,7 +58,7 @@ product before changing one.
 - Hover and focus change colour, and a button also glows in its own colour.
   Nothing lifts or grows.
 - Links are never underlined. A main action is a filled button, a secondary
-  link is plain text that brightens on hover (a link to code carries the
-  GitHub logo), a link in running text takes the accent colour, and
+  link is set in the section's accent and fills in with it on hover (a link to
+  code carries the GitHub logo), a link in running text takes the accent colour, and
   social links are icons.
 - Fonts are self-hosted through `@fontsource` packages.

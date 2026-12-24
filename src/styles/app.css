@@ -71,19 +71,25 @@ ul {
   position: relative;
   z-index: 2;
 }
-/* A secondary link has no frame. It brightens on hover. */
+/* A secondary link is set in its section's accent. On hover a block of that
+   accent fills in behind it and the label takes the section's ground. */
 .facts a:not(.go) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 0;
-  font-weight: 500;
-  opacity: 0.78;
-  transition: opacity 0.18s ease-out;
+  padding: 8px 12px;
+  margin: 0 -12px;
+  border-radius: 8px;
+  color: var(--link, var(--accent, currentColor));
+  font-weight: 600;
+  transition:
+    background-color 0.18s ease-out,
+    color 0.18s ease-out;
 }
 .facts a:not(.go):hover,
 .facts a:not(.go):focus-visible {
-  opacity: 1;
+  background: var(--link, var(--accent, currentColor));
+  color: var(--link-ink, #fff);
 }
 .facts .src svg {
   width: 18px;
@@ -310,6 +316,7 @@ ul {
 /* ---------- Grand Prix Picks ---------- */
 .gpp {
   --accent: #101113;
+  --link-ink: #d4ff3f;
   background: #d4ff3f;
   color: #101113;
   font-family: 'Archivo Variable', sans-serif;
@@ -445,6 +452,7 @@ ul {
 /* ---------- Howzit ---------- */
 .howzit {
   --accent: #ff7a2e;
+  --link-ink: #000;
   background: #000;
   color: #fff;
   font-family: -apple-system, 'SF Pro Display', system-ui, sans-serif;
@@ -549,6 +557,7 @@ ul {
 /* ---------- Offline Sudoku ---------- */
 .sudoku {
   --accent: #103624;
+  --link-ink: #ffe68e;
   background: #ffe68e;
   color: #103624;
   font-family: -apple-system, system-ui, sans-serif;
@@ -596,6 +605,7 @@ ul {
 /* ---------- Report Buddy ---------- */
 .rb {
   --accent: #0369a1;
+  --link-ink: #fff;
   background: linear-gradient(160deg, #f0f9ff, #fff 45%, #dbeafe);
   color: #0f172a;
   font-family: 'Noto Sans Variable', sans-serif;
@@ -688,6 +698,7 @@ ul {
 /* ---------- Dispatchlet ---------- */
 .disp {
   --accent: #5cc9a8;
+  --link-ink: #121614;
   background: #121614;
   color: #ecefec;
   font-family: 'Schibsted Grotesk Variable', sans-serif;
@@ -743,6 +754,7 @@ ul {
 /* ---------- Mealy ---------- */
 .mealy {
   --accent: #c8442c;
+  --link-ink: #fff;
   background: #faf7f0;
   color: #262115;
   font-family: 'Inter Variable', sans-serif;
@@ -807,6 +819,8 @@ ul {
 /* ---------- TRMNL plugins ---------- */
 .tp {
   --accent: #f8654b;
+  --link-ink: #fff;
+  --link: #c9432c;
   background: #f2efe9;
   color: #3d3d3e;
   font-family: 'Inter Variable', system-ui, sans-serif;
@@ -909,6 +923,7 @@ ul {
 /* ---------- TRMNL Games ---------- */
 .trmnl {
   --accent: #ffd166;
+  --link-ink: #15122b;
   background: #15122b;
   color: #f4f1ff;
   font-family: system-ui, sans-serif;
@@ -987,6 +1002,7 @@ ul {
 /* ---------- Patch Pulse ---------- */
 .pp {
   --accent: #25ed9c;
+  --link-ink: #04140d;
   background: #020403;
   color: #d8f9ea;
   font-family: 'Inter Variable', system-ui, sans-serif;
@@ -1093,6 +1109,7 @@ ul {
 /* ---------- Flint: not Barry's project, so it is pinned rather than ranked ---------- */
 .flint {
   --accent: #f58a3a;
+  --link-ink: #2a1304;
   background: #0b1628;
   color: #fbf4e6;
   font-family:
