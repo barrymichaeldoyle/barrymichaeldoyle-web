@@ -181,34 +181,26 @@ ul {
   );
 }
 .hero .face {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  height: min(94svh, 62vw);
-  width: auto;
-  max-width: none;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 42%),
-    linear-gradient(to bottom, transparent 0, #000 16%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 42%),
-    linear-gradient(to bottom, transparent 0, #000 16%);
-  mask-composite: intersect;
+  display: block;
+  width: clamp(104px, 11vw, 152px);
+  margin-bottom: clamp(24px, 4vh, 40px);
+  border-radius: 50%;
+  border: 3px solid #f2f7fa;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    0 18px 36px -10px rgba(0, 0, 0, 0.55);
 }
 .hero .who {
   position: relative;
   z-index: 2;
-  max-width: min(56vw, 760px);
 }
 .hero h1 {
-  font-size: clamp(3rem, 8.2vw, 7.6rem);
+  /* Sized so the full name fills one line across the page. */
+  font-size: min(10.4vw, 12rem);
   line-height: 0.86;
+  white-space: nowrap;
   font-weight: 800;
   letter-spacing: -0.04em;
-}
-.hero h1 span {
-  display: block;
 }
 .hero .bio {
   margin-top: clamp(20px, 3.4vh, 36px);
@@ -255,29 +247,12 @@ ul {
   .hero {
     height: auto;
     min-height: 100svh;
-    padding-top: min(96vw, 60svh);
   }
-  .hero::before {
-    background: radial-gradient(
-      90% 50% at 50% 22%,
-      #1c5a82 0%,
-      rgba(28, 90, 130, 0.5) 45%,
-      rgba(6, 36, 54, 0) 85%
-    );
+  .hero h1 {
+    font-size: clamp(3rem, 15vw, 5.4rem);
   }
-  .hero .face {
-    right: auto;
-    left: 50%;
-    bottom: auto;
-    top: 0;
-    height: auto;
-    width: min(100vw, 62svh);
-    transform: translateX(-50%);
-    -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 78%, transparent 100%);
-  }
-  .hero .who {
-    max-width: none;
+  .hero h1 span {
+    display: block;
   }
 }
 

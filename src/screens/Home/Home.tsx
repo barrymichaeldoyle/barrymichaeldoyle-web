@@ -49,19 +49,17 @@ export function HomeScreen() {
       <NameMark />
 
       <section className="panel hero" id="top">
-        <img
-          className="face"
-          src={barry}
-          alt="Barry Michael Doyle"
-          width={800}
-          height={800}
-          fetchPriority="high"
-        />
         <div className="who">
+          <img
+            className="face"
+            src={barry}
+            alt="Barry Michael Doyle"
+            width={800}
+            height={800}
+            fetchPriority="high"
+          />
           <h1>
-            <span>Barry</span>
-            <span>Michael</span>
-            <span>Doyle</span>
+            <span>Barry</span> <span>Michael</span> <span>Doyle</span>
           </h1>
           <p className="bio">
             <b>Software engineer.</b> Always building something: apps, games and
