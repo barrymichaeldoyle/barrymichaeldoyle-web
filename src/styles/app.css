@@ -2028,6 +2028,15 @@ a.src {
     sans-serif;
   color: var(--accent);
   white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.trmnl .hd .brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  image-rendering: pixelated;
 }
 .trmnl .hd {
   margin-bottom: clamp(24px, 4vh, 40px);
@@ -2109,5 +2118,15 @@ a.src {
 @media (max-width: 340px) {
   .sudoku h2 {
     font-size: 17.5vw;
+  }
+}
+@media (max-width: 360px) {
+  .trmnl .hd .brand {
+    gap: 8px;
+    font-size: 17px;
+  }
+  .trmnl .hd .brand img {
+    width: 26px;
+    height: 26px;
   }
 }

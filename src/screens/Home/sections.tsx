@@ -25,6 +25,7 @@ import reportBuddyEditor from '~/assets/rb-editor.webp';
 import reportBuddyIcon from '~/assets/rb-icon.webp';
 import sudokuHeaderSmall from '~/assets/sudoku-header-1000.webp';
 import sudokuHeader from '~/assets/sudoku-header.webp';
+import trmnlGamesIcon from '~/assets/trmnl-games-icon.svg';
 import trmnlLogo from '~/assets/trmnl-logo.svg';
 import vault from '~/assets/vault.png';
 import { links } from '~/constants';
@@ -252,7 +253,10 @@ export function TrmnlGames() {
   return (
     <section className="panel trmnl" id="trmnl">
       <div className="hd mid">
-        <div className="brand">TRMNL Games</div>
+        <div className="brand">
+          <img src={trmnlGamesIcon} alt="" width={16} height={16} />
+          TRMNL Games
+        </div>
         <SourceLink href={sourceUrl('trmnl')} />
       </div>
       <h2>Games that play themselves on your TRMNL.</h2>
