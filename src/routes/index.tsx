@@ -1,5 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router';
-import barry from '~/assets/barry.png';
+import barry from '~/assets/barry.webp';
 import { JsonLd } from '~/components/JsonLd';
 import { SITE_URL } from '~/constants';
 import { personJsonLd, profilePageJsonLd, websiteJsonLd } from '~/lib/jsonLd';
@@ -11,7 +11,7 @@ export const Route = createFileRoute('/')({
     links: [
       canonicalLink(`${SITE_URL}/`),
       // The portrait is the first thing on the page.
-      { rel: 'preload', href: barry, as: 'image', type: 'image/png' },
+      { rel: 'preload', href: barry, as: 'image', type: 'image/webp' },
     ],
   }),
   component: Home,

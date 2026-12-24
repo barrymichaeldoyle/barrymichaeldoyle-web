@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import barry from '~/assets/barry.png';
+import barry from '~/assets/barry.webp';
 import flintLogo from '~/assets/flint-logo.svg';
 import { links } from '~/constants';
 import { activity, rankedProjects } from '~/data/activity';

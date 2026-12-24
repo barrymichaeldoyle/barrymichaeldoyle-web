@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import howzitIcon from '~/assets/howzit-icon.png';
+import howzitIcon from '~/assets/howzit-icon.webp';
 
 import { HOWZIT_CONTACT_EMAIL } from './legal';
 

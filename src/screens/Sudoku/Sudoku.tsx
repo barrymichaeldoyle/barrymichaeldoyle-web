@@ -1,5 +1,5 @@
 import { Link } from '@tanstack/react-router';
-import sudokuHeader from '~/assets/sudoku-header.jpg';
+import sudokuHeader from '~/assets/sudoku-header.webp';
 import { links } from '~/constants';
 
 const features = [
