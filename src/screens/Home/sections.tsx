@@ -23,22 +23,12 @@ import reportBuddyIcon from '~/assets/rb-icon.webp';
 import sudokuHeader from '~/assets/sudoku-header.webp';
 import vault from '~/assets/vault.png';
 import { links } from '~/constants';
-import { activity, projectFacts } from '~/data/activity';
+import { activity } from '~/data/activity';
 import { FLINT_REPO, projectRepos, type ProjectId } from '~/data/repos';
+import { trmnlPlugins } from '~/data/trmnl';
 
 function sourceUrl(id: ProjectId) {
   return `https://github.com/${projectRepos[id]}`;
-}
-
-/** The two figures every project section ends with, read from GitHub. */
-function Shipped({ id }: { id: ProjectId }) {
-  const { commits, shipped } = projectFacts(id);
-  return (
-    <>
-      <span>{commits}</span>
-      {shipped ? <span>{shipped}</span> : null}
-    </>
-  );
 }
 
 /** A phone screenshot. They all share one size. */
@@ -74,7 +64,6 @@ export function Howzit() {
           About Howzit
         </Link>
         <span>iOS and Android</span>
-        <Shipped id="howzit" />
         <a href={sourceUrl('howzit')}>Source</a>
       </div>
       <div className="screens">
@@ -132,7 +121,6 @@ export function GrandPrixPicks() {
           Play it
         </a>
         <span>Web, iOS and Android</span>
-        <Shipped id="gpp" />
         <a href={sourceUrl('gpp')}>Source</a>
       </div>
       <div className="cheq" aria-hidden="true" />
@@ -151,7 +139,6 @@ export function Sudoku() {
         <a className="go" href={links.sudokuAppStore}>
           Get it for iPhone
         </a>
-        <Shipped id="sudoku" />
         <a href={sourceUrl('sudoku')}>Source</a>
       </div>
       <div className="art">
@@ -205,8 +192,28 @@ export function TrmnlGames() {
           Start playing
         </a>
         <span>Desk Crawler and Idle Angler</span>
-        <Shipped id="trmnl" />
         <a href={sourceUrl('trmnl')}>Source</a>
+      </div>
+      <div className="plugins">
+        <h3>Plugins for the same screen</h3>
+        <ul>
+          {trmnlPlugins.map((plugin) => (
+            <li key={plugin.id}>
+              <a href={plugin.url}>
+                <img
+                  src={plugin.screenshot}
+                  alt=""
+                  width={800}
+                  height={480}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <strong>{plugin.name}</strong>
+                <span>{plugin.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -238,7 +245,6 @@ export function Dispatchlet() {
         <a className="go" href="https://dispatchlet.com">
           Try Dispatchlet
         </a>
-        <Shipped id="dispatchlet" />
         <a href={sourceUrl('dispatchlet')}>Source</a>
       </div>
     </section>
@@ -267,7 +273,6 @@ export function ReportBuddy() {
           Visit Report Buddy
         </a>
         <span>For neuropsychologists</span>
-        <Shipped id="reportBuddy" />
       </div>
       <div className="win">
         <img
@@ -313,7 +318,6 @@ export function Mealy() {
       </div>
       <div className="facts">
         <span>Shared with your household</span>
-        <Shipped id="mealy" />
         <a href={sourceUrl('mealy')}>Source</a>
       </div>
     </section>
@@ -367,7 +371,6 @@ export function PatchPulse() {
         >
           Read the docs
         </a>
-        <Shipped id="patchPulse" />
         <a href={sourceUrl('patchPulse')}>Source</a>
       </div>
     </section>

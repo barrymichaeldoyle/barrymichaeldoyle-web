@@ -25,17 +25,3 @@ export function focusScore(
 
   return Math.round(score * 10) / 10;
 }
-
-/** "today", "yesterday" or "12 days ago", counted between two YYYY-MM-DD days. */
-export function daysAgoLabel(day: string, today: string): string {
-  const days = Math.max(
-    0,
-    Math.round(
-      (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${day}T00:00:00Z`)) /
-        DAY_MS
-    )
-  );
-  if (days === 0) return 'today';
-  if (days === 1) return 'yesterday';
-  return `${days} days ago`;
-}

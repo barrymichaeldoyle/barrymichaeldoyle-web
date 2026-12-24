@@ -17,3 +17,6 @@ export type ProjectId = keyof typeof projectRepos;
 
 export const GITHUB_LOGIN = 'barrymichaeldoyle';
 export const FLINT_REPO = 'flint-fyi/flint';
+
+/** The account on trmnl.com that the plugins are published under. */
+export const TRMNL_USER_ID = 45777;

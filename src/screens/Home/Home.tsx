@@ -41,16 +41,6 @@ const bench = [
     about:
       'Generates React Query hooks and TypeScript types from a Supabase database.',
   },
-  {
-    name: 'RightFront',
-    about:
-      'One short link that sends visitors to the right App Store or Play Store page for their country.',
-  },
-  {
-    name: 'TRMNL plugins',
-    about:
-      'Daily Bread, Obsidian Screens and more for the TRMNL e-ink display.',
-  },
 ];
 
 export function HomeScreen() {

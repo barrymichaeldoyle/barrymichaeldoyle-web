@@ -68,7 +68,7 @@ project is the headline.
 - GitHub activity for 2026: 3,601 commits, of which 864 in private repositories.
 - Projects with live products: Grand Prix Picks (grandprixpicks.com), TRMNL
   Games (trmnlgames.com), Howzit, Offline Sudoku, Report Buddy
-  (report-buddy.com), RightFront (rightfront.app), Dispatchlet, Mealy.
+  (report-buddy.com), Dispatchlet, Mealy.
 - Open source tools: Patch Pulse, MSW Panel, Convex Inspect,
   supabase-react-query-codegen, investec-openapi, TRMNL plugins, Obsidian TRMNL
   Screens. Contributor to Flint and trmnlp.

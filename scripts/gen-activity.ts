@@ -1,11 +1,11 @@
 /**
- * Writes src/data/activity.gen.json from GitHub: for each project, how many
- * commits it has had this year, when the last one landed and a focus score for
- * the last 30 days. The home page orders its sections by that score.
+ * Writes src/data/activity.gen.json from GitHub: a focus score for each
+ * project from its last 30 days of commits, which the home page orders its
+ * sections by, and the number of pull requests merged into Flint.
  *
  * Needs a token that can read the private repos, from GITHUB_TOKEN or the `gh`
- * CLI. Without one it leaves the committed file alone, so a build never fails
- * for lack of a token.
+ * CLI. Without one, or when GitHub cannot be reached, it leaves the committed
+ * file alone, so a build never fails or hangs because of it.
  */
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
@@ -28,11 +28,8 @@ type History = {
 };
 
 type RepoResult = {
-  isPrivate: boolean;
   defaultBranchRef: {
     target: {
-      year: { totalCount: number };
-      latest: { nodes: { committedDate: string }[] };
       recent: History;
     };
   } | null;
@@ -60,6 +57,8 @@ async function graphql<T>(
       'User-Agent': 'site-activity-script',
     },
     body: JSON.stringify({ query, variables }),
+    // Without this a stalled connection would hang the whole build.
+    signal: AbortSignal.timeout(20_000),
   });
   const body = (await response.json()) as { data?: T; errors?: unknown };
   if (!response.ok || !body.data) {
@@ -71,12 +70,9 @@ async function graphql<T>(
 }
 
 const HISTORY = `
-  isPrivate
   defaultBranchRef {
     target {
       ... on Commit {
-        year: history(since: $sinceYear, author: { id: $id }) { totalCount }
-        latest: history(first: 1, author: { id: $id }) { nodes { committedDate } }
         recent: history(since: $sinceWindow, author: { id: $id }, first: 100, after: $after) {
           nodes { committedDate }
           pageInfo { hasNextPage endCursor }
@@ -94,7 +90,7 @@ async function readRepo(auth: string, repo: string, vars: object) {
   do {
     const data: { repository: RepoResult } = await graphql(
       auth,
-      `query($owner: String!, $name: String!, $id: ID!, $sinceYear: GitTimestamp!, $sinceWindow: GitTimestamp!, $after: String) {
+      `query($owner: String!, $name: String!, $id: ID!, $sinceWindow: GitTimestamp!, $after: String) {
         repository(owner: $owner, name: $name) { ${HISTORY} }
       }`,
       { ...vars, owner, name, after }
@@ -121,7 +117,6 @@ async function main() {
 
   const now = new Date();
   const today = now.toISOString().slice(0, 10);
-  const sinceYear = `${now.getUTCFullYear()}-01-01T00:00:00Z`;
   const sinceWindow = new Date(
     now.getTime() - WINDOW_DAYS * 86_400_000
   ).toISOString();
@@ -154,19 +149,13 @@ async function main() {
   ][]) {
     const { repository, days } = await readRepo(auth, repo, {
       id: user.id,
-      sinceYear,
       sinceWindow,
     });
     const target = repository?.defaultBranchRef?.target;
     if (!repository || !target) {
       throw new Error(`gen-activity: could not read ${repo}`);
     }
-    projects[id] = {
-      isPrivate: repository.isPrivate,
-      commitsThisYear: target.year.totalCount,
-      lastCommit: target.latest.nodes[0]?.committedDate.slice(0, 10) ?? null,
-      focus: focusScore(days, today),
-    };
+    projects[id] = { focus: focusScore(days, today) };
   }
 
   const activity = {
@@ -178,4 +167,12 @@ async function main() {
   console.log(`gen-activity: wrote ${path.relative(process.cwd(), OUT)}`);
 }
 
-await main();
+try {
+  await main();
+} catch (error) {
+  // Stale figures are better than a failed build: the committed file stays.
+  console.warn(
+    'gen-activity: could not reach GitHub, keeping the existing file.'
+  );
+  console.warn(error instanceof Error ? error.message : error);
+}

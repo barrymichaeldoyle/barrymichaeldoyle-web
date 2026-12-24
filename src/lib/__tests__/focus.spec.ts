@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { daysAgoLabel, focusScore } from '../focus';
+import { focusScore } from '../focus';
 
 describe('focusScore', () => {
   const today = '2026-12-23';
@@ -24,13 +24,5 @@ describe('focusScore', () => {
 
   it('ignores days after today and days with no commits', () => {
     expect(focusScore({ '2026-12-24': 9, '2026-12-20': 0 }, today)).toBe(0);
-  });
-});
-
-describe('daysAgoLabel', () => {
-  it('names today and yesterday, then counts days', () => {
-    expect(daysAgoLabel('2026-12-23', '2026-12-23')).toBe('today');
-    expect(daysAgoLabel('2026-12-22', '2026-12-23')).toBe('yesterday');
-    expect(daysAgoLabel('2026-11-14', '2026-12-23')).toBe('39 days ago');
   });
 });

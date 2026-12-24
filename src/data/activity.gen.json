@@ -2,51 +2,27 @@
   "generatedOn": "2026-12-24",
   "projects": {
     "howzit": {
-      "isPrivate": false,
-      "commitsThisYear": 235,
-      "lastCommit": "2026-12-24",
       "focus": 29.8
     },
     "gpp": {
-      "isPrivate": false,
-      "commitsThisYear": 1640,
-      "lastCommit": "2026-12-24",
       "focus": 28.5
     },
     "sudoku": {
-      "isPrivate": false,
-      "commitsThisYear": 199,
-      "lastCommit": "2026-12-24",
       "focus": 8.8
     },
     "trmnl": {
-      "isPrivate": false,
-      "commitsThisYear": 686,
-      "lastCommit": "2026-12-22",
       "focus": 5
     },
     "dispatchlet": {
-      "isPrivate": false,
-      "commitsThisYear": 427,
-      "lastCommit": "2026-12-22",
       "focus": 4.9
     },
     "reportBuddy": {
-      "isPrivate": true,
-      "commitsThisYear": 669,
-      "lastCommit": "2026-12-22",
       "focus": 3.3
     },
     "mealy": {
-      "isPrivate": false,
-      "commitsThisYear": 78,
-      "lastCommit": "2026-12-22",
       "focus": 2.7
     },
     "patchPulse": {
-      "isPrivate": false,
-      "commitsThisYear": 74,
-      "lastCommit": "2026-10-08",
       "focus": 0
     }
   },

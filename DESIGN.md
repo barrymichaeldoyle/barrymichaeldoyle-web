@@ -39,8 +39,11 @@ product before changing one.
 - Sections are ordered by recent focus, read from GitHub. The page never
   explains the ordering.
 - Flint is a role, not a project, so it has a fixed place after the projects.
-- Every section ends with one action and a line of facts: platforms, commits
-  this year, last shipped, source.
+- Every section ends with one action and a line of facts: platforms and source.
+  No commit counts or dates.
+- Past the hero, a strip in the top corner carries the portrait, name and
+  social icons, in the colours of the section under it.
+- TRMNL plugins live inside the TRMNL section, listed from TRMNL's recipe list.
 - Example content that is not real product data is labelled as an example.
 - No employer, no location, no blog, no "work with me".
 - The Howzit and Sudoku pages wear their own product's look, and their wording

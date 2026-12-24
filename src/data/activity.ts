@@ -1,13 +1,8 @@
-import { daysAgoLabel } from '~/lib/focus';
-
 import generated from './activity.gen.json';
 import { projectRepos, type ProjectId } from './repos';
 
 type ProjectActivity = {
-  isPrivate: boolean;
-  commitsThisYear: number;
-  /** YYYY-MM-DD, or null for a repo with no commits yet. */
-  lastCommit: string | null;
+  /** See `focusScore`. Higher means more steady work lately. */
   focus: number;
 };
 
@@ -25,18 +20,4 @@ export function rankedProjects({ projects }: Activity): ProjectId[] {
   const ids = Object.keys(projectRepos) as ProjectId[];
   // Sorting is stable, so ties keep the order the projects are listed in.
   return ids.sort((a, b) => projects[b].focus - projects[a].focus);
-}
-
-/** The "N commits this year" and "Last shipped ..." lines for one project. */
-export function projectFacts(
-  id: ProjectId,
-  { generatedOn, projects } = activity
-) {
-  const { commitsThisYear, lastCommit } = projects[id];
-  return {
-    commits: `${commitsThisYear.toLocaleString('en-US')} commits this year`,
-    shipped: lastCommit
-      ? `Last shipped ${daysAgoLabel(lastCommit, generatedOn)}`
-      : undefined,
-  };
 }
