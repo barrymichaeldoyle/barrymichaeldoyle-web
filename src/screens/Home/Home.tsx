@@ -17,6 +17,7 @@ import {
   Sudoku,
   TrmnlGames,
 } from './sections';
+import { SocialIcon, socials } from './socials';
 
 const sections: Record<ProjectId, () => ReactNode> = {
   howzit: Howzit,
@@ -49,7 +50,7 @@ export function HomeScreen() {
       <NameMark />
 
       <section className="panel hero" id="top">
-        <div className="who">
+        <div className="intro">
           <img
             className="face"
             src={barry}
@@ -58,23 +59,26 @@ export function HomeScreen() {
             height={800}
             fetchPriority="high"
           />
-          <h1>
-            <span>Barry</span> <span>Michael</span> <span>Doyle</span>
-          </h1>
           <p className="bio">
             <b>Software engineer.</b> Always building something: apps, games and
             open source dev tools.
           </p>
-          <nav className="links" aria-label="Elsewhere">
-            <a href={links.github}>GitHub</a>
-            <a href={links.twitter}>X</a>
-            <a href={links.linkedin}>LinkedIn</a>
-            <a className="fl" href="#flint">
-              <img src={flintLogo} alt="" width={137} height={168} />
-              Committer at Flint
-            </a>
-          </nav>
         </div>
+        <h1>
+          <span>Barry</span> <span>Michael</span> <span>Doyle</span>
+        </h1>
+        <nav className="links" aria-label="Elsewhere">
+          {socials.map(({ name, href, path }) => (
+            <a key={name} href={href}>
+              <SocialIcon path={path} />
+              {name}
+            </a>
+          ))}
+          <a className="fl" href="#flint">
+            <img src={flintLogo} alt="" width={137} height={168} />
+            Committer at Flint
+          </a>
+        </nav>
       </section>
 
       {rankedProjects(activity).map((id) => {

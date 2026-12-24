@@ -13,8 +13,13 @@ Used for the hero, the closing list, the fixed name and the not-found page.
 - Ground: `#062436`, lit by the blue of the profile photo (`#1c5a82`).
 - Text: `#f2f7fa`, secondary `#cfe0ea`.
 - Type: Bricolage Grotesque. Name at weight 800, tight; bio at 400.
-- The photo has no frame. Its own blue background fades into the ground. A new
+- The hero is set like a poster: everything sits at the bottom, and the name
+  runs edge to edge on one line (stacked on phones). The top is left to the
+  light.
+- The photo is small, in a round frame with a white ring, beside the bio. A new
   photo should keep a blue background in the same range.
+- `public/og.png` is the hero captured at 1200 by 630. Capture it again when
+  the hero changes.
 - The closing list sits on `#0e0e0d` with `#33332f` rules.
 
 ## Project sections
