@@ -33,9 +33,9 @@ const SECTIONS: LegalSection[] = [
     blocks: [
       {
         list: [
-          'Free plan. Logging by text and voice, your dashboard and your progress are free, up to 20 messages a day. You get 5 coach replies a week for advice, plans and reviews. Questions about your health are always answered in full.',
+          'Free plan. Logging by text and voice, your dashboard and your progress are free, up to 20 messages a day. You get 3 coach replies a week for advice, meal plans, reviews and reading a photo of a meal. Questions about your health never count towards that limit.',
           'Trial. New accounts get Plus for 14 days at no charge. No payment details are needed, and nothing is charged when it ends.',
-          'Plus. A subscription with no weekly limit on coach replies, training plans towards your events, meals logged from a photo and up to 100 messages a day. It is billed monthly or yearly.',
+          'Plus. A subscription with no weekly limit on coach replies, training plans towards your events, search through your chat and up to 100 messages a day. Fair use is up to 40 coach replies a day, on Plus and on the trial. Logging does not count towards those 40, and questions about your health are answered even after you reach them. It is billed monthly or yearly.',
         ],
       },
       'The store you buy Plus from takes the payment: Apple through your App Store account, or Google through your Google Play account. The price is shown in the app before you buy. A subscription renews at the end of each period until you cancel, and the store may charge you up to 24 hours before the period ends. Cancel at least 24 hours before then to stop the next charge. You keep Plus until the period you paid for ends.',
