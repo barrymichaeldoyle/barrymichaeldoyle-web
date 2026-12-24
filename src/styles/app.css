@@ -84,33 +84,29 @@ ul {
 /* ---------- Barry's own frame ---------- */
 .me {
   position: fixed;
-  top: 10px;
+  top: 0;
   /* Pulled left by the padding, so the portrait lines up with the text below. */
-  left: calc(clamp(20px, 5vw, 80px) - 5px);
+  left: calc(clamp(20px, 5vw, 80px) - 10px);
   z-index: 50;
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 10px 5px 5px;
-  border-radius: 999px;
-  /* Section content scrolls underneath, so the strip needs its own ground. */
-  background: color-mix(in srgb, var(--me-bg, #0e0e0d) 92%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  padding: 8px 12px 8px 10px;
+  border-radius: 0 0 18px 18px;
+  background: #062436;
+  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.5);
   font:
     700 15px/1 'Bricolage Grotesque Variable',
     sans-serif;
-  color: var(--me, #f3f3f1);
+  color: #f2f7fa;
   letter-spacing: -0.01em;
   transition:
-    color 0.3s,
-    background-color 0.3s,
     opacity 0.3s,
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .me.off {
   opacity: 0;
-  transform: translateY(-8px);
+  transform: translateY(-100%);
   pointer-events: none;
 }
 .me a {
@@ -128,7 +124,7 @@ ul {
   flex: none;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 0 0 2px currentColor;
+  box-shadow: 0 0 0 2px #3d8dbd;
 }
 .me .pic img {
   width: 124%;
@@ -144,10 +140,12 @@ ul {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #a9cde3;
+  transition: color 0.2s ease-out;
 }
-.me nav a:hover {
-  transform: translateY(-2px);
+.me nav a:hover,
+.me nav a:focus-visible {
+  color: #fff;
 }
 .me nav svg {
   width: 18px;

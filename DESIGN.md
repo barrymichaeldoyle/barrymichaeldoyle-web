@@ -41,8 +41,8 @@ product before changing one.
 - Flint is a role, not a project, so it has a fixed place after the projects.
 - Every section ends with one action and a line of facts: platforms and source.
   No commit counts or dates.
-- Past the hero, a strip in the top corner carries the portrait, name and
-  social icons, in the colours of the section under it.
+- Past the hero, a tab hanging from the top edge carries the portrait, name
+  and social icons, in the hero's blue on every section.
 - TRMNL plugins live inside the TRMNL section, listed from TRMNL's recipe list.
 - Example content that is not real product data is labelled as an example.
 - No employer, no location, no blog, no "work with me".

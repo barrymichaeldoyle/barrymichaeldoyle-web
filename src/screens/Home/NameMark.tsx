@@ -24,10 +24,9 @@ const socials = [
 ];
 
 /**
- * The strip fixed in the top corner: portrait, name and social links. Each
- * section below has its own colours, so the strip takes the text and
- * background colours of whichever section is under it. It hides over the hero,
- * which already shows all three at full size.
+ * The tab hanging from the top edge: portrait, name and social links, in the
+ * hero's blue. It hides over the hero, which already shows all three at full
+ * size.
  */
 export function NameMark() {
   const ref = useRef<HTMLDivElement>(null);
@@ -36,7 +35,7 @@ export function NameMark() {
     const mark = ref.current;
     if (!mark) return;
 
-    const tint = () => {
+    const place = () => {
       const line = mark.getBoundingClientRect().bottom;
       const under = [...document.querySelectorAll<HTMLElement>('.panel')].find(
         (panel) => {
@@ -45,26 +44,17 @@ export function NameMark() {
         }
       );
       if (!under) return;
-      const { color, backgroundColor, backgroundImage } =
-        getComputedStyle(under);
-      // A section painted with a gradient has no flat colour, so take the
-      // gradient's first stop.
-      const flat = /^rgba\(.*, 0\)$/.test(backgroundColor)
-        ? backgroundImage.match(/rgba?\([^)]+\)/)?.[0]
-        : backgroundColor;
-      mark.style.setProperty('--me', color);
-      if (flat) mark.style.setProperty('--me-bg', flat);
       const hidden = under.id === 'top';
       mark.classList.toggle('off', hidden);
       mark.inert = hidden;
     };
 
-    tint();
-    window.addEventListener('scroll', tint, { passive: true });
-    window.addEventListener('resize', tint);
+    place();
+    window.addEventListener('scroll', place, { passive: true });
+    window.addEventListener('resize', place);
     return () => {
-      window.removeEventListener('scroll', tint);
-      window.removeEventListener('resize', tint);
+      window.removeEventListener('scroll', place);
+      window.removeEventListener('resize', place);
     };
   }, []);
 
