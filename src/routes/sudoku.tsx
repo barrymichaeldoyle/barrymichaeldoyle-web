@@ -5,7 +5,7 @@ import { SudokuScreen } from '~/screens/Sudoku/Sudoku';
 
 const url = `${SITE_URL}/sudoku/`;
 const description =
-  'Classic daily number puzzles for iPhone. Works offline. No ads during puzzles.';
+  'Classic daily number puzzles for iPhone and Android. Works offline. No ads during puzzles.';
 
 export const Route = createFileRoute('/sudoku')({
   head: () => ({
@@ -14,7 +14,7 @@ export const Route = createFileRoute('/sudoku')({
       description,
       image: SUDOKU_OG_IMAGE,
       url,
-      keywords: 'sudoku, offline, puzzle, ios, app store',
+      keywords: 'sudoku, offline, puzzle, ios, android, app store, google play',
     }),
     links: [canonicalLink(url)],
   }),

@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router';
 import sudokuHeaderSmall from '~/assets/sudoku-header-1000.webp';
 import sudokuHeader from '~/assets/sudoku-header.webp';
+import { StoreBadges } from '~/components/StoreBadges';
 import { links } from '~/constants';
 
 const features = [
@@ -20,18 +21,14 @@ export function SudokuScreen() {
 
       <h1>Offline Sudoku</h1>
       <p className="lead">
-        Classic daily number puzzles. Free on the App Store.
+        Classic daily number puzzles. Free on the App Store and Google Play.
       </p>
 
       <div className="actions">
-        <a
-          className="go"
-          href={links.sudokuAppStore}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Download on the App Store
-        </a>
+        <StoreBadges
+          appStore={links.sudokuAppStore}
+          playStore={links.sudokuPlayStore}
+        />
         <a
           className="go quiet"
           href={links.sudokuSite}
@@ -44,8 +41,9 @@ export function SudokuScreen() {
 
       <div className="body">
         <p>
-          Play 9x9 Sudoku on your iPhone without needing an internet connection.
-          Choose Easy, Medium, Hard, or Expert, and pick up where you left off.
+          Play 9x9 Sudoku on your iPhone or Android phone without needing an
+          internet connection. Choose Easy, Medium, Hard, or Expert, and pick up
+          where you left off.
         </p>
         <ul>
           {features.map((feature) => (
