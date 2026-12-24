@@ -11,7 +11,7 @@ const SECTIONS: LegalSection[] = [
     heading: 'Who we are',
     blocks: [
       `Howzit: Health Coach is operated by ${HOWZIT_OPERATOR}, a company registered in South Africa. By using Howzit you agree to these terms. If you do not agree, do not use it.`,
-      `Apple’s standard Licensed Application End User License Agreement also applies to the app. You can read it at ${APPLE_EULA_URL}. Where the two differ on how the service works, these terms apply.`,
+      `If you got the app from the App Store, Apple’s standard Licensed Application End User License Agreement also applies to it. You can read it at ${APPLE_EULA_URL}. Where the two differ on how the service works, these terms apply.`,
     ],
   },
   {
@@ -38,8 +38,9 @@ const SECTIONS: LegalSection[] = [
           'Plus. A subscription with no weekly limit on coach replies, training plans towards your events, meals logged from a photo and up to 100 messages a day. It is billed monthly or yearly.',
         ],
       },
-      'Apple takes payment through your App Store account. The price is shown in the app before you buy. A subscription renews at the end of each period until you cancel, and Apple charges your account within 24 hours before the period ends. Cancel at least 24 hours before then, in your App Store settings, to stop the next charge. You keep Plus until the period you paid for ends.',
-      'Apple handles refunds under its own policy. We may change prices or what each plan includes. A price change for an existing subscription follows Apple’s rules, which include telling you first.',
+      'The store you buy Plus from takes the payment: Apple through your App Store account, or Google through your Google Play account. The price is shown in the app before you buy. A subscription renews at the end of each period until you cancel, and the store may charge you up to 24 hours before the period ends. Cancel at least 24 hours before then to stop the next charge. You keep Plus until the period you paid for ends.',
+      'Cancel in the store you bought from: your App Store settings, or Subscriptions in Google Play. Removing the app from your phone does not cancel a subscription.',
+      'Apple and Google each handle refunds under their own policies. We may change prices or what each plan includes. A price change for an existing subscription follows the rules of the store you bought from.',
     ],
   },
   {
@@ -83,7 +84,7 @@ const SECTIONS: LegalSection[] = [
   {
     heading: 'Ending it',
     blocks: [
-      'You can stop at any time by deleting your account from the Profile screen. Deleting your account does not cancel a subscription, so cancel it in your App Store settings first. We may end your access if you break these terms.',
+      'You can stop at any time by deleting your account from the Profile screen. Deleting your account does not cancel a subscription, so cancel it first in the store you bought it from, the App Store or Google Play. We may end your access if you break these terms.',
     ],
   },
   {
