@@ -86,9 +86,8 @@ export function HomeScreen() {
         </h1>
         <nav className="links" aria-label="Elsewhere">
           {socials.map(({ name, href, path }) => (
-            <a key={name} href={href}>
+            <a key={name} href={href} aria-label={name}>
               <SocialIcon path={path} />
-              {name}
             </a>
           ))}
           <a className="fl" href="#flint">

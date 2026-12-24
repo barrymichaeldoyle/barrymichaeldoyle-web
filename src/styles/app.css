@@ -249,33 +249,45 @@ ul {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px clamp(20px, 2.6vw, 40px);
+  gap: 8px;
   font-size: 17px;
   font-weight: 500;
 }
 .hero .links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 9px;
-  padding: 6px 0;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 999px;
   color: #cfe0ea;
-  transition: color 0.2s ease-out;
+  transition:
+    color 0.2s ease-out,
+    background-color 0.2s ease-out;
 }
 .hero .links a:hover,
 .hero .links a:focus-visible {
   color: #fff;
+  background: rgba(207, 224, 234, 0.12);
 }
 .hero .links svg {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
+}
+/* Lines the end icons up with the rule above, inside their round targets. */
+.hero .links a:first-child {
+  margin-left: -11px;
 }
 .hero .links .fl {
-  margin-left: auto;
+  margin: 0 -14px 0 auto;
+  padding: 0 14px;
   color: #ffc48a;
 }
 .hero .links .fl:hover,
 .hero .links .fl:focus-visible {
   color: #ffe0c2;
+  background: rgba(255, 196, 138, 0.14);
 }
 .hero .links .fl img {
   height: 22px;
@@ -288,10 +300,6 @@ ul {
   }
   .hero h1 span {
     display: block;
-  }
-  .hero .links .fl {
-    margin-left: 0;
-    flex-basis: 100%;
   }
 }
 
