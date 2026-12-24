@@ -19,6 +19,14 @@ export const socials = [
   },
 ];
 
+/** An envelope, for the email link, drawn to sit with the logos above. */
+export const emailPath =
+  'M2.25 4.5h19.5A2.25 2.25 0 0 1 24 6.75v10.5a2.25 2.25 0 0 1-2.25 2.25H2.25A2.25 2.25 0 0 1 0 17.25V6.75A2.25 2.25 0 0 1 2.25 4.5Zm.6 2.25L12 12.6l9.15-5.85H2.85Zm18.9 2.3-9.14 5.84a1.13 1.13 0 0 1-1.22 0L2.25 9.05v8.2h19.5v-8.2Z';
+
+/** An arrow pointing up and right, for a link that leaves the site. */
+export const outPath =
+  'M7 5.5h11.5V17h-2.25V9.34L6.3 19.3 4.7 17.7l9.96-9.95H7V5.5Z';
+
 export function SocialIcon({ path }: { path: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">

@@ -21,9 +21,15 @@ import patchPulseLogo from '~/assets/pp-logo.svg';
 import reportBuddyEditor from '~/assets/rb-editor.webp';
 import reportBuddyIcon from '~/assets/rb-icon.webp';
 import sudokuHeader from '~/assets/sudoku-header.webp';
+import trmnlLogo from '~/assets/trmnl-logo.svg';
 import vault from '~/assets/vault.png';
 import { links } from '~/constants';
-import { FLINT_REPO, projectRepos, type ProjectId } from '~/data/repos';
+import {
+  FLINT_REPO,
+  projectRepos,
+  TRMNL_USER_ID,
+  type ProjectId,
+} from '~/data/repos';
 import { trmnlPlugins } from '~/data/trmnl';
 
 function sourceUrl(id: ProjectId) {
@@ -156,6 +162,60 @@ export function Sudoku() {
 
 const floors = [officeCubicles, cafeteriaDepths, boilerRoom, vault];
 
+/** The TRMNL account's recipe list, which shows every published plugin. */
+const trmnlRecipesUrl = `https://trmnl.com/recipes?user_id=${TRMNL_USER_ID}`;
+
+export function TrmnlPlugins() {
+  return (
+    <section className="panel tp" id="trmnl-plugins">
+      <div className="in">
+        <div className="say">
+          <img
+            className="logo"
+            src={trmnlLogo}
+            alt="TRMNL"
+            width={216}
+            height={45}
+            loading="lazy"
+          />
+          <h2>Plugins for the e-ink screen on your desk.</h2>
+          <p className="lead">
+            Each one puts a single thing on a TRMNL display and keeps it up to
+            date: the race weekend, your notes, a verse, the day&apos;s
+            earnings.
+          </p>
+          <div className="facts">
+            <a className="go" href={trmnlRecipesUrl}>
+              See them on TRMNL
+            </a>
+            <a href="https://github.com/barrymichaeldoyle/trmnl-plugins">
+              Source
+            </a>
+          </div>
+        </div>
+        <ul className="plugins">
+          {trmnlPlugins.map((plugin) => (
+            <li key={plugin.id}>
+              <a href={plugin.url}>
+                <img
+                  src={plugin.screenshot}
+                  alt=""
+                  width={800}
+                  height={480}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <strong>{plugin.name}</strong>
+                <span>{plugin.description}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 export function TrmnlGames() {
   return (
     <section className="panel trmnl" id="trmnl">
@@ -192,27 +252,6 @@ export function TrmnlGames() {
         </a>
         <span>Desk Crawler and Idle Angler</span>
         <a href={sourceUrl('trmnl')}>Source</a>
-      </div>
-      <div className="plugins">
-        <h3>Plugins for the same screen</h3>
-        <ul>
-          {trmnlPlugins.map((plugin) => (
-            <li key={plugin.id}>
-              <a href={plugin.url}>
-                <img
-                  src={plugin.screenshot}
-                  alt=""
-                  width={800}
-                  height={480}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <strong>{plugin.name}</strong>
-                <span>{plugin.description}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

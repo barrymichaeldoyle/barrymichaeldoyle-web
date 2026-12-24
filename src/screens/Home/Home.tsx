@@ -16,31 +16,48 @@ import {
   ReportBuddy,
   Sudoku,
   TrmnlGames,
+  TrmnlPlugins,
 } from './sections';
-import { SocialIcon, socials } from './socials';
+import { emailPath, outPath, SocialIcon, socials } from './socials';
+
+/** The plugins and the games share a rank, with the plugins on top. */
+function Trmnl() {
+  return (
+    <>
+      <TrmnlPlugins />
+      <TrmnlGames />
+    </>
+  );
+}
 
 const sections: Record<ProjectId, () => ReactNode> = {
   howzit: Howzit,
   gpp: GrandPrixPicks,
   sudoku: Sudoku,
-  trmnl: TrmnlGames,
+  trmnl: Trmnl,
   dispatchlet: Dispatchlet,
   reportBuddy: ReportBuddy,
   mealy: Mealy,
   patchPulse: PatchPulse,
 };
 
-const bench = [
+const moreTools = [
   {
     name: 'MSW Panel',
     about:
       'Devtools for Mock Service Worker: see your handlers and toggle them on and off.',
+    href: 'https://github.com/barrymichaeldoyle/msw-panel',
   },
-  { name: 'Convex Inspect', about: 'A development panel for Convex apps.' },
+  {
+    name: 'Convex Inspect',
+    about: 'A development panel for Convex apps.',
+    href: 'https://github.com/barrymichaeldoyle/convex-inspect',
+  },
   {
     name: 'supabase-react-query-codegen',
     about:
       'Generates React Query hooks and TypeScript types from a Supabase database.',
+    href: 'https://github.com/barrymichaeldoyle/supabase-react-query-codegen',
   },
 ];
 
@@ -89,20 +106,27 @@ export function HomeScreen() {
       <Flint />
 
       <section className="panel rest" id="rest">
-        <h2>Also on the bench</h2>
+        <h2>A few smaller things I&apos;ve made</h2>
         <ul>
-          {bench.map(({ name, about }) => (
+          {moreTools.map(({ name, about, href }) => (
             <li key={name}>
-              <b>{name}</b>
-              <span>{about}</span>
+              <a href={href}>
+                <b>{name}</b>
+                <span>{about}</span>
+                <SocialIcon path={outPath} />
+              </a>
             </li>
           ))}
         </ul>
         <footer>
-          <a href={links.twitter}>X</a>
-          <a href={links.github}>GitHub</a>
-          <a href={links.linkedin}>LinkedIn</a>
-          <a href={links.email}>Email</a>
+          {socials.map(({ name, href, path }) => (
+            <a key={name} href={href} aria-label={name}>
+              <SocialIcon path={path} />
+            </a>
+          ))}
+          <a href={links.email} aria-label="Email">
+            <SocialIcon path={emailPath} />
+          </a>
         </footer>
       </section>
     </>

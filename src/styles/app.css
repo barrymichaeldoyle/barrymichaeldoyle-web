@@ -38,6 +38,9 @@ img {
 }
 a {
   color: inherit;
+  /* Links are never underlined. Each kind is marked another way: a filled
+     button, an outlined chip, or its section's accent colour. */
+  text-decoration: none;
 }
 h1,
 h2,
@@ -68,8 +71,20 @@ ul {
   position: relative;
   z-index: 2;
 }
-.facts a {
-  text-underline-offset: 4px;
+/* A secondary link is an outlined chip that fills in on hover. */
+.facts a:not(.go) {
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  border-radius: 8px;
+  font-weight: 500;
+  transition:
+    background-color 0.18s ease-out,
+    border-color 0.18s ease-out;
+}
+.facts a:not(.go):hover,
+.facts a:not(.go):focus-visible {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  border-color: currentColor;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -119,7 +134,6 @@ ul {
   pointer-events: none;
 }
 .me a {
-  text-decoration: none;
 }
 .me .home {
   display: flex;
@@ -161,9 +175,9 @@ ul {
   height: 18px;
 }
 .hero {
-  height: 100svh;
-  min-height: 600px;
-  justify-content: flex-end;
+  /* Only as tall as what is in it, so the first project shows underneath. */
+  min-height: 0;
+  padding-top: clamp(104px, 17vh, 190px);
   background: #062436;
   color: #f2f7fa;
   font-family: 'Bricolage Grotesque Variable', sans-serif;
@@ -244,7 +258,6 @@ ul {
   align-items: center;
   gap: 9px;
   padding: 6px 0;
-  text-decoration: none;
   color: #cfe0ea;
   transition: color 0.2s ease-out;
 }
@@ -269,10 +282,6 @@ ul {
   width: auto;
 }
 @media (max-width: 600px) {
-  .hero {
-    height: auto;
-    min-height: 100svh;
-  }
   .hero h1 {
     font-size: clamp(3rem, 17vw, 6rem);
     line-height: 0.86;
@@ -397,7 +406,6 @@ ul {
   --go: #101113;
   --go-ink: #d4ff3f;
   padding: 12px 18px;
-  text-decoration: none;
   letter-spacing: -0.01em;
 }
 @media (max-width: 1000px) {
@@ -516,7 +524,6 @@ ul {
   font-weight: 700;
   padding: 12px 20px;
   border-radius: 999px;
-  text-decoration: none;
 }
 @media (max-width: 1000px) {
   .howzit .screens {
@@ -560,7 +567,6 @@ ul {
     sans-serif;
   padding: 14px 22px;
   border-radius: 16px;
-  text-decoration: none;
 }
 .sudoku .art {
   margin: auto calc(-1*clamp(20px, 5vw, 80px)) 0;
@@ -640,7 +646,6 @@ ul {
   font-weight: 600;
   padding: 12px 22px;
   border-radius: 8px;
-  text-decoration: none;
   --go: #0369a1;
 }
 .rb .win {
@@ -710,7 +715,6 @@ ul {
   --go-ink: #121614;
   font-weight: 500;
   padding: 12px 18px;
-  text-decoration: none;
 }
 
 /* ---------- Mealy ---------- */
@@ -763,7 +767,6 @@ ul {
   font-weight: 600;
   padding: 13px 20px;
   border-radius: 8px;
-  text-decoration: none;
 }
 .mealy .facts {
   font-size: 15px;
@@ -774,6 +777,107 @@ ul {
 @media (max-width: 900px) {
   .mealy .wrap {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- TRMNL plugins ---------- */
+.tp {
+  background: #f2efe9;
+  color: #3d3d3e;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  justify-content: center;
+}
+.tp .in {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+.tp .logo {
+  width: clamp(120px, 11vw, 160px);
+}
+.tp h2 {
+  margin-top: clamp(24px, 4vh, 40px);
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #22201e;
+  text-wrap: balance;
+}
+.tp .lead {
+  margin-top: 20px;
+  font-size: clamp(16px, 1.3vw, 19px);
+  line-height: 1.5;
+  max-width: 44ch;
+}
+.tp .facts {
+  margin-top: clamp(24px, 4vh, 36px);
+  padding-top: 0;
+  font-size: 15px;
+}
+.tp .go {
+  --go: #f8654b;
+  --go-ink: #fff;
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+.tp .plugins {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.tp .plugins a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: clamp(10px, 1vw, 14px);
+  background: #f6f4f0;
+  border: 1px solid rgba(72, 68, 62, 0.18);
+  border-radius: 16px;
+  color: inherit;
+  transition: border-color 0.2s ease-out;
+}
+.tp .plugins a:hover,
+.tp .plugins a:focus-visible {
+  border-color: #f8654b;
+}
+.tp .plugins img {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid rgba(72, 68, 62, 0.18);
+  background: #fff;
+}
+.tp .plugins strong {
+  margin: 14px 4px 0;
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+  color: #22201e;
+}
+.tp .plugins span {
+  margin: 4px 4px 6px;
+  font-size: 15px;
+  line-height: 1.45;
+}
+@media (max-width: 900px) {
+  .tp .in {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 480px) {
+  .tp .plugins strong {
+    font-size: 15px;
+  }
+  .tp .plugins span {
+    font-size: 13px;
   }
 }
 
@@ -841,7 +945,6 @@ ul {
   padding: 16px 18px;
   border: 3px solid #0c0a1c;
   box-shadow: inset 0 -5px 0 #b07a00;
-  text-decoration: none;
 }
 .trmnl .go:hover,
 .trmnl .go:focus-visible {
@@ -852,71 +955,6 @@ ul {
 .trmnl .go:active {
   box-shadow: inset 0 -1px 0 #b07a00;
   transform: translateY(3px);
-}
-.trmnl .plugins {
-  margin-top: clamp(56px, 9vh, 96px);
-  width: min(1040px, 100%);
-}
-.trmnl .plugins h3 {
-  font:
-    400 clamp(1.5rem, 3vw, 2.1rem)/1.1 'Pixelify Sans Variable',
-    sans-serif;
-}
-.trmnl .plugins ul {
-  list-style: none;
-  margin: 28px 0 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px 20px;
-  text-align: left;
-}
-.trmnl .plugins a {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  color: inherit;
-  text-decoration: none;
-}
-.trmnl .plugins img {
-  width: 100%;
-  background: #fff;
-  border: 8px solid #3a3566;
-  outline: 3px solid #0c0a1c;
-  border-radius: 10px;
-  image-rendering: auto;
-  transition: outline-color 0.2s ease-out;
-}
-.trmnl .plugins a:hover img,
-.trmnl .plugins a:focus-visible img {
-  outline-color: #ffd166;
-}
-.trmnl .plugins a:hover strong,
-.trmnl .plugins a:focus-visible strong {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-@media (max-width: 960px) {
-  .trmnl .plugins ul {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-@media (max-width: 480px) {
-  .trmnl .plugins ul {
-    grid-template-columns: 1fr;
-  }
-}
-.trmnl .plugins strong {
-  margin-top: 16px;
-  font-weight: 600;
-  font-size: 17px;
-  color: #ffd166;
-}
-.trmnl .plugins span {
-  margin-top: 4px;
-  font-size: 15px;
-  line-height: 1.45;
-  color: #b9b2e6;
 }
 
 /* ---------- Patch Pulse ---------- */
@@ -1011,7 +1049,6 @@ ul {
   font-weight: 600;
   padding: 12px 18px;
   border-radius: 8px;
-  text-decoration: none;
 }
 @media (max-width: 900px) {
   .pp .ways {
@@ -1080,7 +1117,14 @@ ul {
   font-weight: 600;
   padding: 12px 18px;
   border-radius: 999px;
-  text-decoration: none;
+}
+/* An ember glows brighter. It does not change colour. */
+.flint .go:hover,
+.flint .go:focus-visible,
+.flint .go:active {
+  background: #ff9d52;
+  color: #2a1304;
+  box-shadow: 0 0 28px 2px rgba(245, 138, 58, 0.55);
 }
 @media (max-width: 760px) {
   .flint .in {
@@ -1110,13 +1154,22 @@ ul {
   border-top: 1px solid #33332f;
 }
 .rest li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  gap: 24px;
-  padding: 18px 0;
   border-bottom: 1px solid #33332f;
+}
+.rest li a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 12px;
+  margin: 0 -12px;
   font-size: 17px;
   line-height: 1.4;
+  transition: background-color 0.18s ease-out;
+}
+.rest li a:hover,
+.rest li a:focus-visible {
+  background: #1b1b19;
 }
 .rest li b {
   font-size: 21px;
@@ -1126,18 +1179,53 @@ ul {
 .rest li span {
   color: #b5b5ad;
 }
+.rest li svg {
+  width: 18px;
+  height: 18px;
+  color: #6f6f68;
+  transition: color 0.18s ease-out;
+}
+.rest li a:hover svg,
+.rest li a:focus-visible svg {
+  color: #f3f3f1;
+}
 .rest footer {
-  margin-top: 64px;
+  margin-top: 56px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  font-size: 17px;
-  font-weight: 500;
+  gap: 8px;
+  margin-left: -11px;
+}
+.rest footer a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #b5b5ad;
+  transition:
+    color 0.18s ease-out,
+    background-color 0.18s ease-out;
+}
+.rest footer a:hover,
+.rest footer a:focus-visible {
+  color: #f3f3f1;
+  background: #1f1f1d;
+}
+.rest footer svg {
+  width: 22px;
+  height: 22px;
 }
 @media (max-width: 700px) {
-  .rest li {
-    grid-template-columns: 1fr;
-    gap: 4px;
+  .rest li a {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 16px;
+  }
+  .rest li span {
+    grid-column: 1;
+  }
+  .rest li svg {
+    grid-column: 2;
+    grid-row: 1 / span 2;
   }
 }
 
@@ -1159,7 +1247,6 @@ ul {
   font-weight: 700;
   padding: 10px 14px;
   border-radius: 8px;
-  text-decoration: none;
 }
 .skip-link:focus {
   top: 12px;
@@ -1211,9 +1298,17 @@ ul {
 .lost a {
   display: inline-block;
   margin-top: 28px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #f2f7fa;
+  color: #062436;
   font-size: 18px;
-  font-weight: 600;
-  text-underline-offset: 5px;
+  font-weight: 700;
+  transition: background-color 0.18s ease-out;
+}
+.lost a:hover,
+.lost a:focus-visible {
+  background: #a9cde3;
 }
 
 /* ---------- Howzit's own pages: product, privacy, terms ---------- */
@@ -1252,7 +1347,6 @@ ul {
   gap: 10px;
   font-size: 17px;
   font-weight: 600;
-  text-decoration: none;
   padding: 8px 0;
 }
 .hz .back img {
@@ -1260,9 +1354,12 @@ ul {
   height: 32px;
   border-radius: 8px;
 }
-.hz .back:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.hz .back {
+  transition: color 0.18s ease-out;
+}
+.hz .back:hover,
+.hz .back:focus-visible {
+  color: #ff9a5c;
 }
 .hz .doc {
   max-width: 68ch;
@@ -1328,12 +1425,19 @@ ul {
   border-radius: 50%;
   background: #ff7a2e;
 }
+/* A link inside running text: the accent colour, and a tint behind it on hover. */
 .hz .doc a {
   color: #ff9a5c;
-  text-underline-offset: 4px;
+  font-weight: 600;
+  border-radius: 4px;
+  transition:
+    background-color 0.18s ease-out,
+    box-shadow 0.18s ease-out;
 }
-.hz .doc a:hover {
-  color: #ffb98f;
+.hz .doc a:hover,
+.hz .doc a:focus-visible {
+  background: rgba(255, 122, 46, 0.22);
+  box-shadow: 0 0 0 3px rgba(255, 122, 46, 0.22);
 }
 .hz .foot {
   margin-top: clamp(44px, 7vh, 64px);
@@ -1346,7 +1450,12 @@ ul {
   font-weight: 600;
 }
 .hz .foot a {
-  text-underline-offset: 5px;
+  color: #ff9a5c;
+  transition: color 0.18s ease-out;
+}
+.hz .foot a:hover,
+.hz .foot a:focus-visible {
+  color: #fff;
 }
 
 /* ---------- Offline Sudoku's own page ---------- */
@@ -1369,12 +1478,14 @@ ul {
   font:
     500 18px/1 'Fredoka Variable',
     sans-serif;
-  text-decoration: none;
   padding: 8px 0;
 }
-.sd .back:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.sd .back {
+  transition: color 0.18s ease-out;
+}
+.sd .back:hover,
+.sd .back:focus-visible {
+  color: #2f7d55;
 }
 .sd h1 {
   margin-top: clamp(32px, 7vh, 72px);
@@ -1404,7 +1515,6 @@ ul {
     sans-serif;
   padding: 14px 22px;
   border-radius: 16px;
-  text-decoration: none;
 }
 .sd .go.quiet {
   background: transparent;
@@ -1449,7 +1559,17 @@ ul {
   color: #33503f;
 }
 .sd .by a {
-  text-underline-offset: 4px;
+  color: #123d28;
+  font-weight: 700;
+  border-radius: 4px;
+  transition:
+    background-color 0.18s ease-out,
+    box-shadow 0.18s ease-out;
+}
+.sd .by a:hover,
+.sd .by a:focus-visible {
+  background: rgba(18, 61, 40, 0.16);
+  box-shadow: 0 0 0 3px rgba(18, 61, 40, 0.16);
 }
 .sd .art {
   margin: auto calc(-1*clamp(20px, 5vw, 80px)) 0;

@@ -13,9 +13,8 @@ Used for the hero, the closing list, the fixed name and the not-found page.
 - Ground: `#062436`, lit by the blue of the profile photo (`#1c5a82`).
 - Text: `#f2f7fa`, secondary `#cfe0ea`.
 - Type: Bricolage Grotesque. Name at weight 800, tight; bio at 400.
-- The hero is set like a poster: everything sits at the bottom, and the name
-  runs edge to edge on one line (stacked on phones). The top is left to the
-  light.
+- The hero is only as tall as what is in it, so the first project shows
+  underneath. The name runs edge to edge on one line (stacked on phones).
 - The photo is small, in a round frame with a white ring, beside the bio. A new
   photo should keep a blue background in the same range.
 - `public/og.png` is the hero captured at 1200 by 630. Capture it again when
@@ -32,6 +31,7 @@ product before changing one.
 | Howzit           | `#000`                     | orange `#ff7a2e`, green `#a8f000` | system sans, 800              |
 | Grand Prix Picks | lime `#d4ff3f`             | ink `#101113`                     | Archivo, IBM Plex Mono        |
 | Offline Sudoku   | `#ffe68e`                  | green `#103624`                   | Fredoka                       |
+| TRMNL plugins    | paper `#f2efe9`            | orange `#f8654b`                  | Inter                         |
 | TRMNL Games      | `#15122b`                  | gold `#ffd166`                    | Pixelify Sans, Press Start 2P |
 | Dispatchlet      | `#121614`                  | pine `#5cc9a8`                    | Schibsted Grotesk             |
 | Report Buddy     | sky `#f0f9ff` to `#dbeafe` | `#0369a1`                         | Noto Sans                     |
@@ -55,4 +55,7 @@ product before changing one.
 - The Howzit and Sudoku pages wear their own product's look, and their wording
   is factual and legal. Restyle freely; change words only with Barry.
 - Hover and focus change colour. Nothing lifts, grows or casts a new shadow.
+- Links are never underlined. A main action is a filled button, a secondary
+  link is an outlined chip, a link in running text takes the accent colour, and
+  social links are icons.
 - Fonts are self-hosted through `@fontsource` packages.
