@@ -493,6 +493,12 @@ a.src {
   padding: 12px 18px;
   letter-spacing: -0.01em;
 }
+/* All capitals, so the label is centred on the capitals themselves rather
+   than on a line box that leaves room for descenders. */
+.gpp .go span {
+  display: block;
+  text-box: trim-both cap alphabetic;
+}
 @media (max-width: 1000px) {
   .gpp .facts {
     max-width: none;
@@ -2178,4 +2184,41 @@ a.src {
     gap: 56px;
     width: min(640px, 100%);
   }
+}
+
+/* ---------- Store badges ---------- */
+.stores {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.facts a.store,
+.sd a.store {
+  display: block;
+  padding: 0;
+  margin: 0;
+  border-radius: 8px;
+  background: none;
+  transition: box-shadow 0.2s ease-out;
+}
+/* Both badges are drawn 44px tall, the stores' own artwork untouched. */
+.store img {
+  display: block;
+  width: auto;
+  height: 44px;
+}
+.facts a.store:hover,
+.facts a.store:focus-visible,
+.sd a.store:hover,
+.sd a.store:focus-visible {
+  background: none;
+  box-shadow: 0 0 16px 0 color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.sd .actions {
+  align-items: center;
+}
+.sd a.store:hover,
+.sd a.store:focus-visible {
+  box-shadow: 0 0 16px 0 rgba(16, 54, 36, 0.35);
 }

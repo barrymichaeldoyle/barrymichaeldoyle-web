@@ -33,6 +33,7 @@ import sudokuHeader from '~/assets/sudoku-header.webp';
 import trmnlGamesIcon from '~/assets/trmnl-games-icon.svg';
 import trmnlLogo from '~/assets/trmnl-logo.svg';
 import vault from '~/assets/vault.png';
+import { StoreBadges } from '~/components/StoreBadges';
 import { links } from '~/constants';
 import {
   FLINT_REPO,
@@ -158,9 +159,10 @@ export function GrandPrixPicks() {
       </div>
       <div className="facts">
         <a className="go" href="https://grandprixpicks.com">
-          Play it
+          <span>Play it</span>
         </a>
-        <span>Web and iOS. Android in beta.</span>
+        <StoreBadges appStore={links.gppAppStore} />
+        <span>Android in beta.</span>
       </div>
       <div className="cheq" aria-hidden="true" />
     </section>
@@ -179,9 +181,10 @@ export function Sudoku() {
         <span>No ads while you solve.</span>
       </p>
       <div className="facts">
-        <a className="go" href={links.sudokuAppStore}>
-          Get it for iPhone
-        </a>
+        <StoreBadges
+          appStore={links.sudokuAppStore}
+          playStore={links.sudokuPlayStore}
+        />
       </div>
       <div className="art">
         <img
