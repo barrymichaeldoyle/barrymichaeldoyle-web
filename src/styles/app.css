@@ -949,7 +949,8 @@ a.src {
 .tp {
   --accent: #f8654b;
   --link-ink: #fff;
-  --link: #c9432c;
+  /* Dark enough to read as small text on the paper ground. */
+  --link: #b5391f;
   background: #f2efe9;
   color: #3d3d3e;
   font-family: 'Inter Variable', system-ui, sans-serif;
@@ -1870,7 +1871,13 @@ a.src {
 @media (max-width: 600px) {
   /* The tab drops the name so it stays clear of each section's corner link. */
   .me .nm {
-    display: none;
+    /* Off screen, not gone: it is still the home link's name. */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   /* The editor is cropped to its left half so the report can be read. */
   .rb .win img {
