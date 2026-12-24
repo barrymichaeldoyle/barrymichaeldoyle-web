@@ -70,10 +70,12 @@ function Phone({ src, alt }: { src: string; alt: string }) {
 export function Howzit() {
   return (
     <section className="panel howzit" id="howzit">
-      <SourceLink href={sourceUrl('howzit')} />
-      <div className="brand">
-        <img src={howzitIcon} alt="" width={256} height={256} />
-        Howzit: Health Coach
+      <div className="hd">
+        <div className="brand">
+          <img src={howzitIcon} alt="" width={256} height={256} />
+          Howzit: Health Coach
+        </div>
+        <SourceLink href={sourceUrl('howzit')} />
       </div>
       <h2>
         <span>
@@ -123,10 +125,12 @@ const exampleTopFive = [
 export function GrandPrixPicks() {
   return (
     <section className="panel gpp" id="gpp">
-      <SourceLink href={sourceUrl('gpp')} />
-      <div className="brand">
-        <img src={gppMark} alt="" width={26} height={26} />
-        Grand Prix Picks
+      <div className="hd">
+        <div className="brand">
+          <img src={gppMark} alt="" width={26} height={26} />
+          Grand Prix Picks
+        </div>
+        <SourceLink href={sourceUrl('gpp')} />
       </div>
       <h2>Predict the F1 Top 5, session by session.</h2>
       <p className="eg">An example top five</p>
@@ -159,8 +163,10 @@ export function GrandPrixPicks() {
 export function Sudoku() {
   return (
     <section className="panel sudoku" id="sudoku">
-      <SourceLink href={sourceUrl('sudoku')} />
-      <h2>sudoku</h2>
+      <div className="hd">
+        <h2>sudoku</h2>
+        <SourceLink href={sourceUrl('sudoku')} />
+      </div>
       <p className="lead">
         <span>Classic puzzles.</span> <span>Works offline.</span>{' '}
         <span>No ads while you solve.</span>
@@ -192,17 +198,19 @@ const trmnlRecipesUrl = `https://trmnl.com/recipes?user_id=${TRMNL_USER_ID}`;
 export function TrmnlPlugins() {
   return (
     <section className="panel tp" id="trmnl-plugins">
-      <SourceLink href="https://github.com/barrymichaeldoyle/trmnl-plugins" />
+      <div className="hd">
+        <img
+          className="logo"
+          src={trmnlLogo}
+          alt="TRMNL"
+          width={216}
+          height={45}
+          loading="lazy"
+        />
+        <SourceLink href="https://github.com/barrymichaeldoyle/trmnl-plugins" />
+      </div>
       <div className="in">
         <div className="say">
-          <img
-            className="logo"
-            src={trmnlLogo}
-            alt="TRMNL"
-            width={216}
-            height={45}
-            loading="lazy"
-          />
           <h2>Plugins for the e-ink screen on your desk.</h2>
           <p className="lead">
             TRMNL is an e-ink display for the things you want to see at a
@@ -240,7 +248,17 @@ export function TrmnlPlugins() {
 export function TrmnlGames() {
   return (
     <section className="panel trmnl" id="trmnl">
-      <SourceLink href={sourceUrl('trmnl')} />
+      <div className="hd mid">
+        <img
+          className="logo"
+          src={trmnlLogo}
+          alt="TRMNL"
+          width={216}
+          height={45}
+          loading="lazy"
+        />
+        <SourceLink href={sourceUrl('trmnl')} />
+      </div>
       <h2>Games that play themselves on your TRMNL.</h2>
       <p className="lead">
         Every fifteen minutes, day and night, each game takes a turn and your{' '}
@@ -284,15 +302,17 @@ const bufferPath =
 export function Dispatchlet() {
   return (
     <section className="panel disp" id="dispatchlet">
-      <SourceLink href={sourceUrl('dispatchlet')} />
       <div className="top">
-        <img
-          className="brand"
-          src={dispatchletWordmark}
-          alt="Dispatchlet"
-          width={100}
-          height={24}
-        />
+        <div className="hd">
+          <img
+            className="brand"
+            src={dispatchletWordmark}
+            alt="Dispatchlet"
+            width={100}
+            height={24}
+          />
+          <SourceLink href={sourceUrl('dispatchlet')} />
+        </div>
         <a
           className="award"
           href="https://buffer.com/resources/buffer-commit-winners-2026/"
@@ -362,10 +382,12 @@ export function Dispatchlet() {
 export function ReportBuddy() {
   return (
     <section className="panel rb" id="report-buddy">
-      <span className="src closed">Closed source</span>
-      <div className="brand">
-        <img src={reportBuddyIcon} alt="" width={512} height={512} />
-        Report Buddy
+      <div className="hd mid">
+        <div className="brand">
+          <img src={reportBuddyIcon} alt="" width={512} height={512} />
+          Report Buddy
+        </div>
+        <span className="src closed">Closed source</span>
       </div>
       <h2>
         From raw test scores to a <em>neuropsychological report</em>.
@@ -396,13 +418,15 @@ export function ReportBuddy() {
 export function Mealy() {
   return (
     <section className="panel mealy" id="mealy">
-      <SourceLink href={sourceUrl('mealy')} />
+      <div className="hd">
+        <div className="brand">
+          <img src={mealyMark} alt="" width={34} height={34} />
+          Mealy
+        </div>
+        <SourceLink href={sourceUrl('mealy')} />
+      </div>
       <div className="wrap">
         <div>
-          <div className="brand">
-            <img src={mealyMark} alt="" width={34} height={34} />
-            Mealy
-          </div>
           <h2>Dinner, sorted for the week.</h2>
           <p className="lead">
             Save your recipes and plan the week&apos;s dinners. Mealy writes the
@@ -450,15 +474,17 @@ const pulseTrace =
 export function PatchPulse() {
   return (
     <section className="panel pp" id="patch-pulse">
-      <SourceLink href={sourceUrl('patchPulse')} />
-      <img
-        className="logo"
-        src={patchPulseLogo}
-        alt="Patch Pulse"
-        width={720}
-        height={120}
-        loading="lazy"
-      />
+      <div className="hd">
+        <img
+          className="logo"
+          src={patchPulseLogo}
+          alt="Patch Pulse"
+          width={720}
+          height={120}
+          loading="lazy"
+        />
+        <SourceLink href={sourceUrl('patchPulse')} />
+      </div>
       <h2>Keep a pulse on your npm dependencies.</h2>
       <ul className="ways">
         {patchPulseWays.map(({ name, about }) => (
@@ -504,7 +530,6 @@ export function PatchPulse() {
 export function Flint() {
   return (
     <section className="panel flint" id="flint">
-      <SourceLink href={`https://github.com/${FLINT_REPO}`} />
       <div className="in">
         <div>
           <h2>
@@ -530,6 +555,10 @@ export function Flint() {
           Visit Flint
         </a>
         <a href="https://flint.fyi/project/team/">Team page</a>
+        <a href={`https://github.com/${FLINT_REPO}`}>
+          <SocialIcon path={githubPath} />
+          Source
+        </a>
       </div>
     </section>
   );

@@ -44,9 +44,10 @@ product before changing one.
 - Sections are ordered by recent focus, read from GitHub. The page never
   explains the ordering.
 - Flint is a role, not a project, so it has a fixed place after the projects.
-- Every section has one main action and a line of facts beside it. The link to
-  its code sits apart, in the section's top right corner, and reads "Closed
-  source" where there is none to link.
+- Where a project's code lives sits at the right end of the section's header
+  row, on the same line as its brand, never on a row of its own. Closed
+  projects say "Closed source" there. Flint has no header row, so its source
+  link sits with its other links.
   Say what is true today: a thing in beta or not released is labelled so.
 - On screens under 1000px a section is only as tall as its content.
   No commit counts or dates.

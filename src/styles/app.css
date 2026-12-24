@@ -100,22 +100,45 @@ a.src:focus-visible {
   background: var(--link, var(--accent, currentColor));
   color: var(--link-ink, #fff);
 }
-/* Where a project's code lives, or that it is closed, sits in the top right
-   corner of its section, in the padding above the content so it can never
-   land on anything at any width. */
-.src {
-  position: absolute;
+/* A section's header row: its brand on the left and, at the far end of the
+   same row, where its code lives or that it is closed. */
+.hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  align-self: stretch;
+  position: relative;
   z-index: 3;
-  top: 30px;
-  right: clamp(20px, 5vw, 80px);
+}
+/* A centred brand keeps the centre; the link still takes the right end. */
+.hd.mid {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.hd.mid > :first-child {
+  grid-column: 2;
+}
+.hd.mid > .src {
+  grid-column: 3;
+  justify-self: end;
+}
+.src {
+  flex: none;
   font:
     600 15px/1.2 system-ui,
     sans-serif;
 }
 a.src {
-  /* 44px tall to tap, without moving the label. */
+  /* 44px tall to tap, without making the row taller. */
   padding-block: 13px;
-  margin: -13px -12px 0 0;
+  margin: -13px -12px -13px 0;
+}
+@media (max-width: 480px) {
+  .src.closed {
+    max-width: min-content;
+    text-align: right;
+  }
 }
 .src svg {
   width: 18px;
@@ -536,7 +559,7 @@ a.src {
       transparent 70%
     );
 }
-.howzit > :not(.src) {
+.howzit > * {
   position: relative;
 }
 .howzit .brand {
@@ -782,10 +805,11 @@ a.src {
   font-family: 'Schibsted Grotesk Variable', sans-serif;
 }
 .disp .top {
+  /* The award always sits under the wordmark, never beside it. */
   display: flex;
-  flex-wrap: wrap;
-  gap: 16px 28px;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
 }
 .disp .brand {
   width: auto;
@@ -1974,5 +1998,73 @@ a.src {
   }
   .pp .logo {
     width: min(960px, 60%);
+  }
+}
+
+/* ---------- Header rows ---------- */
+.sudoku .hd {
+  align-items: flex-start;
+}
+.sudoku .hd .src {
+  margin-top: 0;
+}
+.trmnl .hd .logo {
+  width: clamp(110px, 10vw, 150px);
+  filter: invert(1);
+}
+.trmnl .hd {
+  margin-bottom: clamp(24px, 4vh, 40px);
+}
+.pp .hd .logo {
+  flex: 0 1 720px;
+  width: auto;
+  min-width: 0;
+}
+@media (min-width: 1501px) {
+  .pp .hd .logo {
+    flex-basis: 960px;
+    max-width: 60%;
+  }
+}
+.flint .facts svg {
+  width: 18px;
+  height: 18px;
+}
+@media (min-width: 701px) and (max-width: 1000px) {
+  .disp .top {
+    grid-column: 1 / -1;
+  }
+  .disp .run {
+    grid-row: 2 / 4;
+    margin-top: clamp(28px, 5vh, 56px);
+  }
+  .disp {
+    grid-template-rows: auto auto 1fr;
+  }
+}
+@media (max-width: 400px) {
+  .sudoku h2 {
+    font-size: 19vw;
+  }
+}
+.tp .hd,
+.mealy .hd {
+  margin-bottom: clamp(20px, 3vh, 32px);
+}
+.tp .say h2:first-child,
+.mealy .wrap h2:first-child {
+  margin-top: 0;
+}
+@media (max-width: 420px) {
+  .howzit .brand {
+    gap: 10px;
+    font-size: 16px;
+  }
+  .howzit .brand img {
+    width: 34px;
+    height: 34px;
+  }
+  .hd {
+    gap: 12px;
   }
 }
