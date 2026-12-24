@@ -3,6 +3,7 @@ import { type CSSProperties } from 'react';
 import boilerRoom from '~/assets/boiler_room.png';
 import cafeteriaDepths from '~/assets/cafeteria_depths.png';
 import deskCrawler from '~/assets/dc-screen.webp';
+import dispatchletRunPhone from '~/assets/dispatchlet-run-phone.webp';
 import dispatchletRun from '~/assets/dispatchlet-run.webp';
 import flintLogo from '~/assets/flint-logo.svg';
 import gppBoard from '~/assets/gpp-board.webp';
@@ -69,7 +70,7 @@ export function Howzit() {
     <section className="panel howzit" id="howzit">
       <div className="brand">
         <img src={howzitIcon} alt="" width={256} height={256} />
-        Howzit
+        Howzit: Health Coach
       </div>
       <h2>
         Tell it what you <em>ate</em>. It does the counting.
@@ -82,9 +83,11 @@ export function Howzit() {
         <Link className="go" to="/howzit/">
           About Howzit
         </Link>
-        <span>In closed testing. Coming soon to iOS and Android.</span>
         <SourceLink href={sourceUrl('howzit')} />
       </div>
+      <p className="status">
+        In closed testing. Coming soon to iOS and Android.
+      </p>
       <div className="screens">
         <Phone src={howzitToday} alt="Howzit's Today screen" />
         <Phone src={howzitCoach} alt="Chatting with the Howzit coach" />
@@ -282,14 +285,23 @@ export function Dispatchlet() {
       </div>
       <h2>Finds stories on your topic and writes your Buffer posts.</h2>
       <div className="run">
-        <img
-          src={dispatchletRun}
-          alt="One morning's run for an example bike shop: five stories found, two skipped, six posts written for X and LinkedIn, and three drafts waiting in Buffer for approval"
-          width={2192}
-          height={1040}
-          loading="lazy"
-          decoding="async"
-        />
+        {/* The same run. On a phone its four columns are stacked. */}
+        <picture>
+          <source
+            media="(max-width: 700px)"
+            srcSet={dispatchletRunPhone}
+            width={700}
+            height={2764}
+          />
+          <img
+            src={dispatchletRun}
+            alt="One morning's run for an example bike shop: five stories found, two skipped, six posts written for X and LinkedIn, and three drafts waiting in Buffer for approval"
+            width={2192}
+            height={1040}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
       </div>
       <div className="facts">
         <a className="go" href="https://dispatchlet.com">

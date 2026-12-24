@@ -575,6 +575,13 @@ ul {
   font-size: 15px;
   color: #a1a1a8;
 }
+.howzit .status {
+  position: relative;
+  z-index: 2;
+  margin-top: 14px;
+  font-size: 15px;
+  color: #a1a1a8;
+}
 .howzit .facts b {
   color: #a8f000;
   font-weight: 600;
@@ -1689,11 +1696,6 @@ ul {
 }
 @media (max-width: 700px) {
   .disp .run {
-    overflow-x: auto;
-    margin-right: calc(-1 * clamp(20px, 5vw, 80px));
-  }
-  .disp .run img {
-    width: 760px;
-    max-width: none;
+    border: 0;
   }
 }
