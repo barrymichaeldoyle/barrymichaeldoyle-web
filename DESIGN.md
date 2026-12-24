@@ -47,8 +47,7 @@ product before changing one.
 - Every section has one main action and a line of facts beside it.
 - Where a project's code lives sits at the right end of the section's header
   row, on the same line as its brand, never on a row of its own. Closed
-  projects say "Closed source" there. Flint has no header row, so its source
-  link sits with its other links.
+  projects say "Closed source" there.
   Say what is true today: a thing in beta or not released is labelled so.
 - On screens under 1000px a section is only as tall as its content.
   No commit counts or dates.

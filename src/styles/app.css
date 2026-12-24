@@ -2029,9 +2029,16 @@ a.src {
     max-width: 60%;
   }
 }
-.flint .facts svg {
-  width: 18px;
-  height: 18px;
+.flint .hd {
+  margin-bottom: clamp(24px, 4vh, 44px);
+}
+.flint .hd .brand {
+  font:
+    600 24px/1 Platypi,
+    ui-serif,
+    Georgia,
+    serif;
+  color: var(--accent);
 }
 @media (min-width: 701px) and (max-width: 1000px) {
   .disp .top {

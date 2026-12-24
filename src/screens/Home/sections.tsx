@@ -523,6 +523,10 @@ export function PatchPulse() {
 export function Flint() {
   return (
     <section className="panel flint" id="flint">
+      <div className="hd">
+        <div className="brand">Flint</div>
+        <SourceLink href={`https://github.com/${FLINT_REPO}`} />
+      </div>
       <div className="in">
         <div>
           <h2>
@@ -548,10 +552,6 @@ export function Flint() {
           Visit Flint
         </a>
         <a href="https://flint.fyi/project/team/">Team page</a>
-        <a href={`https://github.com/${FLINT_REPO}`}>
-          <SocialIcon path={githubPath} />
-          Source
-        </a>
       </div>
     </section>
   );
