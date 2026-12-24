@@ -1,25 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { canonicalRedirectUrl } from '~/lib/canonicalUrl';
-import {
-  articleBreadcrumbJsonLd,
-  articleJsonLd,
-  profilePageJsonLd,
-} from '~/lib/jsonLd';
+import { personJsonLd, profilePageJsonLd } from '~/lib/jsonLd';
 import { seo } from '~/lib/seo';
-
-const post = {
-  slug: 'example-post',
-  title: 'Example post',
-  date: '2026-08-19',
-  description: 'An example article.',
-  readingMinutes: 1,
-};
 
 describe('canonical URLs', () => {
   it.each([
     [
-      'https://www.barrymichaeldoyle.com/blog/example-post?ref=test',
-      'https://barrymichaeldoyle.com/blog/example-post/?ref=test',
+      'https://www.barrymichaeldoyle.com/howzit/privacy?ref=test',
+      'https://barrymichaeldoyle.com/howzit/privacy/?ref=test',
     ],
     [
       'https://barrymichaeldoyle.com/sudoku',
@@ -31,8 +19,8 @@ describe('canonical URLs', () => {
 
   it.each([
     'https://barrymichaeldoyle.com/',
-    'https://barrymichaeldoyle.com/blog/',
-    'https://barrymichaeldoyle.com/rss.xml',
+    'https://barrymichaeldoyle.com/howzit/',
+    'https://barrymichaeldoyle.com/sitemap.xml',
   ])('does not redirect canonical URL %s', (input) => {
     expect(canonicalRedirectUrl(input)).toBeUndefined();
   });
@@ -43,7 +31,7 @@ describe('SEO metadata', () => {
     const tags = seo({
       title: 'Example',
       description: 'Description',
-      image: 'https://barrymichaeldoyle.com/og.webp',
+      image: 'https://barrymichaeldoyle.com/og.png',
     });
 
     const openGraphTags = tags.filter(
@@ -56,19 +44,14 @@ describe('SEO metadata', () => {
     ).toBe(false);
   });
 
-  it('emits complete profile, article, and breadcrumb data', () => {
+  it('describes Barry as a person without naming an employer or a place', () => {
     expect(profilePageJsonLd()).toMatchObject({
       '@type': 'ProfilePage',
       mainEntity: { '@type': 'Person', name: 'Barry Michael Doyle' },
     });
-    expect(articleJsonLd(post)).toMatchObject({
-      '@type': 'BlogPosting',
-      datePublished: '2026-08-19T00:00:00+02:00',
-      url: 'https://barrymichaeldoyle.com/blog/example-post/',
-    });
-    expect(articleBreadcrumbJsonLd(post)).toMatchObject({
-      '@type': 'BreadcrumbList',
-      itemListElement: [{ position: 1 }, { position: 2 }, { position: 3 }],
-    });
+
+    const person = personJsonLd();
+    expect(person).not.toHaveProperty('worksFor');
+    expect(person).not.toHaveProperty('address');
   });
 });

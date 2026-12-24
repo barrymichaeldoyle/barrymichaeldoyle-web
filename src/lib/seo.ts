@@ -30,7 +30,7 @@ export function seo({
     ...(description
       ? [{ property: 'og:description', content: description }]
       : []),
-    { property: 'og:locale', content: 'en_ZA' },
+    { property: 'og:locale', content: 'en_GB' },
     ...(url ? [{ property: 'og:url', content: url }] : []),
     ...(publishedTime
       ? [{ property: 'article:published_time', content: publishedTime }]

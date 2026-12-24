@@ -1,0 +1,29 @@
+{
+  "generatedOn": "2026-12-24",
+  "projects": {
+    "howzit": {
+      "focus": 30.3
+    },
+    "gpp": {
+      "focus": 29.1
+    },
+    "sudoku": {
+      "focus": 9
+    },
+    "trmnl": {
+      "focus": 5
+    },
+    "dispatchlet": {
+      "focus": 4.9
+    },
+    "reportBuddy": {
+      "focus": 3.3
+    },
+    "mealy": {
+      "focus": 2.7
+    },
+    "patchPulse": {
+      "focus": 0
+    }
+  }
+}

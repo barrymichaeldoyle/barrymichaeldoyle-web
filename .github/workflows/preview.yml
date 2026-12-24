@@ -1,0 +1,76 @@
+# Uploads each pull request as a Worker version with its own preview URL. The
+# version is not deployed, so the live site is untouched.
+#
+# Uses the same secrets as refresh.yml. Pull requests from forks are skipped,
+# because they cannot read those secrets.
+name: Preview
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm test run
+      - run: pnpm build
+        env:
+          GITHUB_TOKEN: ${{ secrets.ACTIVITY_GITHUB_TOKEN }}
+      # A production deploy from a branch without `preview_urls` in its
+      # wrangler.jsonc switches preview URLs off for the whole Worker. Switch
+      # them back on, leaving the workers.dev route setting as it is.
+      - name: Keep preview URLs switched on
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/barrymichaeldoyle/subdomain"
+          enabled=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api" | jq '.result.enabled')
+          curl -fsS -X POST -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d "{\"enabled\": $enabled, \"previews_enabled\": true}" "$api" > /dev/null
+      - name: Upload a preview version
+        id: upload
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ALIAS: pr-${{ github.event.pull_request.number }}
+        run: |
+          pnpm exec wrangler versions upload \
+            --preview-alias "$ALIAS" \
+            --message "Preview of pull request ${{ github.event.pull_request.number }}" \
+            | tee upload.log
+          url=$(grep -oE "https://${ALIAS}-[^ ]+\.workers\.dev" upload.log | head -1)
+          if [ -z "$url" ]; then
+            echo "No preview URL in Wrangler's output." >&2
+            exit 1
+          fi
+          curl -fsS -o /dev/null --retry 6 --retry-delay 5 --retry-all-errors "$url"
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+      - name: Comment the preview link
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          BODY: |
+            Preview: ${{ steps.upload.outputs.url }}
+
+            Built from ${{ github.event.pull_request.head.sha }}. It is a Worker version that has not been deployed, so the live site is unchanged.
+        run: |
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --edit-last --create-if-none --body "$BODY"
