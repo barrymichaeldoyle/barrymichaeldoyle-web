@@ -318,7 +318,7 @@ export function ReportBuddy() {
         <a className="go" href="https://report-buddy.com">
           Visit Report Buddy
         </a>
-        <span>For neuropsychologists</span>
+        <span>For neuropsychologists. I&apos;m a co-founder.</span>
       </div>
       <div className="win">
         <img
