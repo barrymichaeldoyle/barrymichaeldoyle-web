@@ -1,0 +1,415 @@
+import { Link } from '@tanstack/react-router';
+import { type CSSProperties } from 'react';
+import boilerRoom from '~/assets/boiler_room.png';
+import cafeteriaDepths from '~/assets/cafeteria_depths.png';
+import deskCrawler from '~/assets/dc-screen.png';
+import dispatchletRun from '~/assets/dispatchlet-run.png';
+import flintLogo from '~/assets/flint-logo.svg';
+import gppBoard from '~/assets/gpp-board.png';
+import gppMark from '~/assets/gpp-mark.svg';
+import gppTop5 from '~/assets/gpp-top5.png';
+import howzitCoach from '~/assets/howzit-coach.png';
+import howzitIcon from '~/assets/howzit-icon.png';
+import howzitPhoto from '~/assets/howzit-photo.png';
+import howzitProgress from '~/assets/howzit-progress.png';
+import howzitToday from '~/assets/howzit-today.png';
+import howzitWatch from '~/assets/howzit-watch.png';
+import mealyMark from '~/assets/mealy-mark.svg';
+import mealyWeek from '~/assets/mealy-week.png';
+import officeCubicles from '~/assets/office_cubicles.png';
+import patchPulseLogo from '~/assets/pp-logo.svg';
+import reportBuddyEditor from '~/assets/rb-editor.webp';
+import reportBuddyIcon from '~/assets/rb-icon.png';
+import sudokuHeader from '~/assets/sudoku-header.jpg';
+import vault from '~/assets/vault.png';
+import { links } from '~/constants';
+import { activity, projectFacts } from '~/data/activity';
+import { FLINT_REPO, projectRepos, type ProjectId } from '~/data/repos';
+
+function sourceUrl(id: ProjectId) {
+  return `https://github.com/${projectRepos[id]}`;
+}
+
+/** The two figures every project section ends with, read from GitHub. */
+function Shipped({ id }: { id: ProjectId }) {
+  const { commits, shipped } = projectFacts(id);
+  return (
+    <>
+      <span>{commits}</span>
+      {shipped ? <span>{shipped}</span> : null}
+    </>
+  );
+}
+
+/** A phone screenshot. They all share one size. */
+function Phone({ src, alt }: { src: string; alt: string }) {
+  return (
+    <img
+      src={src}
+      alt={alt}
+      width={506}
+      height={1100}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+
+export function Howzit() {
+  return (
+    <section className="panel howzit" id="howzit">
+      <div className="brand">
+        <img src={howzitIcon} alt="" width={256} height={256} />
+        Howzit
+      </div>
+      <h2>
+        Tell it what you <em>ate</em>. It does the counting.
+      </h2>
+      <p className="lead">
+        A health coach you talk to. It logs your food and training and helps you
+        plan tomorrow.
+      </p>
+      <div className="facts">
+        <Link className="go" to="/howzit/">
+          About Howzit
+        </Link>
+        <span>iOS and Android</span>
+        <Shipped id="howzit" />
+        <a href={sourceUrl('howzit')}>Source</a>
+      </div>
+      <div className="screens">
+        <Phone src={howzitToday} alt="Howzit's Today screen" />
+        <Phone src={howzitCoach} alt="Chatting with the Howzit coach" />
+        <Phone src={howzitPhoto} alt="Logging a meal from a photo" />
+        <Phone src={howzitProgress} alt="Howzit's Progress screen" />
+        <img
+          className="watch"
+          src={howzitWatch}
+          alt="Howzit on Apple Watch"
+          width={416}
+          height={496}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+  );
+}
+
+const exampleTopFive = [
+  { position: 'P1', driver: 'NOR', team: '#ff8000' },
+  { position: 'P2', driver: 'PIA', team: '#ff8000' },
+  { position: 'P3', driver: 'ANT', team: '#27f4d2' },
+  { position: 'P4', driver: 'RUS', team: '#27f4d2' },
+  { position: 'P5', driver: 'VER', team: '#3671c6' },
+];
+
+export function GrandPrixPicks() {
+  return (
+    <section className="panel gpp" id="gpp">
+      <div className="brand">
+        <img src={gppMark} alt="" width={26} height={26} />
+        Grand Prix Picks
+      </div>
+      <h2>Predict the F1 Top 5, session by session.</h2>
+      <ul className="grid" aria-label="An example top five">
+        {exampleTopFive.map(({ position, driver, team }) => (
+          <li key={position} style={{ '--t': team } as CSSProperties}>
+            <small>{position}</small>
+            <b>{driver}</b>
+          </li>
+        ))}
+      </ul>
+      <div className="phones">
+        <Phone
+          src={gppTop5}
+          alt="Picking a top five in the Grand Prix Picks app"
+        />
+        <Phone src={gppBoard} alt="The Grand Prix Picks leaderboard" />
+      </div>
+      <div className="facts">
+        <a className="go" href="https://grandprixpicks.com">
+          Play it
+        </a>
+        <span>Web, iOS and Android</span>
+        <Shipped id="gpp" />
+        <a href={sourceUrl('gpp')}>Source</a>
+      </div>
+      <div className="cheq" aria-hidden="true" />
+    </section>
+  );
+}
+
+export function Sudoku() {
+  return (
+    <section className="panel sudoku" id="sudoku">
+      <h2>sudoku</h2>
+      <p className="lead">
+        Classic puzzles. Works offline. No ads while you solve.
+      </p>
+      <div className="facts">
+        <a className="go" href={links.sudokuAppStore}>
+          Get it for iPhone
+        </a>
+        <Shipped id="sudoku" />
+        <a href={sourceUrl('sudoku')}>Source</a>
+      </div>
+      <div className="art">
+        <img
+          src={sudokuHeader}
+          alt="A black cat lying across an open Sudoku book, beside a coffee mug and a red pencil"
+          width={2000}
+          height={857}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+  );
+}
+
+const floors = [officeCubicles, cafeteriaDepths, boilerRoom, vault];
+
+export function TrmnlGames() {
+  return (
+    <section className="panel trmnl" id="trmnl">
+      <h2>Games that play themselves on your TRMNL</h2>
+      <p className="lead">
+        Every fifteen minutes, day and night, each game takes a turn on our
+        servers and your e-ink screen shows what happened.
+      </p>
+      <div className="device">
+        <img
+          src={deskCrawler}
+          alt="Desk Crawler on a TRMNL e-ink display: a pixel-art hero fighting a Cable Serpent in the Server Room, above a log of the day's events"
+          width={1200}
+          height={900}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div className="floors" aria-hidden="true">
+        {floors.map((floor) => (
+          <img
+            key={floor}
+            src={floor}
+            alt=""
+            width={152}
+            height={40}
+            loading="lazy"
+          />
+        ))}
+      </div>
+      <div className="facts">
+        <a className="go" href="https://trmnlgames.com">
+          Start playing
+        </a>
+        <span>Desk Crawler and Idle Angler</span>
+        <Shipped id="trmnl" />
+        <a href={sourceUrl('trmnl')}>Source</a>
+      </div>
+    </section>
+  );
+}
+
+export function Dispatchlet() {
+  return (
+    <section className="panel disp" id="dispatchlet">
+      <div className="top">
+        <div className="brand">
+          Dispatch<em>let</em>
+        </div>
+        <div className="award">
+          <b>Commit Award winner</b>One of 16 apps Buffer picked
+        </div>
+      </div>
+      <h2>Fresh posts on your topic, researched and written for you.</h2>
+      <div className="run">
+        <img
+          src={dispatchletRun}
+          alt="One morning's run for an example bike shop: five stories found, two skipped, six posts written for X and LinkedIn, and three drafts waiting in Buffer for approval"
+          width={2192}
+          height={1040}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div className="facts">
+        <a className="go" href="https://dispatchlet.com">
+          Try Dispatchlet
+        </a>
+        <Shipped id="dispatchlet" />
+        <a href={sourceUrl('dispatchlet')}>Source</a>
+      </div>
+    </section>
+  );
+}
+
+export function ReportBuddy() {
+  return (
+    <section className="panel rb" id="report-buddy">
+      <div className="brand">
+        <img src={reportBuddyIcon} alt="" width={512} height={512} />
+        Report Buddy
+      </div>
+      <h2>
+        From raw test scores to a <em>neuropsychological report</em>
+      </h2>
+      <p className="lead">Enter the scores. Review the draft. Make it yours.</p>
+      <ul className="tests" aria-label="Tests shown in the example">
+        <li>RAVLT</li>
+        <li>SDMT</li>
+        <li>TMT A</li>
+        <li>TMT B</li>
+      </ul>
+      <div className="facts">
+        <a className="go" href="https://report-buddy.com">
+          Visit Report Buddy
+        </a>
+        <span>For neuropsychologists</span>
+        <Shipped id="reportBuddy" />
+      </div>
+      <div className="win">
+        <img
+          src={reportBuddyEditor}
+          alt="The Report Buddy editor with a drafted report for a sample patient"
+          width={1920}
+          height={1245}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    </section>
+  );
+}
+
+export function Mealy() {
+  return (
+    <section className="panel mealy" id="mealy">
+      <div className="wrap">
+        <div>
+          <div className="brand">
+            <img src={mealyMark} alt="" width={34} height={34} />
+            Mealy
+          </div>
+          <h2>Dinner, sorted for the week.</h2>
+          <p className="lead">
+            Save your recipes, plan the week&apos;s dinners, and walk into the
+            shop with one list that has already done the adding up.
+          </p>
+          <a className="go" href="https://mealy.barrymichaeldoyle.com">
+            Open Mealy
+          </a>
+        </div>
+        <img
+          className="week"
+          src={mealyWeek}
+          alt="A week in Mealy: three planned dinners beside the shopping list they add up to"
+          width={956}
+          height={670}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div className="facts">
+        <span>Shared with your household</span>
+        <Shipped id="mealy" />
+        <a href={sourceUrl('mealy')}>Source</a>
+      </div>
+    </section>
+  );
+}
+
+const patchPulseWays = [
+  { name: 'CLI', about: 'Check a project from the terminal.' },
+  { name: 'VS Code', about: 'See updates next to your package.json.' },
+  { name: 'Slack', about: 'Get told when a package ships.' },
+  { name: 'Discord', about: 'The same, in your server.' },
+];
+
+export function PatchPulse() {
+  return (
+    <section className="panel pp" id="patch-pulse">
+      <img
+        className="logo"
+        src={patchPulseLogo}
+        alt="Patch Pulse"
+        width={720}
+        height={120}
+        loading="lazy"
+      />
+      <h2>Keep a pulse on your npm dependencies.</h2>
+      <ul className="ways">
+        {patchPulseWays.map(({ name, about }) => (
+          <li key={name}>
+            <b>{name}</b>
+            {about}
+          </li>
+        ))}
+      </ul>
+      <svg
+        className="beat"
+        viewBox="0 0 1986 200"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0 120H150L167 78L205 193L309 -40L397 176L432 55L457 120H996L1029 190L1084 38L1126 120H1986"
+          fill="none"
+          stroke="#25ED9C"
+          strokeWidth="4"
+        />
+      </svg>
+      <div className="facts">
+        <a
+          className="go"
+          href="https://barrymichaeldoyle.github.io/patch-pulse/"
+        >
+          Read the docs
+        </a>
+        <Shipped id="patchPulse" />
+        <a href={sourceUrl('patchPulse')}>Source</a>
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Flint is not Barry's project, so it is not ranked with the others. It keeps a
+ * fixed place after them however quiet his commits there have been.
+ */
+export function Flint() {
+  const merged = activity.flint.mergedPullRequests;
+  return (
+    <section className="panel flint" id="flint">
+      <div className="in">
+        <div>
+          <h2>
+            On the committer team at <em>Flint</em>.
+          </h2>
+          <p>
+            Flint is a fast, friendly linter for JavaScript, TypeScript and
+            more. It isn&apos;t my project. I&apos;m one of the volunteers who
+            triage issues, review pull requests and help push it forward.
+          </p>
+        </div>
+        <img
+          className="mark"
+          src={flintLogo}
+          alt="Flint"
+          width={137}
+          height={168}
+          loading="lazy"
+        />
+      </div>
+      <div className="facts">
+        <a className="go" href="https://flint.fyi">
+          flint.fyi
+        </a>
+        <span>{merged} pull requests merged</span>
+        <a href="https://flint.fyi/project/team/">Team page</a>
+        <a href={`https://github.com/${FLINT_REPO}`}>Source</a>
+      </div>
+    </section>
+  );
+}

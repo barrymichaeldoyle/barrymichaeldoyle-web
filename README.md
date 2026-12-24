@@ -2,6 +2,32 @@
 
 # barrymichaeldoyle.com
 
+A showcase of what Barry is building. The home page is one long scroll where
+each project gets a section in its own colours and type.
+
+## How it stays current
+
+`pnpm gen:activity` reads each project's commits from GitHub and writes
+`src/data/activity.gen.json`: commits this year, the last commit date and a
+focus score for the last 30 days. The home page orders its sections by that
+score, so steady recent work rises to the top. `pnpm build` runs it first.
+
+The script uses `GITHUB_TOKEN`, or the `gh` CLI's token when that is not set.
+The token must be able to read the private project repos. Without a token the
+build keeps the committed file.
+
+`.github/workflows/refresh.yml` rebuilds and deploys once a day. It needs the
+`ACTIVITY_GITHUB_TOKEN`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
+repository secrets.
+
+To add a project, add its repo to `src/data/repos.ts` and its section to
+`src/screens/Home/sections.tsx`.
+
+## Pages that must keep their URLs
+
+`/howzit/`, `/howzit/privacy/`, `/howzit/terms/`, `/sudoku/` and
+`/app-ads.txt` are linked from the App Store and from inside the apps.
+
 ## Deployment
 
 The site runs on Cloudflare Workers through the official Cloudflare Vite plugin.

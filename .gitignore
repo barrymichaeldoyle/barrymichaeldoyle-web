@@ -13,3 +13,6 @@ dist
 .tanstack
 .agents
 skills-lock.json
+
+# Design sketches and screenshots
+.impeccable

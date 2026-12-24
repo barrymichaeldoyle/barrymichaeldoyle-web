@@ -1,5 +1,6 @@
 import handler, { createServerEntry } from '@tanstack/react-start/server-entry';
 import { canonicalRedirectUrl } from '~/lib/canonicalUrl';
+import { isRetiredPath } from '~/lib/retiredPaths';
 
 const securityHeaders = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -28,6 +29,13 @@ export default createServerEntry({
       // but makes a bad local redirect impossible to shake off. Locally, keep it
       // temporary so a fix takes effect on the next request.
       return Response.redirect(redirectUrl, isHttps ? 308 : 307);
+    }
+
+    // Temporary, so a page that comes back later is not stuck behind a cached
+    // redirect.
+    const url = new URL(request.url);
+    if (isRetiredPath(url.pathname)) {
+      return Response.redirect(new URL('/', url), 302);
     }
 
     const response = await handler.fetch(request);

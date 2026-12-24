@@ -6,11 +6,8 @@ import {
 } from '@tanstack/react-router';
 import { type ReactNode } from 'react';
 import { PostHogInit } from '~/components/analytics/PostHogInit';
-import { Footer } from '~/components/layout/Footer';
-import { Header } from '~/components/layout/Header';
-import { LazyAurora } from '~/components/lazy/LazyAurora';
 import { NotFound } from '~/components/NotFound';
-import { OG_IMAGE, SITE_URL } from '~/constants';
+import { BIO, OG_IMAGE, SITE_NAME, SITE_URL } from '~/constants';
 import { seo } from '~/lib/seo';
 import appCss from '~/styles/app.css?url';
 
@@ -19,11 +16,10 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { name: 'theme-color', content: '#060010' },
+      { name: 'theme-color', content: '#062436' },
       ...seo({
-        title: 'Barry Michael Doyle - Staff Engineer & Side Project Builder',
-        description:
-          'Software engineer in Cape Town with 13+ years across fintech, healthcare and crypto. I build products for fun, and take on small, well-scoped weekend projects.',
+        title: SITE_NAME,
+        description: BIO,
         image: OG_IMAGE,
         url: SITE_URL,
       }),
@@ -31,12 +27,6 @@ export const Route = createRootRoute({
     links: [
       { rel: 'stylesheet', href: appCss },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
-      {
-        rel: 'alternate',
-        type: 'application/rss+xml',
-        title: 'Barry Michael Doyle Blog',
-        href: '/rss.xml',
-      },
     ],
   }),
   component: RootComponent,
@@ -62,19 +52,10 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
           Skip to main content
         </a>
         <PostHogInit />
-        <Header />
-        <main
-          id="main"
-          tabIndex={-1}
-          className="mx-auto w-full max-w-4xl flex-1 px-3 pt-20 outline-none"
-        >
+        <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
         <Scripts />
-        <div className="absolute -z-1 h-[50vh] w-full bg-background print:hidden">
-          <LazyAurora speed={0.5} amplitude={1} />
-        </div>
       </body>
     </html>
   );

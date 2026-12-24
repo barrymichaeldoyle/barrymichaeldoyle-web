@@ -28,7 +28,6 @@
       "!/*.svg",
       "!/app-ads.txt",
       "!/robots.txt",
-      "!/rss.xml",
       "!/sitemap.xml",
     ],
   },

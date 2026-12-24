@@ -1,0 +1,48 @@
+# Design
+
+## The idea
+
+The home page is a workshop tour. Barry's own frame opens and closes it, and
+every project in between is shown in that project's real colours, type and
+artwork. Sections change look with a hard cut. Nothing is unified on purpose.
+
+## Barry's frame
+
+Used for the hero, the closing list, the fixed name and the not-found page.
+
+- Ground: `#062436`, lit by the blue of the profile photo (`#1c5a82`).
+- Text: `#f2f7fa`, secondary `#cfe0ea`.
+- Type: Bricolage Grotesque. Name at weight 800, tight; bio at 400.
+- The photo has no frame. Its own blue background fades into the ground. A new
+  photo should keep a blue background in the same range.
+- The closing list sits on `#0e0e0d` with `#33332f` rules.
+
+## Project sections
+
+Each section takes its palette and type from the product itself. Check the
+product before changing one.
+
+| Section          | Ground                     | Accent                            | Type                          |
+| ---------------- | -------------------------- | --------------------------------- | ----------------------------- |
+| Howzit           | `#000`                     | orange `#ff7a2e`, green `#a8f000` | system sans, 800              |
+| Grand Prix Picks | lime `#d4ff3f`             | ink `#101113`                     | Archivo, IBM Plex Mono        |
+| Offline Sudoku   | `#ffe68e`                  | green `#103624`                   | Fredoka                       |
+| TRMNL Games      | `#15122b`                  | gold `#ffd166`                    | Pixelify Sans, Press Start 2P |
+| Dispatchlet      | `#121614`                  | pine `#5cc9a8`                    | Schibsted Grotesk             |
+| Report Buddy     | sky `#f0f9ff` to `#dbeafe` | `#0369a1`                         | Noto Sans                     |
+| Mealy            | `#faf7f0`                  | basil `#2d5a3d`, tomato `#c8442c` | Fraunces, Inter               |
+| Patch Pulse      | `#020403`                  | mint `#25ed9c`                    | Inter                         |
+| Flint            | navy `#0b1628`             | ember `#f58a3a`                   | Platypi                       |
+
+## Rules
+
+- Sections are ordered by recent focus, read from GitHub. The page never
+  explains the ordering.
+- Flint is a role, not a project, so it has a fixed place after the projects.
+- Every section ends with one action and a line of facts: platforms, commits
+  this year, last shipped, source.
+- Example content that is not real product data is labelled as an example.
+- No employer, no location, no blog, no "work with me".
+- The Howzit and Sudoku pages wear their own product's look, and their wording
+  is factual and legal. Restyle freely; change words only with Barry.
+- Fonts are self-hosted through `@fontsource` packages.
