@@ -61,6 +61,12 @@ ul {
   display: flex;
   flex-direction: column;
 }
+/* On small screens a section is only as tall as what is in it. */
+@media (max-width: 1000px) {
+  .panel {
+    min-height: 0;
+  }
+}
 .facts {
   margin-top: auto;
   padding-top: 40px;
@@ -246,6 +252,13 @@ ul {
 .hero h1 {
   /* Sized so the full name runs edge to edge on one line. */
   font-size: min(10.7vw, 15rem);
+}
+@media (min-width: 1000px) {
+  .hero h1 {
+    font-size: min(11.05vw, 15rem);
+  }
+}
+.hero h1 {
   line-height: 0.9;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -343,11 +356,22 @@ ul {
   position: relative;
   z-index: 2;
 }
+.gpp .eg {
+  margin-top: clamp(24px, 4vh, 44px);
+  font:
+    500 13px/1 'IBM Plex Mono',
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+  position: relative;
+  z-index: 2;
+}
 .gpp .grid {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: clamp(24px, 4vh, 44px);
+  margin-top: 12px;
   max-width: 760px;
   position: relative;
   z-index: 2;
@@ -448,6 +472,21 @@ ul {
     width: 44vw;
   }
 }
+@media (max-width: 480px) {
+  /* Three and two, so the fifth tile is not left alone on a row. */
+  .gpp .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-left: 6px;
+  }
+  .gpp .grid li {
+    min-width: 0;
+    padding: 10px 10px 10px 12px;
+  }
+  .gpp .grid b {
+    font-size: 24px;
+  }
+}
 
 /* ---------- Howzit ---------- */
 .howzit {
@@ -517,7 +556,7 @@ ul {
   align-items: flex-start;
 }
 .howzit .screens img {
-  width: clamp(150px, 19vw, 280px);
+  width: clamp(150px, 16.4vw, 280px);
   border-radius: clamp(22px, 3vw, 42px);
   border: 6px solid #2c2c2e;
   flex: none;
@@ -526,7 +565,7 @@ ul {
   margin-top: 56px;
 }
 .howzit .screens .watch {
-  width: clamp(110px, 13vw, 190px);
+  width: clamp(110px, 11vw, 190px);
   border-radius: 28px;
   margin-top: 110px;
 }
@@ -550,7 +589,8 @@ ul {
 @media (max-width: 1000px) {
   .howzit .screens {
     overflow-x: auto;
-    margin-right: -20px;
+    margin-right: calc(-1 * clamp(20px, 5vw, 80px));
+    margin-bottom: -8vh;
   }
 }
 
@@ -575,6 +615,7 @@ ul {
     500 clamp(20px, 2.2vw, 30px)/1.25 'Fredoka Variable',
     sans-serif;
   max-width: 22ch;
+  text-wrap: balance;
 }
 .sudoku .facts {
   margin-top: 28px;
@@ -600,6 +641,22 @@ ul {
 .sudoku .art img {
   width: 100%;
   mix-blend-mode: multiply;
+}
+@media (max-width: 1000px) {
+  .sudoku .art {
+    margin-top: 40px;
+  }
+}
+@media (max-width: 600px) {
+  /* The drawing is wide, so on a phone it is shown larger and cropped. */
+  .sudoku .art {
+    overflow: hidden;
+  }
+  .sudoku .art img {
+    width: 150%;
+    max-width: none;
+    margin-left: -25%;
+  }
 }
 
 /* ---------- Report Buddy ---------- */
@@ -631,7 +688,7 @@ ul {
   line-height: 1.06;
   font-weight: 800;
   letter-spacing: -0.03em;
-  max-width: 17ch;
+  max-width: 22ch;
   text-wrap: balance;
 }
 .rb h2 em {
@@ -643,21 +700,6 @@ ul {
   font-size: clamp(17px, 1.5vw, 21px);
   color: #475569;
   max-width: 44ch;
-}
-.rb .tests {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  justify-content: center;
-  margin-top: 22px;
-}
-.rb .tests li {
-  font-size: 14px;
-  font-weight: 600;
-  color: #0369a1;
-  background: #e0f2fe;
-  border-radius: 999px;
-  padding: 6px 14px;
 }
 .rb .facts {
   margin-top: 26px;
@@ -796,8 +838,6 @@ ul {
   max-width: 42ch;
 }
 .mealy .go {
-  display: inline-block;
-  margin-top: 26px;
   --go: #c8442c;
   --go-ink: #fff;
   font-weight: 600;
@@ -813,6 +853,9 @@ ul {
 @media (max-width: 900px) {
   .mealy .wrap {
     grid-template-columns: 1fr;
+  }
+  .mealy .week {
+    margin-bottom: 40px;
   }
 }
 
@@ -946,7 +989,7 @@ ul {
 }
 .trmnl .device {
   margin-top: clamp(28px, 5vh, 52px);
-  width: min(760px, 100%);
+  width: min(640px, 100%);
   background: #3a3566;
   border: 3px solid #0c0a1c;
   border-radius: 22px;
@@ -962,7 +1005,15 @@ ul {
   display: flex;
   gap: 6px;
   margin-top: 22px;
-  width: min(760px, 100%);
+  width: min(640px, 100%);
+}
+@media (max-width: 600px) {
+  .trmnl .floors {
+    flex-wrap: wrap;
+  }
+  .panel.trmnl .floors img {
+    flex: 1 1 calc(50% - 3px);
+  }
 }
 .trmnl .floors img {
   flex: 1;
@@ -1636,7 +1687,7 @@ ul {
   border-radius: 16px;
   box-shadow: 0 30px 50px -28px rgba(38, 33, 21, 0.45);
 }
-@media (max-width: 900px) {
+@media (max-width: 700px) {
   .disp .run {
     overflow-x: auto;
     margin-right: calc(-1 * clamp(20px, 5vw, 80px));

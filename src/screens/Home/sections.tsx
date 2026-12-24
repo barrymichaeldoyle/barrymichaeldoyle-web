@@ -120,7 +120,8 @@ export function GrandPrixPicks() {
         Grand Prix Picks
       </div>
       <h2>Predict the F1 Top 5, session by session.</h2>
-      <ul className="grid" aria-label="An example top five">
+      <p className="eg">An example top five</p>
+      <ul className="grid">
         {exampleTopFive.map(({ position, driver, team }) => (
           <li key={position} style={{ '--t': team } as CSSProperties}>
             <small>{position}</small>
@@ -139,7 +140,7 @@ export function GrandPrixPicks() {
         <a className="go" href="https://grandprixpicks.com">
           Play it
         </a>
-        <span>Web, iOS and Android</span>
+        <span>Web and iOS. Android in beta.</span>
         <SourceLink href={sourceUrl('gpp')} />
       </div>
       <div className="cheq" aria-hidden="true" />
@@ -194,9 +195,8 @@ export function TrmnlPlugins() {
           />
           <h2>Plugins for the e-ink screen on your desk.</h2>
           <p className="lead">
-            Each one puts a single thing on a TRMNL display and keeps it up to
-            date: the race weekend, your notes, a verse, the day&apos;s
-            earnings.
+            TRMNL is an e-ink display for the things you want to see at a
+            glance. These are the plugins I&apos;ve published for it.
           </p>
           <div className="facts">
             <a className="go" href={trmnlRecipesUrl}>
@@ -231,10 +231,10 @@ export function TrmnlPlugins() {
 export function TrmnlGames() {
   return (
     <section className="panel trmnl" id="trmnl">
-      <h2>Games that play themselves on your TRMNL</h2>
+      <h2>Games that play themselves on your TRMNL.</h2>
       <p className="lead">
-        Every fifteen minutes, day and night, each game takes a turn on our
-        servers and your e-ink screen shows what happened.
+        Every fifteen minutes, day and night, each game takes a turn and your
+        e-ink screen shows what happened.
       </p>
       <div className="device">
         <img
@@ -277,10 +277,10 @@ export function Dispatchlet() {
           Dispatch<em>let</em>
         </div>
         <div className="award">
-          <b>Commit Award winner</b>One of 16 apps Buffer picked
+          <b>Buffer Commit Award winner</b>One of 16 apps picked
         </div>
       </div>
-      <h2>Fresh posts on your topic, researched and written for you.</h2>
+      <h2>Finds stories on your topic and writes your Buffer posts.</h2>
       <div className="run">
         <img
           src={dispatchletRun}
@@ -309,15 +309,11 @@ export function ReportBuddy() {
         Report Buddy
       </div>
       <h2>
-        From raw test scores to a <em>neuropsychological report</em>
+        From raw test scores to a <em>neuropsychological report</em>.
       </h2>
-      <p className="lead">Enter the scores. Review the draft. Make it yours.</p>
-      <ul className="tests" aria-label="Tests shown in the example">
-        <li>RAVLT</li>
-        <li>SDMT</li>
-        <li>TMT A</li>
-        <li>TMT B</li>
-      </ul>
+      <p className="lead">
+        Enter the test results and it drafts the report, ready for you to edit.
+      </p>
       <div className="facts">
         <a className="go" href="https://report-buddy.com">
           Visit Report Buddy
@@ -349,12 +345,9 @@ export function Mealy() {
           </div>
           <h2>Dinner, sorted for the week.</h2>
           <p className="lead">
-            Save your recipes, plan the week&apos;s dinners, and walk into the
-            shop with one list that has already done the adding up.
+            Save your recipes and plan the week&apos;s dinners. Mealy writes the
+            shopping lists, split by shop, with the quantities added up.
           </p>
-          <a className="go" href="https://mealy.barrymichaeldoyle.com">
-            Open Mealy
-          </a>
         </div>
         <img
           className="week"
@@ -367,6 +360,9 @@ export function Mealy() {
         />
       </div>
       <div className="facts">
+        <a className="go" href="https://mealy.barrymichaeldoyle.com">
+          Open Mealy
+        </a>
         <span>Shared with your household</span>
         <SourceLink href={sourceUrl('mealy')} />
       </div>
@@ -376,9 +372,12 @@ export function Mealy() {
 
 const patchPulseWays = [
   { name: 'CLI', about: 'Check a project from the terminal.' },
-  { name: 'VS Code', about: 'See updates next to your package.json.' },
+  {
+    name: 'VS Code',
+    about: 'See updates next to your package.json. In development.',
+  },
   { name: 'Slack', about: 'Get told when a package ships.' },
-  { name: 'Discord', about: 'The same, in your server.' },
+  { name: 'Discord', about: 'Release alerts in your server.' },
 ];
 
 /**
@@ -454,7 +453,7 @@ export function Flint() {
           <p>
             Flint is a fast, friendly linter for JavaScript, TypeScript and
             more. It isn&apos;t my project. I&apos;m one of the volunteers who
-            triage issues, review pull requests and help push it forward.
+            triage issues and review pull requests.
           </p>
         </div>
         <img
@@ -468,7 +467,7 @@ export function Flint() {
       </div>
       <div className="facts">
         <a className="go" href="https://flint.fyi">
-          flint.fyi
+          Visit Flint
         </a>
         <a href="https://flint.fyi/project/team/">Team page</a>
         <SourceLink href={`https://github.com/${FLINT_REPO}`} />

@@ -45,6 +45,8 @@ product before changing one.
   explains the ordering.
 - Flint is a role, not a project, so it has a fixed place after the projects.
 - Every section ends with one action and a line of facts: platforms and source.
+  Say what is true today: a thing in beta or not released is labelled so.
+- On screens under 1000px a section is only as tall as its content.
   No commit counts or dates.
 - Past the hero, a tab hanging from the top edge carries the portrait, name
   and social icons, in the colours of the section under it. Its border is that
