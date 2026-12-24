@@ -65,7 +65,7 @@ export function NameMark() {
         <span className="pic">
           <img src={barry} alt="" width={800} height={800} />
         </span>
-        Barry Michael Doyle
+        <span className="nm">Barry Michael Doyle</span>
       </a>
       <nav aria-label="Barry elsewhere">
         {socials.map(({ name, href, path }) => (

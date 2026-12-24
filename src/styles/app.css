@@ -101,18 +101,21 @@ a.src:focus-visible {
   color: var(--link-ink, #fff);
 }
 /* Where a project's code lives, or that it is closed, sits in the top right
-   corner of its section, out of the way of the main action. */
+   corner of its section, in the padding above the content so it can never
+   land on anything at any width. */
 .src {
   position: absolute;
   z-index: 3;
-  top: clamp(72px, 9vh, 120px);
+  top: 30px;
   right: clamp(20px, 5vw, 80px);
   font:
     600 15px/1.2 system-ui,
     sans-serif;
 }
 a.src {
-  margin: -8px -12px 0 0;
+  /* 44px tall to tap, without moving the label. */
+  padding-block: 13px;
+  margin: -13px -12px 0 0;
 }
 .src svg {
   width: 18px;
@@ -121,12 +124,6 @@ a.src {
 .src.closed {
   font-weight: 500;
   opacity: 0.6;
-}
-/* On a phone the corner sits above the brand line, clear of it. */
-@media (max-width: 600px) {
-  .src {
-    top: 30px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -562,6 +559,11 @@ a.src {
   letter-spacing: -0.025em;
   max-width: 13ch;
 }
+@media (min-width: 600px) {
+  .howzit h2 {
+    max-width: 15ch;
+  }
+}
 .howzit h2 em {
   font-style: normal;
   color: #ff7a2e;
@@ -784,8 +786,6 @@ a.src {
   flex-wrap: wrap;
   gap: 16px 28px;
   align-items: center;
-  /* Leaves the corner to the source link. */
-  padding-right: 110px;
 }
 .disp .brand {
   width: auto;
@@ -962,7 +962,8 @@ a.src {
 }
 .tp .go {
   --go: #f8654b;
-  --go-ink: #fff;
+  /* Dark on TRMNL's orange: white is only 3:1. */
+  --go-ink: #22201e;
   display: inline-flex;
   align-items: center;
   height: 48px;
@@ -1200,6 +1201,11 @@ a.src {
   padding-top: 0;
   margin-bottom: clamp(120px, 18vh, 180px);
 }
+@media (max-width: 1000px) {
+  .pp .facts {
+    margin-bottom: 96px;
+  }
+}
 .pp .go {
   --go: #25ed9c;
   --go-ink: #04140d;
@@ -1296,6 +1302,7 @@ a.src {
   min-height: auto;
 }
 .rest h2 {
+  text-wrap: balance;
   font-size: clamp(2rem, 4.6vw, 3.6rem);
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -1750,9 +1757,6 @@ a.src {
   box-shadow: 0 30px 50px -28px rgba(38, 33, 21, 0.45);
 }
 @media (max-width: 700px) {
-  .disp .top {
-    padding-right: 0;
-  }
   .disp .award {
     gap: 8px;
     padding: 8px 12px 8px 10px;
@@ -1791,5 +1795,143 @@ a.src {
 @media (prefers-reduced-motion: reduce) {
   .disp .run img {
     animation: none;
+  }
+}
+
+/* ---------- Small-screen refinements ---------- */
+.sudoku .lead span {
+  display: block;
+}
+.go {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+/* Five picks stay in one row until there is room for the wide tiles. */
+@media (min-width: 481px) and (max-width: 760px) {
+  .gpp .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    margin-inline: 6px;
+  }
+  .gpp .grid li {
+    min-width: 0;
+    padding: 10px 10px 10px 12px;
+  }
+  .gpp .grid b {
+    font-size: 24px;
+  }
+}
+@media (max-width: 480px) {
+  .gpp .grid {
+    margin-inline: 6px;
+  }
+}
+@media (max-width: 700px) {
+  /* The button comes before the phone, next to the copy it belongs to. */
+  .disp .facts {
+    order: 1;
+    margin-top: 24px;
+  }
+  .disp .run {
+    order: 2;
+  }
+}
+@media (max-width: 380px) {
+  .disp .award .cup {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  /* The tab drops the name so it stays clear of each section's corner link. */
+  .me .nm {
+    display: none;
+  }
+  /* The editor is cropped to its left half so the report can be read. */
+  .rb .win img {
+    width: 170%;
+    max-width: none;
+  }
+}
+.mealy .week {
+  border-radius: 3.35% / 4.78%;
+}
+
+/* ---------- Mid-width refinements ---------- */
+/* Beside the phones, the five picks share whatever width is left. */
+@media (min-width: 1001px) and (max-width: 1500px) {
+  .gpp .grid,
+  .gpp .facts {
+    max-width: min(640px, calc(100% - 47vw));
+  }
+  .gpp .grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .gpp .grid li {
+    min-width: 0;
+    padding: 10px 10px 10px 12px;
+  }
+  .gpp .grid b {
+    font-size: 24px;
+  }
+}
+@media (min-width: 601px) and (max-width: 1000px) {
+  .gpp .phones img {
+    width: 34vw;
+  }
+  /* All four phones and the watch fit across. */
+  .howzit .screens img {
+    width: 17vw;
+  }
+  .howzit .screens .watch {
+    width: 11vw;
+  }
+}
+/* On a tablet the run is the phone version, beside the copy. */
+@media (min-width: 701px) and (max-width: 1000px) {
+  .disp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-rows: auto auto 1fr;
+    column-gap: clamp(28px, 5vw, 56px);
+    align-items: start;
+  }
+  .disp .top,
+  .disp h2,
+  .disp .facts {
+    grid-column: 1;
+  }
+  .disp .facts {
+    margin-top: 28px;
+    padding-top: 0;
+  }
+  .disp .run {
+    grid-column: 2;
+    grid-row: 1 / 4;
+    width: 300px;
+    aspect-ratio: 9 / 17;
+    container-type: size;
+    margin-top: 0;
+    overflow: hidden;
+    border: 8px solid #28302c;
+    border-radius: 36px;
+    background: #121614;
+  }
+  .disp .run img {
+    animation: disp-pan 36s ease-in-out infinite alternate;
+  }
+}
+/* Mealy's button stays with the copy rather than at the foot of the section. */
+@media (min-width: 901px) {
+  .mealy {
+    justify-content: center;
+  }
+  .mealy .wrap {
+    flex: none;
+  }
+  .mealy .facts {
+    margin-top: clamp(36px, 6vh, 64px);
   }
 }

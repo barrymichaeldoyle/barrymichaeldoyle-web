@@ -159,7 +159,8 @@ export function Sudoku() {
       <SourceLink href={sourceUrl('sudoku')} />
       <h2>sudoku</h2>
       <p className="lead">
-        Classic puzzles. Works offline. No ads while you solve.
+        <span>Classic puzzles.</span> <span>Works offline.</span>{' '}
+        <span>No ads while you solve.</span>
       </p>
       <div className="facts">
         <a className="go" href={links.sudokuAppStore}>
@@ -331,7 +332,7 @@ export function Dispatchlet() {
             slowly inside a phone frame. */}
         <picture>
           <source
-            media="(max-width: 700px)"
+            media="(max-width: 1000px)"
             srcSet={dispatchletRunPhone}
             width={700}
             height={2764}
