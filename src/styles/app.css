@@ -93,14 +93,23 @@ ul {
   gap: 6px;
   padding: 8px 12px 8px 10px;
   border-radius: 0 0 18px 18px;
-  background: #062436;
-  box-shadow: 0 6px 20px -8px rgba(0, 0, 0, 0.5);
+  background: var(--me-bg, #062436);
+  /* The edge and the shadows lift the tab off a section of its own colour. */
+  border: 1.5px solid color-mix(in srgb, var(--me, #f2f7fa) 30%, transparent);
+  border-top: 0;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.3),
+    0 8px 16px -4px rgba(0, 0, 0, 0.35),
+    0 20px 36px -12px rgba(0, 0, 0, 0.4);
   font:
     700 15px/1 'Bricolage Grotesque Variable',
     sans-serif;
-  color: #f2f7fa;
+  color: var(--me, #f2f7fa);
   letter-spacing: -0.01em;
   transition:
+    color 0.3s,
+    background-color 0.3s,
+    border-color 0.3s,
     opacity 0.3s,
     transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -124,7 +133,7 @@ ul {
   flex: none;
   border-radius: 50%;
   overflow: hidden;
-  box-shadow: 0 0 0 2px #3d8dbd;
+  box-shadow: 0 0 0 2px currentColor;
 }
 .me .pic img {
   width: 124%;
@@ -140,12 +149,12 @@ ul {
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  color: #a9cde3;
+  color: color-mix(in srgb, var(--me, #f2f7fa) 62%, transparent);
   transition: color 0.2s ease-out;
 }
 .me nav a:hover,
 .me nav a:focus-visible {
-  color: #fff;
+  color: var(--me, #f2f7fa);
 }
 .me nav svg {
   width: 18px;
