@@ -58,9 +58,10 @@ export function HowzitScreen() {
           >
             {HOWZIT_CONTACT_EMAIL}
           </a>
-          . To cancel Plus, open your App Store settings and choose
-          Subscriptions. To delete your account and everything in it, open
-          Profile in the app and choose Delete account.
+          . To cancel Plus, open Subscriptions in the store you bought it from,
+          either your App Store settings or Google Play. To delete your account
+          and everything in it, open Profile in the app and choose Delete
+          account.
         </p>
       </section>
 
