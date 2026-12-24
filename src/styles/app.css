@@ -2008,9 +2008,12 @@ a.src {
 .sudoku .hd .src {
   margin-top: 0;
 }
-.trmnl .hd .logo {
-  width: clamp(110px, 10vw, 150px);
-  filter: invert(1);
+.trmnl .hd .brand {
+  font:
+    400 22px/1 'Pixelify Sans Variable',
+    sans-serif;
+  color: var(--accent);
+  white-space: nowrap;
 }
 .trmnl .hd {
   margin-bottom: clamp(24px, 4vh, 40px);

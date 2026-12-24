@@ -249,14 +249,7 @@ export function TrmnlGames() {
   return (
     <section className="panel trmnl" id="trmnl">
       <div className="hd mid">
-        <img
-          className="logo"
-          src={trmnlLogo}
-          alt="TRMNL"
-          width={216}
-          height={45}
-          loading="lazy"
-        />
+        <div className="brand">TRMNL Games</div>
         <SourceLink href={sourceUrl('trmnl')} />
       </div>
       <h2>Games that play themselves on your TRMNL.</h2>
