@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { type CSSProperties } from 'react';
+import appStoreBadge from '~/assets/app-store-badge.svg';
 import boilerRoom from '~/assets/boiler_room.png';
 import bufferCommit from '~/assets/buffer-commit-lockup.svg';
 import cafeteriaDepths from '~/assets/cafeteria_depths.png';
@@ -9,6 +10,7 @@ import dispatchletRunPhone from '~/assets/dispatchlet-run-phone.webp';
 import dispatchletRun from '~/assets/dispatchlet-run.webp';
 import dispatchletWordmark from '~/assets/dispatchlet-wordmark.svg';
 import flintLogo from '~/assets/flint-logo.svg';
+import googlePlayBadge from '~/assets/google-play-badge.png';
 import gppBoard from '~/assets/gpp-board.webp';
 import gppMark from '~/assets/gpp-mark.svg';
 import gppTop5 from '~/assets/gpp-top5.webp';
@@ -53,6 +55,40 @@ function SourceLink({ href }: { href: string }) {
       <SocialIcon path={githubPath} />
       Source
     </a>
+  );
+}
+
+/** The stores' own badges, each a link to the app's listing. */
+function StoreBadges({
+  appStore,
+  playStore,
+}: {
+  appStore?: string;
+  playStore?: string;
+}) {
+  return (
+    <span className="stores">
+      {appStore && (
+        <a className="store" href={appStore}>
+          <img
+            src={appStoreBadge}
+            alt="Download on the App Store"
+            width={120}
+            height={40}
+          />
+        </a>
+      )}
+      {playStore && (
+        <a className="store" href={playStore}>
+          <img
+            src={googlePlayBadge}
+            alt="Get it on Google Play"
+            width={564}
+            height={168}
+          />
+        </a>
+      )}
+    </span>
   );
 }
 
@@ -160,7 +196,8 @@ export function GrandPrixPicks() {
         <a className="go" href="https://grandprixpicks.com">
           Play it
         </a>
-        <span>Web and iOS. Android in beta.</span>
+        <StoreBadges appStore={links.gppAppStore} />
+        <span>Android in beta.</span>
       </div>
       <div className="cheq" aria-hidden="true" />
     </section>
@@ -179,9 +216,10 @@ export function Sudoku() {
         <span>No ads while you solve.</span>
       </p>
       <div className="facts">
-        <a className="go" href={links.sudokuAppStore}>
-          Get it for iPhone
-        </a>
+        <StoreBadges
+          appStore={links.sudokuAppStore}
+          playStore={links.sudokuPlayStore}
+        />
       </div>
       <div className="art">
         <img

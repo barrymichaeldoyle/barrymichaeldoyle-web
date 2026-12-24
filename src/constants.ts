@@ -14,6 +14,9 @@ export const links = {
   twitter: 'https://x.com/barrymdoyle',
   email: 'mailto:barry@barrymichaeldoyle.com',
   sudokuAppStore: 'https://apps.apple.com/app/offline-sudoku/id6782209083',
+  sudokuPlayStore:
+    'https://play.google.com/store/apps/details?id=com.barrymichaeldoyle.sudokuoffline',
+  gppAppStore: 'https://apps.apple.com/app/grand-prix-picks/id6810265048',
   sudokuSite: 'https://barrymichaeldoyle.github.io/sudoku-offline/',
   sudokuRepo: 'https://github.com/barrymichaeldoyle/sudoku-offline',
 } as const;
