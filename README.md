@@ -20,6 +20,9 @@ build keeps the committed file.
 `ACTIVITY_GITHUB_TOKEN`, `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`
 repository secrets.
 
+`.github/workflows/preview.yml` uploads each pull request as an undeployed
+Worker version and comments its preview URL. It uses the same secrets.
+
 To add a project, add its repo to `src/data/repos.ts` and its section to
 `src/screens/Home/sections.tsx`.
 
