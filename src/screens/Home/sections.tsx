@@ -76,7 +76,10 @@ export function Howzit() {
         Howzit: Health Coach
       </div>
       <h2>
-        Tell it what you <em>ate</em>. It does the counting.
+        <span>
+          Tell it what you <em>ate</em>.
+        </span>{' '}
+        <span>It does the counting.</span>
       </h2>
       <p className="lead">
         A health coach you talk to. It logs your food and training and helps you
@@ -240,8 +243,8 @@ export function TrmnlGames() {
       <SourceLink href={sourceUrl('trmnl')} />
       <h2>Games that play themselves on your TRMNL.</h2>
       <p className="lead">
-        Every fifteen minutes, day and night, each game takes a turn and your
-        e-ink screen shows what happened.
+        Every fifteen minutes, day and night, each game takes a turn and your{' '}
+        <span className="nb">e-ink</span> screen shows what happened.
       </p>
       <div className="device">
         <img

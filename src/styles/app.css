@@ -123,7 +123,7 @@ a.src {
 }
 .src.closed {
   font-weight: 500;
-  opacity: 0.6;
+  color: color-mix(in srgb, currentColor 72%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -1317,7 +1317,7 @@ a.src {
 }
 .rest li a {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto;
+  grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr) auto;
   align-items: center;
   gap: 24px;
   padding: 18px 12px;
@@ -1933,5 +1933,46 @@ a.src {
   }
   .mealy .facts {
     margin-top: clamp(36px, 6vh, 64px);
+  }
+}
+
+/* ---------- Wide-screen refinements ---------- */
+/* One sentence a line where there is room; on a phone it just flows. */
+@media (min-width: 600px) {
+  .howzit h2 {
+    max-width: none;
+  }
+  .howzit h2 > span {
+    display: block;
+  }
+}
+.nb {
+  white-space: nowrap;
+}
+/* Past 1500px the artwork keeps growing so sections do not hollow out. */
+@media (min-width: 1501px) {
+  .gpp .phones img {
+    width: clamp(310px, 21vw, 420px);
+  }
+  .gpp .grid {
+    max-width: 900px;
+  }
+  .gpp .grid li {
+    min-width: 150px;
+  }
+  .howzit .screens img {
+    width: clamp(280px, 16.4vw, 340px);
+  }
+  .howzit .screens .watch {
+    width: clamp(190px, 11vw, 230px);
+  }
+  .mealy .wrap {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .mealy .week {
+    max-width: 620px;
+  }
+  .pp .logo {
+    width: min(960px, 60%);
   }
 }
