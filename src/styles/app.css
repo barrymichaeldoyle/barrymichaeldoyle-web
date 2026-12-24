@@ -79,7 +79,8 @@ ul {
 }
 /* A secondary link is set in its section's accent. On hover a block of that
    accent fills in behind it and the label takes the section's ground. */
-.facts a:not(.go) {
+.facts a:not(.go),
+a.src {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -93,13 +94,39 @@ ul {
     color 0.18s ease-out;
 }
 .facts a:not(.go):hover,
-.facts a:not(.go):focus-visible {
+.facts a:not(.go):focus-visible,
+a.src:hover,
+a.src:focus-visible {
   background: var(--link, var(--accent, currentColor));
   color: var(--link-ink, #fff);
 }
-.facts .src svg {
+/* Where a project's code lives, or that it is closed, sits in the top right
+   corner of its section, out of the way of the main action. */
+.src {
+  position: absolute;
+  z-index: 3;
+  top: clamp(72px, 9vh, 120px);
+  right: clamp(20px, 5vw, 80px);
+  font:
+    600 15px/1.2 system-ui,
+    sans-serif;
+}
+a.src {
+  margin: -8px -12px 0 0;
+}
+.src svg {
   width: 18px;
   height: 18px;
+}
+.src.closed {
+  font-weight: 500;
+  opacity: 0.6;
+}
+/* On a phone the corner sits above the brand line, clear of it. */
+@media (max-width: 600px) {
+  .src {
+    top: 30px;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -512,7 +539,7 @@ ul {
       transparent 70%
     );
 }
-.howzit > * {
+.howzit > :not(.src) {
   position: relative;
 }
 .howzit .brand {
@@ -755,31 +782,58 @@ ul {
 .disp .top {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
-  justify-content: space-between;
+  gap: 16px 28px;
   align-items: center;
+  /* Leaves the corner to the source link. */
+  padding-right: 110px;
 }
 .disp .brand {
-  font-size: 30px;
-  font-weight: 500;
-  letter-spacing: -0.035em;
-}
-.disp .brand em {
-  font-style: normal;
-  color: #5cc9a8;
+  width: auto;
+  height: 34px;
 }
 .disp .award {
-  border: 1px solid #28302c;
-  background: #1a201d;
-  padding: 10px 16px;
-  font-size: 15px;
-  color: #98a29d;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  padding: 10px 18px 10px 14px;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  background: #18211d;
+  color: #b9c3bd;
+  font-size: 14px;
+  line-height: 1.35;
+  transition: border-color 150ms;
+}
+.disp .award:hover {
+  border-color: #b0ec9c;
+}
+.disp .award img {
+  flex: none;
+  width: auto;
+  height: 35px;
+  margin-right: 6px;
+  padding-right: 16px;
+  border-right: 1px solid rgb(255 255 255 / 0.22);
+}
+.disp .award .cup {
+  flex: none;
+  color: #f5cf7a;
 }
 .disp .award b {
-  color: #ecefec;
-  font-weight: 500;
   display: block;
-  font-size: 17px;
+  color: #fff;
+  font-weight: 500;
+}
+.disp h2 .buffer {
+  white-space: nowrap;
+}
+.disp h2 .buffer svg {
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-right: 0.14em;
+  vertical-align: -0.02em;
+  fill: currentColor;
 }
 .disp h2 {
   margin-top: clamp(28px, 5vh, 56px);
@@ -794,8 +848,9 @@ ul {
   color: #98a29d;
 }
 .disp .go {
-  --go: #ecefec;
+  --go: #5cc9a8;
   --go-ink: #121614;
+  min-height: 44px;
   font-weight: 500;
   padding: 12px 18px;
 }
@@ -1695,7 +1750,46 @@ ul {
   box-shadow: 0 30px 50px -28px rgba(38, 33, 21, 0.45);
 }
 @media (max-width: 700px) {
+  .disp .top {
+    padding-right: 0;
+  }
+  .disp .award {
+    gap: 8px;
+    padding: 8px 12px 8px 10px;
+    font-size: 13px;
+  }
+  .disp .award img {
+    height: 30px;
+    margin-right: 4px;
+    padding-right: 12px;
+  }
+  /* A phone, so the stacked run does not take four screens of height. */
   .disp .run {
-    border: 0;
+    width: min(300px, 100%);
+    aspect-ratio: 9 / 17;
+    container-type: size;
+    margin-inline: auto;
+    overflow: hidden;
+    border: 8px solid #28302c;
+    border-radius: 36px;
+    background: #121614;
+  }
+  .disp .run img {
+    animation: disp-pan 36s ease-in-out infinite alternate;
+  }
+}
+@keyframes disp-pan {
+  0%,
+  8% {
+    transform: translateY(0);
+  }
+  92%,
+  100% {
+    transform: translateY(calc(-100% + 100cqh));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .disp .run img {
+    animation: none;
   }
 }

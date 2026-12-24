@@ -1,10 +1,12 @@
 import { Link } from '@tanstack/react-router';
 import { type CSSProperties } from 'react';
 import boilerRoom from '~/assets/boiler_room.png';
+import bufferCommit from '~/assets/buffer-commit-lockup.svg';
 import cafeteriaDepths from '~/assets/cafeteria_depths.png';
 import deskCrawler from '~/assets/dc-screen.webp';
 import dispatchletRunPhone from '~/assets/dispatchlet-run-phone.webp';
 import dispatchletRun from '~/assets/dispatchlet-run.webp';
+import dispatchletWordmark from '~/assets/dispatchlet-wordmark.svg';
 import flintLogo from '~/assets/flint-logo.svg';
 import gppBoard from '~/assets/gpp-board.webp';
 import gppMark from '~/assets/gpp-mark.svg';
@@ -68,6 +70,7 @@ function Phone({ src, alt }: { src: string; alt: string }) {
 export function Howzit() {
   return (
     <section className="panel howzit" id="howzit">
+      <SourceLink href={sourceUrl('howzit')} />
       <div className="brand">
         <img src={howzitIcon} alt="" width={256} height={256} />
         Howzit: Health Coach
@@ -83,7 +86,6 @@ export function Howzit() {
         <Link className="go" to="/howzit/">
           About Howzit
         </Link>
-        <SourceLink href={sourceUrl('howzit')} />
       </div>
       <p className="status">
         In closed testing. Coming soon to iOS and Android.
@@ -118,6 +120,7 @@ const exampleTopFive = [
 export function GrandPrixPicks() {
   return (
     <section className="panel gpp" id="gpp">
+      <SourceLink href={sourceUrl('gpp')} />
       <div className="brand">
         <img src={gppMark} alt="" width={26} height={26} />
         Grand Prix Picks
@@ -144,7 +147,6 @@ export function GrandPrixPicks() {
           Play it
         </a>
         <span>Web and iOS. Android in beta.</span>
-        <SourceLink href={sourceUrl('gpp')} />
       </div>
       <div className="cheq" aria-hidden="true" />
     </section>
@@ -154,6 +156,7 @@ export function GrandPrixPicks() {
 export function Sudoku() {
   return (
     <section className="panel sudoku" id="sudoku">
+      <SourceLink href={sourceUrl('sudoku')} />
       <h2>sudoku</h2>
       <p className="lead">
         Classic puzzles. Works offline. No ads while you solve.
@@ -162,7 +165,6 @@ export function Sudoku() {
         <a className="go" href={links.sudokuAppStore}>
           Get it for iPhone
         </a>
-        <SourceLink href={sourceUrl('sudoku')} />
       </div>
       <div className="art">
         <img
@@ -186,6 +188,7 @@ const trmnlRecipesUrl = `https://trmnl.com/recipes?user_id=${TRMNL_USER_ID}`;
 export function TrmnlPlugins() {
   return (
     <section className="panel tp" id="trmnl-plugins">
+      <SourceLink href="https://github.com/barrymichaeldoyle/trmnl-plugins" />
       <div className="in">
         <div className="say">
           <img
@@ -205,7 +208,6 @@ export function TrmnlPlugins() {
             <a className="go" href={trmnlRecipesUrl}>
               See them on TRMNL
             </a>
-            <SourceLink href="https://github.com/barrymichaeldoyle/trmnl-plugins" />
           </div>
         </div>
         <ul className="plugins">
@@ -234,6 +236,7 @@ export function TrmnlPlugins() {
 export function TrmnlGames() {
   return (
     <section className="panel trmnl" id="trmnl">
+      <SourceLink href={sourceUrl('trmnl')} />
       <h2>Games that play themselves on your TRMNL.</h2>
       <p className="lead">
         Every fifteen minutes, day and night, each game takes a turn and your
@@ -266,26 +269,66 @@ export function TrmnlGames() {
           Start playing
         </a>
         <span>Desk Crawler and Idle Angler</span>
-        <SourceLink href={sourceUrl('trmnl')} />
       </div>
     </section>
   );
 }
 
+const bufferPath =
+  'M1.371 5.476L11.943 0l10.686 5.476-10.686 5.495zm3.36 4.81l7.212 3.547 7.288-3.547 3.398 1.655-10.686 5.202L1.371 11.94zm0 6.171l7.212 3.911 7.288-3.91 3.398 1.815L11.943 24 1.371 18.273z';
+
 export function Dispatchlet() {
   return (
     <section className="panel disp" id="dispatchlet">
+      <SourceLink href={sourceUrl('dispatchlet')} />
       <div className="top">
-        <div className="brand">
-          Dispatch<em>let</em>
-        </div>
-        <div className="award">
-          <b>Buffer Commit Award winner</b>One of 16 apps picked
-        </div>
+        <img
+          className="brand"
+          src={dispatchletWordmark}
+          alt="Dispatchlet"
+          width={100}
+          height={24}
+        />
+        <a
+          className="award"
+          href="https://buffer.com/resources/buffer-commit-winners-2026/"
+        >
+          <img src={bufferCommit} alt="Buffer Commit" width={83} height={35} />
+          <svg
+            className="cup"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M7 3.5h10v5.5a5 5 0 0 1-10 0z" />
+            <path d="M7 5.5H5a1.5 1.5 0 0 0-1.5 1.5v.5A3 3 0 0 0 6.5 10.5H7.3" />
+            <path d="M17 5.5h2a1.5 1.5 0 0 1 1.5 1.5v.5a3 3 0 0 1-3 3h-.8" />
+            <path d="M10.5 14v2.5c0 .8-.6 1.5-1.4 1.8L8 18.8v1.7h8v-1.7l-1.1-.5c-.8-.3-1.4-1-1.4-1.8V14" />
+          </svg>
+          <span>
+            <b>Commit Award winner</b>One of 16 apps Buffer picked
+          </span>
+        </a>
       </div>
-      <h2>Finds stories on your topic and writes your Buffer posts.</h2>
+      <h2>
+        Finds stories on your topic and writes your{' '}
+        <span className="buffer">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d={bufferPath} />
+          </svg>
+          Buffer
+        </span>{' '}
+        posts.
+      </h2>
       <div className="run">
-        {/* The same run. On a phone its four columns are stacked. */}
+        {/* The same run. On a phone its four columns are stacked and pan
+            slowly inside a phone frame. */}
         <picture>
           <source
             media="(max-width: 700px)"
@@ -307,7 +350,6 @@ export function Dispatchlet() {
         <a className="go" href="https://dispatchlet.com">
           Try Dispatchlet
         </a>
-        <SourceLink href={sourceUrl('dispatchlet')} />
       </div>
     </section>
   );
@@ -316,6 +358,7 @@ export function Dispatchlet() {
 export function ReportBuddy() {
   return (
     <section className="panel rb" id="report-buddy">
+      <span className="src closed">Closed source</span>
       <div className="brand">
         <img src={reportBuddyIcon} alt="" width={512} height={512} />
         Report Buddy
@@ -349,6 +392,7 @@ export function ReportBuddy() {
 export function Mealy() {
   return (
     <section className="panel mealy" id="mealy">
+      <SourceLink href={sourceUrl('mealy')} />
       <div className="wrap">
         <div>
           <div className="brand">
@@ -376,7 +420,6 @@ export function Mealy() {
           Open Mealy
         </a>
         <span>Shared with your household</span>
-        <SourceLink href={sourceUrl('mealy')} />
       </div>
     </section>
   );
@@ -403,6 +446,7 @@ const pulseTrace =
 export function PatchPulse() {
   return (
     <section className="panel pp" id="patch-pulse">
+      <SourceLink href={sourceUrl('patchPulse')} />
       <img
         className="logo"
         src={patchPulseLogo}
@@ -444,7 +488,6 @@ export function PatchPulse() {
         >
           Read the docs
         </a>
-        <SourceLink href={sourceUrl('patchPulse')} />
       </div>
     </section>
   );
@@ -457,6 +500,7 @@ export function PatchPulse() {
 export function Flint() {
   return (
     <section className="panel flint" id="flint">
+      <SourceLink href={`https://github.com/${FLINT_REPO}`} />
       <div className="in">
         <div>
           <h2>
@@ -482,7 +526,6 @@ export function Flint() {
           Visit Flint
         </a>
         <a href="https://flint.fyi/project/team/">Team page</a>
-        <SourceLink href={`https://github.com/${FLINT_REPO}`} />
       </div>
     </section>
   );
