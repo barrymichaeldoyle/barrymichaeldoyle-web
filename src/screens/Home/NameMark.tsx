@@ -63,7 +63,7 @@ export function NameMark() {
     <div ref={ref} className="me off">
       <a className="home" href="#top">
         <span className="pic">
-          <img src={barry} alt="" width={800} height={800} />
+          <img src={barry} alt="" width={320} height={320} />
         </span>
         <span className="nm">Barry Michael Doyle</span>
       </a>

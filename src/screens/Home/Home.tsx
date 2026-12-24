@@ -72,8 +72,8 @@ export function HomeScreen() {
             className="face"
             src={barry}
             alt="Barry Michael Doyle"
-            width={800}
-            height={800}
+            width={320}
+            height={320}
             fetchPriority="high"
           />
           <p className="bio">

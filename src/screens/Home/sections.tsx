@@ -23,6 +23,7 @@ import officeCubicles from '~/assets/office_cubicles.png';
 import patchPulseLogo from '~/assets/pp-logo.svg';
 import reportBuddyEditor from '~/assets/rb-editor.webp';
 import reportBuddyIcon from '~/assets/rb-icon.webp';
+import sudokuHeaderSmall from '~/assets/sudoku-header-1000.webp';
 import sudokuHeader from '~/assets/sudoku-header.webp';
 import trmnlLogo from '~/assets/trmnl-logo.svg';
 import vault from '~/assets/vault.png';
@@ -179,6 +180,8 @@ export function Sudoku() {
       <div className="art">
         <img
           src={sudokuHeader}
+          srcSet={`${sudokuHeaderSmall} 1000w, ${sudokuHeader} 2000w`}
+          sizes="(max-width: 600px) 170vw, 100vw"
           alt="A black cat lying across an open Sudoku book, beside a coffee mug and a red pencil"
           width={2000}
           height={857}
@@ -446,14 +449,29 @@ export function Mealy() {
   );
 }
 
+const PATCH_PULSE_DOCS = 'https://barrymichaeldoyle.github.io/patch-pulse/';
+
 const patchPulseWays = [
-  { name: 'CLI', about: 'Check a project from the terminal.' },
+  {
+    name: 'CLI',
+    about: 'Check a project from the terminal.',
+    href: `${PATCH_PULSE_DOCS}cli/overview/`,
+  },
   {
     name: 'VS Code',
     about: 'See updates next to your package.json. In development.',
+    href: `${PATCH_PULSE_DOCS}vscode/overview/`,
   },
-  { name: 'Slack', about: 'Get told when a package ships.' },
-  { name: 'Discord', about: 'Release alerts in your server.' },
+  {
+    name: 'Slack',
+    about: 'Get told when a package ships.',
+    href: `${PATCH_PULSE_DOCS}slack-bot/`,
+  },
+  {
+    name: 'Discord',
+    about: 'Release alerts in your server.',
+    href: `${PATCH_PULSE_DOCS}discord-bot/`,
+  },
 ];
 
 /**
@@ -480,10 +498,12 @@ export function PatchPulse() {
       </div>
       <h2>Keep a pulse on your npm dependencies.</h2>
       <ul className="ways">
-        {patchPulseWays.map(({ name, about }) => (
+        {patchPulseWays.map(({ name, about, href }) => (
           <li key={name}>
-            <b>{name}</b>
-            {about}
+            <a href={href}>
+              <b>{name}</b>
+              {about}
+            </a>
           </li>
         ))}
       </ul>
@@ -505,10 +525,7 @@ export function PatchPulse() {
         </svg>
       </div>
       <div className="facts">
-        <a
-          className="go"
-          href="https://barrymichaeldoyle.github.io/patch-pulse/"
-        >
+        <a className="go" href={PATCH_PULSE_DOCS}>
           Read the docs
         </a>
       </div>

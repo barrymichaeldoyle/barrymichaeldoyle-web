@@ -1,3 +1,4 @@
+import heroFont from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-opsz-normal.woff2?url';
 import {
   createRootRoute,
   HeadContent,
@@ -26,6 +27,14 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'stylesheet', href: appCss },
+      // The hero's typeface, fetched alongside the stylesheet rather than after it.
+      {
+        rel: 'preload',
+        as: 'font',
+        type: 'font/woff2',
+        href: heroFont,
+        crossOrigin: 'anonymous',
+      },
       { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
     ],

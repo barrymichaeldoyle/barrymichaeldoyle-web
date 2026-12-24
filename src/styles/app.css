@@ -20,9 +20,6 @@
 *::after {
   box-sizing: border-box;
 }
-html {
-  scroll-behavior: smooth;
-}
 body {
   margin: 0;
   -webkit-font-smoothing: antialiased;
@@ -149,9 +146,6 @@ a.src {
   color: color-mix(in srgb, currentColor 72%, transparent);
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   * {
     animation: none !important;
     transition: none !important;
@@ -1168,11 +1162,24 @@ a.src {
   border: 1px solid rgba(37, 237, 156, 0.18);
 }
 .pp .ways li {
-  padding: 22px 20px;
   border-left: 1px solid rgba(37, 237, 156, 0.18);
   font-size: 15px;
   line-height: 1.45;
   color: #a8c9b9;
+}
+.pp .ways a {
+  display: block;
+  height: 100%;
+  padding: 22px 20px;
+  color: inherit;
+  transition:
+    background-color 0.18s ease-out,
+    color 0.18s ease-out;
+}
+.pp .ways a:hover,
+.pp .ways a:focus-visible {
+  background: rgba(37, 237, 156, 0.1);
+  color: #e6fff4;
 }
 .pp .ways li:first-child {
   border-left: 0;
@@ -2025,6 +2032,10 @@ a.src {
 .trmnl .hd {
   margin-bottom: clamp(24px, 4vh, 40px);
 }
+/* No stacking context here, or the logo's black ground stops blending away. */
+.pp .hd {
+  z-index: auto;
+}
 .pp .hd .logo {
   flex: 0 1 720px;
   width: auto;
@@ -2083,5 +2094,20 @@ a.src {
   }
   .hd {
     gap: 12px;
+  }
+}
+
+/* ---------- Rendering ---------- */
+/* Sections below the first screen are not laid out or painted, and their
+   fonts are not fetched, until the reader gets near them. In-page links
+   jump rather than glide: a glide aims at a position that moves as the
+   sections it passes are laid out. */
+.panel:not(.hero) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
+@media (max-width: 340px) {
+  .sudoku h2 {
+    font-size: 17.5vw;
   }
 }

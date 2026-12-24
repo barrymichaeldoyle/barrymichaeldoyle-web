@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import sudokuHeaderSmall from '~/assets/sudoku-header-1000.webp';
 import sudokuHeader from '~/assets/sudoku-header.webp';
 import { links } from '~/constants';
 
@@ -63,6 +64,8 @@ export function SudokuScreen() {
       <div className="art">
         <img
           src={sudokuHeader}
+          srcSet={`${sudokuHeaderSmall} 1000w, ${sudokuHeader} 2000w`}
+          sizes="(max-width: 600px) 170vw, 100vw"
           alt="A black cat lying across an open Sudoku book, beside a coffee mug and a red pencil"
           width={2000}
           height={857}
