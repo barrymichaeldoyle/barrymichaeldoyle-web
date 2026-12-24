@@ -4,6 +4,7 @@ import boilerRoom from '~/assets/boiler_room.png';
 import bufferCommit from '~/assets/buffer-commit-lockup.svg';
 import cafeteriaDepths from '~/assets/cafeteria_depths.png';
 import deskCrawler from '~/assets/dc-screen.webp';
+import deepSea from '~/assets/deep_sea.png';
 import dispatchletRunPhone from '~/assets/dispatchlet-run-phone.webp';
 import dispatchletRun from '~/assets/dispatchlet-run.webp';
 import dispatchletWordmark from '~/assets/dispatchlet-wordmark.svg';
@@ -11,18 +12,22 @@ import flintLogo from '~/assets/flint-logo.svg';
 import gppBoard from '~/assets/gpp-board.webp';
 import gppMark from '~/assets/gpp-mark.svg';
 import gppTop5 from '~/assets/gpp-top5.webp';
+import harbourPier from '~/assets/harbour_pier.png';
 import howzitCoach from '~/assets/howzit-coach.webp';
 import howzitIcon from '~/assets/howzit-icon.webp';
 import howzitPhoto from '~/assets/howzit-photo.webp';
 import howzitProgress from '~/assets/howzit-progress.webp';
 import howzitToday from '~/assets/howzit-today.webp';
 import howzitWatch from '~/assets/howzit-watch.webp';
+import idleAngler from '~/assets/ia-screen.webp';
 import mealyMark from '~/assets/mealy-mark.svg';
 import mealyWeek from '~/assets/mealy-week.webp';
+import millpond from '~/assets/millpond.png';
 import officeCubicles from '~/assets/office_cubicles.png';
 import patchPulseLogo from '~/assets/pp-logo.svg';
 import reportBuddyEditor from '~/assets/rb-editor.webp';
 import reportBuddyIcon from '~/assets/rb-icon.webp';
+import riverBend from '~/assets/river_bend.png';
 import sudokuHeaderSmall from '~/assets/sudoku-header-1000.webp';
 import sudokuHeader from '~/assets/sudoku-header.webp';
 import trmnlGamesIcon from '~/assets/trmnl-games-icon.svg';
@@ -194,7 +199,27 @@ export function Sudoku() {
   );
 }
 
-const floors = [officeCubicles, cafeteriaDepths, boilerRoom, vault];
+/** The two games, each with its own screen, scenery and way in. */
+const trmnlGames = [
+  {
+    name: 'Desk Crawler',
+    about:
+      'An office RPG. Your hero fights its way down five office floors, finds loot and climbs the weekly rankings.',
+    href: 'https://trmnlgames.com/games/desk-crawler',
+    screen: deskCrawler,
+    alt: "Desk Crawler on a TRMNL e-ink display: a pixel-art hero fighting a Cable Serpent in the Server Room, above a log of the day's events",
+    strips: [officeCubicles, cafeteriaDepths, boilerRoom, vault],
+  },
+  {
+    name: 'Idle Angler',
+    about:
+      'A fishing game. Your angler casts every quarter hour, fills a logbook of species and saves for the gear that opens new water.',
+    href: 'https://trmnlgames.com/games/idle-angler',
+    screen: idleAngler,
+    alt: "Idle Angler on a TRMNL e-ink display: an angler casting at River Bend at dusk, above the day's catches and the week's rankings",
+    strips: [riverBend, millpond, harbourPier, deepSea],
+  },
+];
 
 /** The TRMNL account's recipe list, which shows every published plugin. */
 const trmnlRecipesUrl = `https://trmnl.com/recipes?user_id=${TRMNL_USER_ID}`;
@@ -264,33 +289,38 @@ export function TrmnlGames() {
         Every fifteen minutes, day and night, each game takes a turn and your{' '}
         <span className="nb">e-ink</span> screen shows what happened.
       </p>
-      <div className="device">
-        <img
-          src={deskCrawler}
-          alt="Desk Crawler on a TRMNL e-ink display: a pixel-art hero fighting a Cable Serpent in the Server Room, above a log of the day's events"
-          width={1200}
-          height={900}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div className="floors" aria-hidden="true">
-        {floors.map((floor) => (
-          <img
-            key={floor}
-            src={floor}
-            alt=""
-            width={152}
-            height={40}
-            loading="lazy"
-          />
+      <div className="games">
+        {trmnlGames.map(({ name, about, href, screen, alt, strips }) => (
+          <article className="game" key={name}>
+            <div className="device">
+              <img
+                src={screen}
+                alt={alt}
+                width={1200}
+                height={900}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="floors" aria-hidden="true">
+              {strips.map((strip) => (
+                <img
+                  key={strip}
+                  src={strip}
+                  alt=""
+                  width={152}
+                  height={40}
+                  loading="lazy"
+                />
+              ))}
+            </div>
+            <h3>{name}</h3>
+            <p>{about}</p>
+            <a className="go" href={href}>
+              Play {name}
+            </a>
+          </article>
         ))}
-      </div>
-      <div className="facts">
-        <a className="go" href="https://trmnlgames.com">
-          Start playing
-        </a>
-        <span>Desk Crawler and Idle Angler</span>
       </div>
     </section>
   );

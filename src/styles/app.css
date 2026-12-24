@@ -2130,3 +2130,52 @@ a.src {
     height: 26px;
   }
 }
+
+/* ---------- TRMNL Games: one card per game ---------- */
+.trmnl .games {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  width: min(1180px, 100%);
+  margin-top: clamp(32px, 6vh, 60px);
+}
+.trmnl .game {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.trmnl .game .device {
+  margin-top: 0;
+  width: 100%;
+}
+.trmnl .game .floors {
+  width: 100%;
+}
+.trmnl .game h3 {
+  margin-top: 26px;
+  font:
+    400 clamp(1.6rem, 2.6vw, 2.2rem)/1 'Pixelify Sans Variable',
+    sans-serif;
+  color: var(--accent);
+}
+.trmnl .game p {
+  margin-top: 10px;
+  max-width: 44ch;
+  font-size: 16px;
+  line-height: 1.5;
+  color: #b9b2e6;
+}
+.trmnl .game p {
+  margin-bottom: 22px;
+}
+/* Pinned to the foot of the card so both buttons share a line. */
+.trmnl .game .go {
+  margin-top: auto;
+}
+@media (max-width: 800px) {
+  .trmnl .games {
+    grid-template-columns: 1fr;
+    gap: 56px;
+    width: min(640px, 100%);
+  }
+}
