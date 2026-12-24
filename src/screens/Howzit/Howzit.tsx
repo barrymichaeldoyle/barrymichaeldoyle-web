@@ -59,9 +59,36 @@ export function HowzitScreen() {
             {HOWZIT_CONTACT_EMAIL}
           </a>
           . To cancel Plus, open Subscriptions in the store you bought it from,
-          either your App Store settings or Google Play. To delete your account
-          and everything in it, open Profile in the app and choose Delete
-          account.
+          either your App Store settings or Google Play.
+        </p>
+      </section>
+
+      <section id="delete-account" className="mb-10 space-y-3">
+        <h2 className="text-xl font-semibold text-foreground">
+          Delete your Howzit account
+        </h2>
+        <p className="leading-relaxed text-muted-foreground">
+          In the app, open Profile and choose Delete account. It happens
+          straight away.
+        </p>
+        <p className="leading-relaxed text-muted-foreground">
+          Without the app, write to{' '}
+          <a
+            href={`mailto:${HOWZIT_CONTACT_EMAIL}?subject=Delete%20my%20Howzit%20account`}
+            className="text-cyan-400 hover:underline"
+          >
+            {HOWZIT_CONTACT_EMAIL}
+          </a>{' '}
+          from the email address you sign in with and ask us to delete your
+          account. We delete it within 30 days and write back when it is done.
+        </p>
+        <p className="leading-relaxed text-muted-foreground">
+          Either way we delete your profile, your log, your conversation with
+          the coach, your photos, the coach’s notes and your sign-in. Our
+          providers’ server logs expire on their own schedules, usually within
+          30 days. Apple, Google and RevenueCat keep purchase records as the law
+          and their own policies require. Deleting your account does not cancel
+          Plus, so cancel it in the store first.
         </p>
       </section>
 
