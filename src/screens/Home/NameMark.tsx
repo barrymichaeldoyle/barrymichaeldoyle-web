@@ -42,9 +42,12 @@ export function NameMark() {
     place();
     window.addEventListener('scroll', place, { passive: true });
     window.addEventListener('resize', place);
+    // A lazy image arriving can move the sections without any scrolling.
+    document.addEventListener('load', place, true);
     return () => {
       window.removeEventListener('scroll', place);
       window.removeEventListener('resize', place);
+      document.removeEventListener('load', place, true);
     };
   }, []);
 

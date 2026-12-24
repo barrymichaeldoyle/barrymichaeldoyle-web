@@ -54,4 +54,5 @@ product before changing one.
 - No employer, no location, no blog, no "work with me".
 - The Howzit and Sudoku pages wear their own product's look, and their wording
   is factual and legal. Restyle freely; change words only with Barry.
+- Hover and focus change colour. Nothing lifts, grows or casts a new shadow.
 - Fonts are self-hosted through `@fontsource` packages.

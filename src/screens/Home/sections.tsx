@@ -23,7 +23,6 @@ import reportBuddyIcon from '~/assets/rb-icon.webp';
 import sudokuHeader from '~/assets/sudoku-header.webp';
 import vault from '~/assets/vault.png';
 import { links } from '~/constants';
-import { activity } from '~/data/activity';
 import { FLINT_REPO, projectRepos, type ProjectId } from '~/data/repos';
 import { trmnlPlugins } from '~/data/trmnl';
 
@@ -63,7 +62,7 @@ export function Howzit() {
         <Link className="go" to="/howzit/">
           About Howzit
         </Link>
-        <span>iOS and Android</span>
+        <span>In closed testing. Coming soon to iOS and Android.</span>
         <a href={sourceUrl('howzit')}>Source</a>
       </div>
       <div className="screens">
@@ -331,6 +330,10 @@ const patchPulseWays = [
   { name: 'Discord', about: 'The same, in your server.' },
 ];
 
+/** One heartbeat of the Patch Pulse logo. It starts and ends on the baseline. */
+const pulseTrace =
+  'M0 120H150L167 78L205 193L309 -40L397 176L432 55L457 120H996L1029 190L1084 38L1126 120H1986';
+
 export function PatchPulse() {
   return (
     <section className="panel pp" id="patch-pulse">
@@ -351,19 +354,23 @@ export function PatchPulse() {
           </li>
         ))}
       </ul>
-      <svg
-        className="beat"
-        viewBox="0 0 1986 200"
-        preserveAspectRatio="none"
-        aria-hidden="true"
-      >
-        <path
-          d="M0 120H150L167 78L205 193L309 -40L397 176L432 55L457 120H996L1029 190L1084 38L1126 120H1986"
-          fill="none"
-          stroke="#25ED9C"
-          strokeWidth="4"
-        />
-      </svg>
+      <div className="beat" aria-hidden="true">
+        <svg viewBox="0 -60 3972 280" preserveAspectRatio="none">
+          {/* The same trace twice, so sliding it half its width loops. */}
+          {[0, 1986].map((x) => (
+            <path
+              key={x}
+              transform={`translate(${x})`}
+              d={pulseTrace}
+              fill="none"
+              stroke="#25ED9C"
+              strokeWidth="3"
+              strokeLinejoin="round"
+              vectorEffect="non-scaling-stroke"
+            />
+          ))}
+        </svg>
+      </div>
       <div className="facts">
         <a
           className="go"
@@ -382,7 +389,6 @@ export function PatchPulse() {
  * fixed place after them however quiet his commits there have been.
  */
 export function Flint() {
-  const merged = activity.flint.mergedPullRequests;
   return (
     <section className="panel flint" id="flint">
       <div className="in">
@@ -409,7 +415,6 @@ export function Flint() {
         <a className="go" href="https://flint.fyi">
           flint.fyi
         </a>
-        <span>{merged} pull requests merged</span>
         <a href="https://flint.fyi/project/team/">Team page</a>
         <a href={`https://github.com/${FLINT_REPO}`}>Source</a>
       </div>

@@ -10,7 +10,6 @@ export type Activity = {
   /** The day the figures were read from GitHub, YYYY-MM-DD. */
   generatedOn: string;
   projects: Record<ProjectId, ProjectActivity>;
-  flint: { mergedPullRequests: number };
 };
 
 export const activity: Activity = generated;

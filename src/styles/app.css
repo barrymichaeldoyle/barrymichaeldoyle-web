@@ -221,7 +221,7 @@ ul {
 }
 .hero h1 {
   /* Sized so the full name runs edge to edge on one line. */
-  font-size: min(11.05vw, 15rem);
+  font-size: min(10.7vw, 15rem);
   line-height: 0.9;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -268,7 +268,7 @@ ul {
   height: 22px;
   width: auto;
 }
-@media (max-width: 800px) {
+@media (max-width: 600px) {
   .hero {
     height: auto;
     min-height: 100svh;
@@ -394,8 +394,8 @@ ul {
     italic 900 15px/1 'Archivo Variable',
     sans-serif;
   text-transform: uppercase;
-  background: #101113;
-  color: #d4ff3f;
+  --go: #101113;
+  --go-ink: #d4ff3f;
   padding: 12px 18px;
   text-decoration: none;
   letter-spacing: -0.01em;
@@ -404,11 +404,16 @@ ul {
   .gpp .facts {
     max-width: none;
   }
+  /* The phones go last and run off the bottom, so the button stays clear. */
+  .gpp .facts {
+    margin-top: clamp(28px, 5vh, 44px);
+  }
   .gpp .phones {
+    order: 1;
     position: relative;
     right: auto;
     bottom: auto;
-    margin: 40px 0 -120px;
+    margin: 48px 0 -120px;
     justify-content: center;
   }
   .gpp .phones img {
@@ -506,8 +511,8 @@ ul {
   font-weight: 600;
 }
 .howzit .go {
-  background: #ff7a2e;
-  color: #000;
+  --go: #ff7a2e;
+  --go-ink: #000;
   font-weight: 700;
   padding: 12px 20px;
   border-radius: 999px;
@@ -548,8 +553,8 @@ ul {
   color: #44594f;
 }
 .sudoku .go {
-  background: #123d28;
-  color: #ffe68e;
+  --go: #123d28;
+  --go-ink: #ffe68e;
   font:
     700 17px/1 'Fredoka Variable',
     sans-serif;
@@ -590,7 +595,7 @@ ul {
 }
 .rb h2 {
   margin-top: clamp(20px, 4vh, 40px);
-  font-size: clamp(2.2rem, 5.4vw, 4.4rem);
+  font-size: clamp(min(2.2rem, 8.4vw), 5.4vw, 4.4rem);
   line-height: 1.06;
   font-weight: 800;
   letter-spacing: -0.03em;
@@ -631,11 +636,12 @@ ul {
 }
 .rb .go {
   background: linear-gradient(90deg, #0369a1, #1d4ed8);
-  color: #fff;
+  --go-ink: #fff;
   font-weight: 600;
   padding: 12px 22px;
   border-radius: 8px;
   text-decoration: none;
+  --go: #0369a1;
 }
 .rb .win {
   margin-top: clamp(32px, 5vh, 56px);
@@ -700,8 +706,8 @@ ul {
   color: #98a29d;
 }
 .disp .go {
-  background: #ecefec;
-  color: #121614;
+  --go: #ecefec;
+  --go-ink: #121614;
   font-weight: 500;
   padding: 12px 18px;
   text-decoration: none;
@@ -752,8 +758,8 @@ ul {
 .mealy .go {
   display: inline-block;
   margin-top: 26px;
-  background: #c8442c;
-  color: #fff;
+  --go: #c8442c;
+  --go-ink: #fff;
   font-weight: 600;
   padding: 13px 20px;
   border-radius: 8px;
@@ -830,12 +836,18 @@ ul {
     400 12px/1 'Press Start 2P',
     monospace;
   text-transform: uppercase;
-  background: #ffd166;
-  color: #15122b;
+  --go: #ffd166;
+  --go-ink: #15122b;
   padding: 16px 18px;
   border: 3px solid #0c0a1c;
   box-shadow: inset 0 -5px 0 #b07a00;
   text-decoration: none;
+}
+.trmnl .go:hover,
+.trmnl .go:focus-visible {
+  background: #ffe7a8;
+  color: #15122b;
+  box-shadow: inset 0 -5px 0 #b07a00;
 }
 .trmnl .go:active {
   box-shadow: inset 0 -1px 0 #b07a00;
@@ -855,7 +867,7 @@ ul {
   margin: 28px 0 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  grid-template-columns: repeat(4, 1fr);
   gap: 24px 20px;
   text-align: left;
 }
@@ -873,11 +885,26 @@ ul {
   outline: 3px solid #0c0a1c;
   border-radius: 10px;
   image-rendering: auto;
-  transition: transform 0.18s ease-out;
+  transition: outline-color 0.2s ease-out;
 }
 .trmnl .plugins a:hover img,
 .trmnl .plugins a:focus-visible img {
-  transform: translateY(-4px);
+  outline-color: #ffd166;
+}
+.trmnl .plugins a:hover strong,
+.trmnl .plugins a:focus-visible strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 960px) {
+  .trmnl .plugins ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .trmnl .plugins ul {
+    grid-template-columns: 1fr;
+  }
 }
 .trmnl .plugins strong {
   margin-top: 16px;
@@ -901,6 +928,8 @@ ul {
 }
 .pp .logo {
   width: min(720px, 90%);
+  /* The logo file has its own black ground, a shade off the section's. */
+  mix-blend-mode: screen;
 }
 .pp h2 {
   margin-top: clamp(20px, 4vh, 40px);
@@ -939,18 +968,34 @@ ul {
   left: 0;
   right: 0;
   bottom: 3%;
-  width: 100%;
-  height: 120px;
+  height: 130px;
   opacity: 0.5;
+  /* The trace fades in from the right and out to the left, like a monitor. */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0,
+    #000 14%,
+    #000 86%,
+    transparent 100%
+  );
 }
-.pp .beat path {
-  stroke-dasharray: 3000;
-  stroke-dashoffset: 3000;
-  animation: beat 5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+.pp .beat svg {
+  display: block;
+  /* Two heartbeats wide, so one fills the section at any width. */
+  width: max(200%, 2200px);
+  height: 100%;
+  animation: beat 9s linear infinite;
 }
 @keyframes beat {
   to {
-    stroke-dashoffset: 0;
+    transform: translateX(-50%);
   }
 }
 .pp .facts {
@@ -961,8 +1006,8 @@ ul {
   margin-bottom: clamp(120px, 18vh, 180px);
 }
 .pp .go {
-  background: #25ed9c;
-  color: #04140d;
+  --go: #25ed9c;
+  --go-ink: #04140d;
   font-weight: 600;
   padding: 12px 18px;
   border-radius: 8px;
@@ -1030,8 +1075,8 @@ ul {
   color: #b0a08b;
 }
 .flint .go {
-  background: #f58a3a;
-  color: #2a1304;
+  --go: #f58a3a;
+  --go-ink: #2a1304;
   font-weight: 600;
   padding: 12px 18px;
   border-radius: 999px;
@@ -1120,13 +1165,23 @@ ul {
   top: 12px;
 }
 .go {
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Each section sets --go, its button colour, and --go-ink, its label colour.
+     Hover swaps them and keeps the button's outline. */
+  background: var(--go);
+  color: var(--go-ink);
+  transition:
+    background-color 0.18s ease-out,
+    color 0.18s ease-out,
+    box-shadow 0.18s ease-out;
 }
-.go:hover {
-  transform: translateY(-2px);
+.go:hover,
+.go:focus-visible {
+  background: var(--go-ink);
+  color: var(--go);
+  box-shadow: inset 0 0 0 2px var(--go);
 }
 .go:active {
-  transform: translateY(0);
+  box-shadow: inset 0 0 0 4px var(--go);
 }
 .facts span {
   font-variant-numeric: tabular-nums;
@@ -1342,8 +1397,8 @@ ul {
   gap: 12px;
 }
 .sd .go {
-  background: #123d28;
-  color: #ffe68e;
+  --go: #123d28;
+  --go-ink: #ffe68e;
   font:
     700 17px/1 'Fredoka Variable',
     sans-serif;
@@ -1355,6 +1410,11 @@ ul {
   background: transparent;
   color: #103624;
   box-shadow: inset 0 0 0 2px #123d28;
+}
+.sd .go.quiet:hover,
+.sd .go.quiet:focus-visible,
+.sd .go.quiet:active {
+  background: rgba(18, 61, 40, 0.14);
 }
 .sd .body {
   margin-top: clamp(32px, 6vh, 56px);

@@ -2,13 +2,13 @@
   "generatedOn": "2026-12-24",
   "projects": {
     "howzit": {
-      "focus": 29.8
+      "focus": 30.3
     },
     "gpp": {
-      "focus": 28.5
+      "focus": 29.1
     },
     "sudoku": {
-      "focus": 8.8
+      "focus": 9
     },
     "trmnl": {
       "focus": 5
@@ -25,8 +25,5 @@
     "patchPulse": {
       "focus": 0
     }
-  },
-  "flint": {
-    "mergedPullRequests": 16
   }
 }

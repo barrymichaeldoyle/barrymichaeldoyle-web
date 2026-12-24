@@ -1,7 +1,7 @@
 /**
  * Writes src/data/activity.gen.json from GitHub: a focus score for each
  * project from its last 30 days of commits, which the home page orders its
- * sections by, and the number of pull requests merged into Flint.
+ * sections by.
  *
  * Needs a token that can read the private repos, from GITHUB_TOKEN or the `gh`
  * CLI. Without one, or when GitHub cannot be reached, it leaves the committed
@@ -12,7 +12,6 @@ import { writeFileSync } from 'node:fs';
 import path from 'node:path';
 
 import {
-  FLINT_REPO,
   GITHUB_LOGIN,
   projectRepos,
   type ProjectId,
@@ -121,25 +120,16 @@ async function main() {
     now.getTime() - WINDOW_DAYS * 86_400_000
   ).toISOString();
 
-  const { user, search } = await graphql<{
-    user: { id: string };
-    search: { issueCount: number };
-  }>(
+  const { user } = await graphql<{ user: { id: string } }>(
     auth,
     `
-      query ($login: String!, $flint: String!) {
+      query ($login: String!) {
         user(login: $login) {
           id
         }
-        search(query: $flint, type: ISSUE) {
-          issueCount
-        }
       }
     `,
-    {
-      login: GITHUB_LOGIN,
-      flint: `repo:${FLINT_REPO} is:pr is:merged author:${GITHUB_LOGIN}`,
-    }
+    { login: GITHUB_LOGIN }
   );
 
   const projects: Record<string, unknown> = {};
@@ -158,11 +148,7 @@ async function main() {
     projects[id] = { focus: focusScore(days, today) };
   }
 
-  const activity = {
-    generatedOn: today,
-    projects,
-    flint: { mergedPullRequests: search.issueCount },
-  };
+  const activity = { generatedOn: today, projects };
   writeFileSync(OUT, `${JSON.stringify(activity, null, 2)}\n`);
   console.log(`gen-activity: wrote ${path.relative(process.cwd(), OUT)}`);
 }
