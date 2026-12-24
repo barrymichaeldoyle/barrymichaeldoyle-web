@@ -5,8 +5,8 @@ import { SocialIcon, socials } from './socials';
 
 /**
  * The tab hanging from the top edge: portrait, name and social links. Each
- * section below has its own colours, so the tab takes the text and background
- * colours of whichever section is under it. It hides over the hero, which
+ * section below has its own colours, so the tab takes the text, background and
+ * accent colours of whichever section is under it. It hides over the hero, which
  * already shows all three at full size.
  */
 export function NameMark() {
@@ -27,8 +27,8 @@ export function NameMark() {
         }
       );
       if (!under) return;
-      const { color, backgroundColor, backgroundImage } =
-        getComputedStyle(under);
+      const style = getComputedStyle(under);
+      const { color, backgroundColor, backgroundImage } = style;
       // A section painted with a gradient has no flat colour, so take the
       // gradient's first stop.
       const flat = /^rgba\(.*, 0\)$/.test(backgroundColor)
@@ -36,6 +36,11 @@ export function NameMark() {
         : backgroundColor;
       mark.style.setProperty('--me', color);
       if (flat) mark.style.setProperty('--me-bg', flat);
+      // Each section names its accent, which the tab wears as its border.
+      mark.style.setProperty(
+        '--me-edge',
+        style.getPropertyValue('--accent').trim() || color
+      );
       const hidden = under.id === 'top';
       mark.classList.toggle('off', hidden);
       mark.inert = hidden;

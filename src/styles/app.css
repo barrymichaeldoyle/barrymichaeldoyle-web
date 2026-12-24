@@ -113,7 +113,8 @@ ul {
   border-radius: 0 0 18px 18px;
   background: var(--me-bg, #062436);
   /* The edge and the shadows lift the tab off a section of its own colour. */
-  border: 1.5px solid color-mix(in srgb, var(--me, #f2f7fa) 30%, transparent);
+  /* --me-edge is the accent of the section underneath. */
+  border: 2px solid var(--me-edge, #3d8dbd);
   border-top: 0;
   box-shadow:
     0 1px 2px rgba(0, 0, 0, 0.3),
@@ -308,6 +309,7 @@ ul {
 
 /* ---------- Grand Prix Picks ---------- */
 .gpp {
+  --accent: #101113;
   background: #d4ff3f;
   color: #101113;
   font-family: 'Archivo Variable', sans-serif;
@@ -442,6 +444,7 @@ ul {
 
 /* ---------- Howzit ---------- */
 .howzit {
+  --accent: #ff7a2e;
   background: #000;
   color: #fff;
   font-family: -apple-system, 'SF Pro Display', system-ui, sans-serif;
@@ -545,6 +548,7 @@ ul {
 
 /* ---------- Offline Sudoku ---------- */
 .sudoku {
+  --accent: #103624;
   background: #ffe68e;
   color: #103624;
   font-family: -apple-system, system-ui, sans-serif;
@@ -591,6 +595,7 @@ ul {
 
 /* ---------- Report Buddy ---------- */
 .rb {
+  --accent: #0369a1;
   background: linear-gradient(160deg, #f0f9ff, #fff 45%, #dbeafe);
   color: #0f172a;
   font-family: 'Noto Sans Variable', sans-serif;
@@ -682,6 +687,7 @@ ul {
 
 /* ---------- Dispatchlet ---------- */
 .disp {
+  --accent: #5cc9a8;
   background: #121614;
   color: #ecefec;
   font-family: 'Schibsted Grotesk Variable', sans-serif;
@@ -736,6 +742,7 @@ ul {
 
 /* ---------- Mealy ---------- */
 .mealy {
+  --accent: #c8442c;
   background: #faf7f0;
   color: #262115;
   font-family: 'Inter Variable', sans-serif;
@@ -799,6 +806,7 @@ ul {
 
 /* ---------- TRMNL plugins ---------- */
 .tp {
+  --accent: #f8654b;
   background: #f2efe9;
   color: #3d3d3e;
   font-family: 'Inter Variable', system-ui, sans-serif;
@@ -900,6 +908,7 @@ ul {
 
 /* ---------- TRMNL Games ---------- */
 .trmnl {
+  --accent: #ffd166;
   background: #15122b;
   color: #f4f1ff;
   font-family: system-ui, sans-serif;
@@ -977,6 +986,7 @@ ul {
 
 /* ---------- Patch Pulse ---------- */
 .pp {
+  --accent: #25ed9c;
   background: #020403;
   color: #d8f9ea;
   font-family: 'Inter Variable', system-ui, sans-serif;
@@ -1082,6 +1092,7 @@ ul {
 
 /* ---------- Flint: not Barry's project, so it is pinned rather than ranked ---------- */
 .flint {
+  --accent: #f58a3a;
   background: #0b1628;
   color: #fbf4e6;
   font-family:
@@ -1148,6 +1159,7 @@ ul {
 
 /* ---------- The rest, back in Barry's frame ---------- */
 .rest {
+  --accent: #3d8dbd;
   background: #0e0e0d;
   color: #f3f3f1;
   font-family: 'Bricolage Grotesque Variable', sans-serif;
