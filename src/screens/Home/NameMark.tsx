@@ -17,7 +17,9 @@ export function NameMark() {
     if (!mark) return;
 
     const place = () => {
-      const line = mark.getBoundingClientRect().bottom;
+      // The tab's lower edge when shown. Its own rectangle would be wrong
+      // while it is slid away or sliding in.
+      const line = mark.offsetHeight;
       const under = [...document.querySelectorAll<HTMLElement>('.panel')].find(
         (panel) => {
           const { top, bottom } = panel.getBoundingClientRect();
@@ -42,12 +44,13 @@ export function NameMark() {
     place();
     window.addEventListener('scroll', place, { passive: true });
     window.addEventListener('resize', place);
-    // A lazy image arriving can move the sections without any scrolling.
-    document.addEventListener('load', place, true);
+    // Late images and fonts can move the sections without any scrolling.
+    const moved = new ResizeObserver(place);
+    moved.observe(document.body);
     return () => {
       window.removeEventListener('scroll', place);
       window.removeEventListener('resize', place);
-      document.removeEventListener('load', place, true);
+      moved.disconnect();
     };
   }, []);
 

@@ -54,8 +54,10 @@ product before changing one.
 - No employer, no location, no blog, no "work with me".
 - The Howzit and Sudoku pages wear their own product's look, and their wording
   is factual and legal. Restyle freely; change words only with Barry.
-- Hover and focus change colour. Nothing lifts, grows or casts a new shadow.
+- Hover and focus change colour, and a button also glows in its own colour.
+  Nothing lifts or grows.
 - Links are never underlined. A main action is a filled button, a secondary
-  link is an outlined chip, a link in running text takes the accent colour, and
+  link is plain text that brightens on hover (a link to code carries the
+  GitHub logo), a link in running text takes the accent colour, and
   social links are icons.
 - Fonts are self-hosted through `@fontsource` packages.

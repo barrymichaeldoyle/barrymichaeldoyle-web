@@ -32,6 +32,20 @@ import {
 } from '~/data/repos';
 import { trmnlPlugins } from '~/data/trmnl';
 
+import { SocialIcon, socials } from './socials';
+
+const githubPath = socials.find(({ name }) => name === 'GitHub')!.path;
+
+/** A link to a project's code: the GitHub logo and the word. */
+function SourceLink({ href }: { href: string }) {
+  return (
+    <a className="src" href={href}>
+      <SocialIcon path={githubPath} />
+      Source
+    </a>
+  );
+}
+
 function sourceUrl(id: ProjectId) {
   return `https://github.com/${projectRepos[id]}`;
 }
@@ -69,7 +83,7 @@ export function Howzit() {
           About Howzit
         </Link>
         <span>In closed testing. Coming soon to iOS and Android.</span>
-        <a href={sourceUrl('howzit')}>Source</a>
+        <SourceLink href={sourceUrl('howzit')} />
       </div>
       <div className="screens">
         <Phone src={howzitToday} alt="Howzit's Today screen" />
@@ -126,7 +140,7 @@ export function GrandPrixPicks() {
           Play it
         </a>
         <span>Web, iOS and Android</span>
-        <a href={sourceUrl('gpp')}>Source</a>
+        <SourceLink href={sourceUrl('gpp')} />
       </div>
       <div className="cheq" aria-hidden="true" />
     </section>
@@ -144,7 +158,7 @@ export function Sudoku() {
         <a className="go" href={links.sudokuAppStore}>
           Get it for iPhone
         </a>
-        <a href={sourceUrl('sudoku')}>Source</a>
+        <SourceLink href={sourceUrl('sudoku')} />
       </div>
       <div className="art">
         <img
@@ -188,9 +202,7 @@ export function TrmnlPlugins() {
             <a className="go" href={trmnlRecipesUrl}>
               See them on TRMNL
             </a>
-            <a href="https://github.com/barrymichaeldoyle/trmnl-plugins">
-              Source
-            </a>
+            <SourceLink href="https://github.com/barrymichaeldoyle/trmnl-plugins" />
           </div>
         </div>
         <ul className="plugins">
@@ -251,7 +263,7 @@ export function TrmnlGames() {
           Start playing
         </a>
         <span>Desk Crawler and Idle Angler</span>
-        <a href={sourceUrl('trmnl')}>Source</a>
+        <SourceLink href={sourceUrl('trmnl')} />
       </div>
     </section>
   );
@@ -283,7 +295,7 @@ export function Dispatchlet() {
         <a className="go" href="https://dispatchlet.com">
           Try Dispatchlet
         </a>
-        <a href={sourceUrl('dispatchlet')}>Source</a>
+        <SourceLink href={sourceUrl('dispatchlet')} />
       </div>
     </section>
   );
@@ -356,7 +368,7 @@ export function Mealy() {
       </div>
       <div className="facts">
         <span>Shared with your household</span>
-        <a href={sourceUrl('mealy')}>Source</a>
+        <SourceLink href={sourceUrl('mealy')} />
       </div>
     </section>
   );
@@ -369,9 +381,13 @@ const patchPulseWays = [
   { name: 'Discord', about: 'The same, in your server.' },
 ];
 
-/** One heartbeat of the Patch Pulse logo. It starts and ends on the baseline. */
+/**
+ * Two heartbeats, a strong one and a weaker one. The spikes are narrow because
+ * the line is stretched sideways to fill the section. It starts and ends on the
+ * baseline so copies join up.
+ */
 const pulseTrace =
-  'M0 120H150L167 78L205 193L309 -40L397 176L432 55L457 120H996L1029 190L1084 38L1126 120H1986';
+  'M0 120H262L274 98L288 152L310 -40L334 198L348 84L360 120H1244L1256 148L1272 34L1290 172L1302 120H1986';
 
 export function PatchPulse() {
   return (
@@ -417,7 +433,7 @@ export function PatchPulse() {
         >
           Read the docs
         </a>
-        <a href={sourceUrl('patchPulse')}>Source</a>
+        <SourceLink href={sourceUrl('patchPulse')} />
       </div>
     </section>
   );
@@ -455,7 +471,7 @@ export function Flint() {
           flint.fyi
         </a>
         <a href="https://flint.fyi/project/team/">Team page</a>
-        <a href={`https://github.com/${FLINT_REPO}`}>Source</a>
+        <SourceLink href={`https://github.com/${FLINT_REPO}`} />
       </div>
     </section>
   );

@@ -71,20 +71,23 @@ ul {
   position: relative;
   z-index: 2;
 }
-/* A secondary link is an outlined chip that fills in on hover. */
+/* A secondary link has no frame. It brightens on hover. */
 .facts a:not(.go) {
-  padding: 8px 12px;
-  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
-  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
   font-weight: 500;
-  transition:
-    background-color 0.18s ease-out,
-    border-color 0.18s ease-out;
+  opacity: 0.78;
+  transition: opacity 0.18s ease-out;
 }
 .facts a:not(.go):hover,
 .facts a:not(.go):focus-visible {
-  background: color-mix(in srgb, currentColor 14%, transparent);
-  border-color: currentColor;
+  opacity: 1;
+}
+.facts .src svg {
+  width: 18px;
+  height: 18px;
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -656,6 +659,12 @@ ul {
   border-radius: 8px;
   --go: #0369a1;
 }
+.rb .go:hover,
+.rb .go:focus-visible,
+.rb .go:active {
+  background: linear-gradient(90deg, #0369a1, #1d4ed8);
+  filter: brightness(1.1);
+}
 .rb .win {
   margin-top: clamp(32px, 5vh, 56px);
   width: min(1000px, 100%);
@@ -956,9 +965,10 @@ ul {
 }
 .trmnl .go:hover,
 .trmnl .go:focus-visible {
-  background: #ffe7a8;
-  color: #15122b;
-  box-shadow: inset 0 -5px 0 #b07a00;
+  background: #ffe19a;
+  box-shadow:
+    inset 0 -5px 0 #b07a00,
+    0 0 16px 0 rgba(255, 209, 102, 0.3);
 }
 .trmnl .go:active {
   box-shadow: inset 0 -1px 0 #b07a00;
@@ -1126,14 +1136,6 @@ ul {
   padding: 12px 18px;
   border-radius: 999px;
 }
-/* An ember glows brighter. It does not change colour. */
-.flint .go:hover,
-.flint .go:focus-visible,
-.flint .go:active {
-  background: #ff9d52;
-  color: #2a1304;
-  box-shadow: 0 0 28px 2px rgba(245, 138, 58, 0.55);
-}
 @media (max-width: 760px) {
   .flint .in {
     grid-template-columns: 1fr;
@@ -1261,22 +1263,21 @@ ul {
 }
 .go {
   /* Each section sets --go, its button colour, and --go-ink, its label colour.
-     Hover swaps them and keeps the button's outline. */
+     Hover brightens the button and gives it a glow of its own colour. */
   background: var(--go);
   color: var(--go-ink);
   transition:
-    background-color 0.18s ease-out,
-    color 0.18s ease-out,
-    box-shadow 0.18s ease-out;
+    background-color 0.2s ease-out,
+    box-shadow 0.2s ease-out,
+    filter 0.2s ease-out;
 }
 .go:hover,
 .go:focus-visible {
-  background: var(--go-ink);
-  color: var(--go);
-  box-shadow: inset 0 0 0 2px var(--go);
+  background: color-mix(in oklab, var(--go) 90%, #fff);
+  box-shadow: 0 0 16px 0 color-mix(in srgb, var(--go) 32%, transparent);
 }
 .go:active {
-  box-shadow: inset 0 0 0 4px var(--go);
+  box-shadow: 0 0 8px 0 color-mix(in srgb, var(--go) 32%, transparent);
 }
 .facts span {
   font-variant-numeric: tabular-nums;
