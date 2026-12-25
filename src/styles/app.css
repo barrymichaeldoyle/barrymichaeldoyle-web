@@ -343,10 +343,29 @@ a.src {
 .hero .links a:first-child {
   margin-left: -11px;
 }
+/* Two things worth a mention, at the right end of the row. */
+.hero .links .aw {
+  margin-left: auto;
+  padding: 0 14px;
+}
+.hero .links .aw .cup {
+  color: #f5cf7a;
+}
 .hero .links .fl {
-  margin: 0 -14px 0 auto;
+  margin-right: -14px;
   padding: 0 14px;
   color: #ffc48a;
+}
+@media (max-width: 600px) {
+  /* The two mentions take a row of their own, under the icons. */
+  .hero .links .aw,
+  .hero .links .fl {
+    margin-left: -14px;
+  }
+  .hero .links .aw {
+    justify-content: flex-start;
+    flex-basis: 100%;
+  }
 }
 .hero .links .fl:hover,
 .hero .links .fl:focus-visible {
