@@ -232,13 +232,20 @@ a.src {
   height: 18px;
 }
 .hero {
-  /* Only as tall as what is in it, so the first project shows underneath. */
+  /* Only as tall as what is in it, so the first project shows underneath.
+     The name runs edge to edge. Under it, who on the left and the phrase on
+     the right. A ruled last row holds the links out and the two mentions. */
   min-height: 0;
-  padding-top: clamp(104px, 17vh, 190px);
+  /* Lets everything be sized from the width the name fills. */
+  container-type: inline-size;
+  /* That width: the name stops growing on a very wide screen. */
+  --m: min(100cqw, 2590px);
+  --space: clamp(32px, min(4.2vw, 7vh), 68px);
+  padding-top: clamp(48px, 8vh, 96px);
+  padding-bottom: clamp(20px, 3.4vh, 40px);
   background: #062436;
   color: #f2f7fa;
   font-family: 'Bricolage Grotesque Variable', sans-serif;
-  padding-bottom: clamp(28px, 5vh, 48px);
 }
 /* Light from the top right, falling off towards the name. */
 .hero::before {
@@ -262,14 +269,28 @@ a.src {
   position: relative;
   z-index: 2;
 }
+.hero h1 {
+  margin: 0 0 var(--space) -0.04em;
+  font-size: min(12.36cqw, 20rem);
+  /* One cut at every size, so the name always fills the same share. */
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.hero .intro,
+.hero .foot {
+  max-width: var(--m);
+}
 .hero .intro {
-  display: flex;
+  display: grid;
+  grid-template-columns: 12% 1fr 49%;
   align-items: center;
-  gap: clamp(16px, 1.8vw, 28px);
+  column-gap: 2%;
 }
 .hero .face {
-  flex: none;
-  width: clamp(84px, 8.4vw, 132px);
+  width: 100%;
   border-radius: 50%;
   border: 3px solid #f2f7fa;
   box-shadow:
@@ -277,112 +298,230 @@ a.src {
     0 18px 36px -10px rgba(0, 0, 0, 0.55);
 }
 .hero .bio {
-  font-size: clamp(1.2rem, 2.1vw, 2rem);
-  line-height: 1.16;
-  font-weight: 400;
-  letter-spacing: -0.02em;
+  font-size: max(16px, calc(var(--m) * 0.024));
+  line-height: 1.15;
   color: #cfe0ea;
-  max-width: 26ch;
+}
+.hero .role {
+  font-size: 1.22em;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  color: #f2f7fa;
+  white-space: nowrap;
+}
+.hero .what {
+  max-width: 14em;
+  margin-top: 0.22em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
-.hero .bio b {
-  display: block;
-  font-weight: 700;
-  color: #f2f7fa;
-}
-.hero h1 {
-  /* Sized so the full name runs edge to edge on one line. */
-  font-size: min(10.7vw, 15rem);
-}
-@media (min-width: 1000px) {
-  .hero h1 {
-    font-size: min(11.05vw, 15rem);
-  }
-}
-.hero h1 {
-  line-height: 0.9;
+/* "Always building" is set as heavy as the letters in the tiles under it and
+   shares their left edge, so the two lines read as one phrase. */
+.hero .lead {
+  margin: 0 0 0.23em -0.015em;
+  font-size: calc(var(--m) * 0.059);
   font-weight: 800;
   letter-spacing: -0.04em;
+  line-height: 1;
   white-space: nowrap;
-  margin: clamp(16px, 3vh, 32px) 0 0 -0.04em;
+}
+/* The word is spelled by the tiles, so its text is for screen readers only. */
+.hero .said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* "something", one tile per project. */
+.hero .word {
+  display: flex;
+}
+.hero .word a {
+  position: relative;
+  flex: 1;
+  height: max(44px, calc(var(--m) * 0.068));
+  transition:
+    box-shadow 0.2s ease-out,
+    filter 0.2s ease-out;
+}
+.hero .word svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero .word text {
+  font:
+    800 86px -apple-system,
+    'SF Pro Display',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+.hero .word a:hover,
+.hero .word a:focus-visible {
+  z-index: 1;
+  filter: brightness(1.08);
+  box-shadow: 0 0 26px -2px color-mix(in srgb, currentColor 70%, transparent);
+}
+.hero .word a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 .hero .links {
-  margin-top: clamp(20px, 3.4vh, 36px);
-  padding-top: clamp(16px, 2.4vh, 24px);
-  border-top: 1px solid rgba(207, 224, 234, 0.22);
+  --icon: clamp(22px, 1.6vw, 27px);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font-size: 17px;
-  font-weight: 500;
+  /* Lines the first icon up with the left edge, inside its round target. */
+  margin-left: calc((var(--icon) - 44px) / 2);
+}
+.hero .links.up {
+  display: none;
 }
 .hero .links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
-  min-width: 44px;
+  width: 44px;
   height: 44px;
   border-radius: 999px;
   color: #cfe0ea;
   transition:
     color 0.2s ease-out,
-    background-color 0.2s ease-out;
+    filter 0.2s ease-out;
 }
 .hero .links a:hover,
 .hero .links a:focus-visible {
   color: #fff;
-  background: rgba(207, 224, 234, 0.12);
+  filter: drop-shadow(0 0 8px rgba(207, 224, 234, 0.65));
 }
 .hero .links svg {
-  width: 22px;
-  height: 22px;
+  width: var(--icon);
+  height: var(--icon);
 }
-/* Lines the end icons up with the rule above, inside their round targets. */
-.hero .links a:first-child {
-  margin-left: -11px;
+/* The links out, with the two mentions at the right end. */
+.hero .foot {
+  margin-top: var(--space);
+  padding-top: clamp(10px, 1.2vw, 24px);
+  border-top: 1px solid rgba(207, 224, 234, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
-/* Two things worth a mention, at the right end of the row. */
-.hero .links .aw {
-  margin-left: auto;
-  padding: 0 14px;
+.hero .mentions {
+  display: flex;
+  gap: clamp(16px, 2.6vw, 40px);
+  font-size: clamp(15px, 1.25vw, 20px);
+  font-weight: 500;
+  white-space: nowrap;
 }
-.hero .links .aw .cup {
+.hero .mentions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  color: #cfe0ea;
+  transition:
+    color 0.2s ease-out,
+    filter 0.2s ease-out;
+}
+.hero .mentions svg,
+.hero .mentions img {
+  flex: none;
+  width: 1.3em;
+  height: 1.3em;
+  object-fit: contain;
+}
+.hero .mentions .cup {
   color: #f5cf7a;
 }
-.hero .links .fl {
-  margin-right: -14px;
-  padding: 0 14px;
+.hero .mentions .fl {
   color: #ffc48a;
 }
-@media (max-width: 600px) {
-  /* The two mentions take a row of their own, under the icons. */
-  .hero .links .aw,
-  .hero .links .fl {
-    margin-left: -14px;
-  }
-  .hero .links .aw {
-    justify-content: flex-start;
-    flex-basis: 100%;
-  }
+.hero .mentions a:hover,
+.hero .mentions a:focus-visible {
+  color: #fff;
+  filter: drop-shadow(0 0 10px rgba(207, 224, 234, 0.45));
 }
-.hero .links .fl:hover,
-.hero .links .fl:focus-visible {
+.hero .mentions .fl:hover,
+.hero .mentions .fl:focus-visible {
   color: #ffe0c2;
-  background: rgba(255, 196, 138, 0.14);
+  filter: drop-shadow(0 0 10px rgba(255, 196, 138, 0.5));
 }
-.hero .links .fl img {
-  height: 22px;
-  width: auto;
+@media (max-width: 760px) {
+  /* The phrase no longer fits beside the portrait, so it takes its own rows
+     across the full width, with tiles wide enough to tap. */
+  .hero {
+    --space: clamp(24px, 7vw, 40px);
+    padding-top: 36px;
+  }
+  .hero .intro {
+    grid-template-columns: min(23%, 116px) 1fr;
+    column-gap: 5%;
+  }
+  .hero .bio {
+    font-size: clamp(16px, 5cqw, 26px);
+  }
+  .hero .say {
+    grid-column: 1 / -1;
+    margin-top: var(--space);
+  }
+  .hero .lead {
+    font-size: 12cqw;
+  }
+  .hero .word a {
+    height: max(44px, 13.6cqw);
+  }
+  .hero .links {
+    gap: 0;
+  }
+  .hero .mentions {
+    font-size: clamp(14px, 2.2vw, 16px);
+  }
 }
 @media (max-width: 600px) {
+  /* The name stacks, and the links out fill the space that leaves at its
+     right. The last row is the two mentions alone. */
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
   .hero h1 {
-    font-size: clamp(3rem, 17vw, 6rem);
-    line-height: 0.86;
+    font-size: 23cqw;
   }
   .hero h1 span {
     display: block;
+  }
+  .hero .links.up {
+    --icon: clamp(21px, 6vw, 28px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 0;
+    /* Lines the icons up with the right edge instead. */
+    margin: 0 calc((var(--icon) - 44px) / 2) var(--space) 0;
+  }
+  .hero .links.down {
+    display: none;
+  }
+  .hero .intro,
+  .hero .foot {
+    grid-column: 1 / -1;
+  }
+  .hero .mentions {
+    flex: 1;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: clamp(14px, 4vw, 17px);
+    line-height: 1.15;
+    white-space: normal;
+  }
+  .hero .mentions span {
+    max-width: 9.5em;
+    text-wrap: balance;
   }
 }
 
@@ -2133,12 +2272,21 @@ a.src {
 
 /* ---------- Rendering ---------- */
 /* Sections below the first screen are not laid out or painted, and their
-   fonts are not fetched, until the reader gets near them. In-page links
+   fonts are not fetched, until the reader gets near them. Plain in-page links
    jump rather than glide: a glide aims at a position that moves as the
    sections it passes are laid out. */
 .panel:not(.hero) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+/* A section takes focus when a letter in the hero leads to it. It is not a
+   control, so it shows no ring. */
+.panel:focus {
+  outline: none;
+}
+/* Set when a letter in the hero is followed, so its glide has a fixed target. */
+.laid-out .panel:not(.hero) {
+  content-visibility: visible;
 }
 @media (max-width: 340px) {
   .sudoku h2 {

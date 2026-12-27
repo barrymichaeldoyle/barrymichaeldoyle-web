@@ -14,9 +14,20 @@ Used for the hero, the closing list, the fixed name and the not-found page.
 - Text: `#f2f7fa`, secondary `#cfe0ea`.
 - Type: Bricolage Grotesque. Name at weight 800, tight; bio at 400.
 - The hero is only as tall as what is in it, so the first project shows
-  underneath. The name runs edge to edge on one line (stacked on phones).
-- The photo is small, in a round frame with a white ring, beside the bio. A new
-  photo should keep a blue background in the same range.
+  underneath. The name fills the top line. Below it, the portrait and bio
+  sit on the left and "Always building" sits directly above the project
+  tiles on the right. A rule separates the social icons and the two
+  mentions from the rest of the hero.
+- At 760px and below, the phrase and tiles span the full width below the
+  portrait and bio. At 600px and below, the name stacks with the social
+  icons beside it. Only the mentions remain below the rule.
+- The photo is small, in a round frame with a white ring. A new photo should
+  keep a blue background in the same range.
+- The word "something" is spelled by nine tiles, one per project
+  of his own, each letter in that project's typeface and colours. Each tile
+  links to its section and glides there. The letters are outlines in
+  `src/screens/Home/letters.ts`; when a project is added or dropped, the word
+  has to be rethought. The X and LinkedIn banners use the same tiles.
 - `public/og.png` is the hero captured at 1200 by 630. Capture it again when
   the hero changes.
 - The closing list sits on `#0e0e0d` with `#33332f` rules.
