@@ -18,7 +18,7 @@ import {
   TrmnlGames,
   TrmnlPlugins,
 } from './sections';
-import { emailPath, outPath, SocialIcon, socials } from './socials';
+import { emailPath, SocialIcon, socials } from './socials';
 import { Something } from './Something';
 
 /** The plugins and the games share a rank, with the plugins on top. */
@@ -41,26 +41,6 @@ const sections: Record<ProjectId, () => ReactNode> = {
   mealy: Mealy,
   patchPulse: PatchPulse,
 };
-
-const moreTools = [
-  {
-    name: 'MSW Panel',
-    about:
-      'Devtools for Mock Service Worker: see your handlers and toggle them on and off.',
-    href: 'https://github.com/barrymichaeldoyle/msw-panel',
-  },
-  {
-    name: 'Convex Inspect',
-    about: 'A development panel for Convex apps.',
-    href: 'https://github.com/barrymichaeldoyle/convex-inspect',
-  },
-  {
-    name: 'supabase-react-query-codegen',
-    about:
-      'Generates React Query hooks and TypeScript types from a Supabase database.',
-    href: 'https://github.com/barrymichaeldoyle/supabase-react-query-codegen',
-  },
-];
 
 /** The social links. Rendered twice in the hero; CSS shows one at a time, so
     the tab order follows where they sit at each width. */
@@ -143,30 +123,16 @@ export function HomeScreen() {
 
       <Flint />
 
-      <section className="panel rest" id="rest">
-        <h2>A few smaller things I&apos;ve made</h2>
-        <ul>
-          {moreTools.map(({ name, about, href }) => (
-            <li key={name}>
-              <a href={href}>
-                <b>{name}</b>
-                <span>{about}</span>
-                <SocialIcon path={outPath} />
-              </a>
-            </li>
-          ))}
-        </ul>
-        <footer>
-          {socials.map(({ name, href, path }) => (
-            <a key={name} href={href} aria-label={name}>
-              <SocialIcon path={path} />
-            </a>
-          ))}
-          <a href={links.email} aria-label="Email">
-            <SocialIcon path={emailPath} />
+      <footer className="contact">
+        {socials.map(({ name, href, path }) => (
+          <a key={name} href={href} aria-label={name}>
+            <SocialIcon path={path} />
           </a>
-        </footer>
-      </section>
+        ))}
+        <a href={links.email} aria-label="Email">
+          <SocialIcon path={emailPath} />
+        </a>
+      </footer>
     </>
   );
 }

@@ -8,7 +8,7 @@ artwork. Sections change look with a hard cut. Nothing is unified on purpose.
 
 ## Barry's frame
 
-Used for the hero, the closing list, the fixed name and the not-found page.
+Used for the hero, the footer, the fixed name and the not-found page.
 
 - Ground: `#062436`, lit by the blue of the profile photo (`#1c5a82`).
 - Text: `#f2f7fa`, secondary `#cfe0ea`.
@@ -30,7 +30,7 @@ Used for the hero, the closing list, the fixed name and the not-found page.
   has to be rethought. The X and LinkedIn banners use the same tiles.
 - `public/og.png` is the hero captured at 1200 by 630. Capture it again when
   the hero changes.
-- The closing list sits on `#0e0e0d` with `#33332f` rules.
+- The footer sits on `#0e0e0d`.
 
 ## Project sections
 

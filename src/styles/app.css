@@ -1489,68 +1489,14 @@ a.src {
   }
 }
 
-/* ---------- The rest, back in Barry's frame ---------- */
-.rest {
-  --accent: #3d8dbd;
-  background: #0e0e0d;
-  color: #f3f3f1;
-  font-family: 'Bricolage Grotesque Variable', sans-serif;
-  min-height: auto;
-}
-.rest h2 {
-  text-wrap: balance;
-  font-size: clamp(2rem, 4.6vw, 3.6rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-}
-.rest ul {
-  margin-top: 36px;
-  border-top: 1px solid #33332f;
-}
-.rest li {
-  border-bottom: 1px solid #33332f;
-}
-.rest li a {
-  display: grid;
-  grid-template-columns: minmax(14rem, 22rem) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 24px;
-  padding: 18px 12px;
-  margin: 0 -12px;
-  font-size: 17px;
-  line-height: 1.4;
-  transition: background-color 0.18s ease-out;
-}
-.rest li a:hover,
-.rest li a:focus-visible {
-  background: #1b1b19;
-}
-.rest li b {
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-.rest li span {
-  color: #b5b5ad;
-}
-.rest li svg {
-  width: 18px;
-  height: 18px;
-  color: #6f6f68;
-  transition: color 0.18s ease-out;
-}
-.rest li a:hover svg,
-.rest li a:focus-visible svg {
-  color: #f3f3f1;
-}
-.rest footer {
-  margin-top: 56px;
+/* ---------- Contact links ---------- */
+.contact {
   display: flex;
   gap: 8px;
-  margin-left: -11px;
+  padding: 28px calc(clamp(20px, 5vw, 80px) - 11px);
+  background: #0e0e0d;
 }
-.rest footer a {
+.contact a {
   display: grid;
   place-items: center;
   width: 44px;
@@ -1561,27 +1507,14 @@ a.src {
     color 0.18s ease-out,
     background-color 0.18s ease-out;
 }
-.rest footer a:hover,
-.rest footer a:focus-visible {
+.contact a:hover,
+.contact a:focus-visible {
   color: #f3f3f1;
   background: #1f1f1d;
 }
-.rest footer svg {
+.contact svg {
   width: 22px;
   height: 22px;
-}
-@media (max-width: 700px) {
-  .rest li a {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 4px 16px;
-  }
-  .rest li span {
-    grid-column: 1;
-  }
-  .rest li svg {
-    grid-column: 2;
-    grid-row: 1 / span 2;
-  }
 }
 
 /* ---------- Shared behaviour ---------- */
