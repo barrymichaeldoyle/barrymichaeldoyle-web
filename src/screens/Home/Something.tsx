@@ -16,6 +16,10 @@ function glide(event: MouseEvent<HTMLAnchorElement>, id: string) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const behavior = still ? 'auto' : 'smooth';
   section.scrollIntoView({ behavior });
+  // Moves keyboard focus with the reader, so the next Tab carries on from the
+  // section and not from the hero.
+  section.tabIndex = -1;
+  section.focus({ preventScroll: true });
   // Images that load on the way can still nudge the section, so settle on it
   // once the glide stops.
   window.addEventListener(

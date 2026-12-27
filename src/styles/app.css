@@ -232,13 +232,20 @@ a.src {
   height: 18px;
 }
 .hero {
-  /* Only as tall as what is in it, so the first project shows underneath. */
+  /* Only as tall as what is in it, so the first project shows underneath.
+     Three bands share one left and one right edge: portrait, role and social
+     links; the name, then the phrase; what gets built, and the two mentions. */
   min-height: 0;
-  padding-top: clamp(104px, 17vh, 190px);
+  /* Lets the name and the phrase be sized from the width they fill. */
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  padding-top: clamp(36px, 6.5vh, 68px);
+  padding-bottom: clamp(26px, 4.4vh, 44px);
   background: #062436;
   color: #f2f7fa;
   font-family: 'Bricolage Grotesque Variable', sans-serif;
-  padding-bottom: clamp(28px, 5vh, 48px);
 }
 /* Light from the top right, falling off towards the name. */
 .hero::before {
@@ -262,13 +269,7 @@ a.src {
   position: relative;
   z-index: 2;
 }
-.hero .intro {
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 1.8vw, 28px);
-}
 .hero .face {
-  flex: none;
   width: clamp(84px, 8.4vw, 132px);
   border-radius: 50%;
   border: 3px solid #f2f7fa;
@@ -276,50 +277,77 @@ a.src {
     0 2px 4px rgba(0, 0, 0, 0.3),
     0 18px 36px -10px rgba(0, 0, 0, 0.55);
 }
-.hero .bio {
-  /* The bio's text size. It shrinks on narrow tablets so "Always building"
-     and the word stay on one line beside the portrait. */
-  --s: min(clamp(1.2rem, 2.1vw, 2rem), calc((90vw - 118px) / 30.6));
-  font-size: var(--s);
+.hero .role {
+  margin-left: clamp(16px, 1.8vw, 28px);
+  font-size: clamp(1.4rem, 2.1vw, 2rem);
   line-height: 1.16;
-  font-weight: 400;
-  letter-spacing: -0.02em;
-  color: #cfe0ea;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  column-gap: calc(var(--s) * 0.45);
-}
-.hero .who {
-  display: contents;
-}
-.hero .who b {
-  grid-column: 1 / -1;
-  margin-bottom: 0.4em;
   font-weight: 700;
-  color: #f2f7fa;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.hero .links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  /* Lines the last icon up with the right edge, inside its round target. */
+  justify-self: end;
+  margin-right: -11px;
+}
+.hero .links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  transition:
+    color 0.2s ease-out,
+    background-color 0.2s ease-out;
+}
+.hero .links a:hover,
+.hero .links a:focus-visible {
+  color: #fff;
+  background: rgba(207, 224, 234, 0.12);
+}
+.hero .links svg {
+  width: clamp(22px, 1.4vw, 27px);
+  height: clamp(22px, 1.4vw, 27px);
+}
+/* The name and the phrase both run edge to edge, up to a very wide screen. */
+.hero h1,
+.hero .say,
+.hero .foot {
+  grid-column: 1 / -1;
+}
+.hero h1 {
+  margin: clamp(20px, 3.6vh, 38px) 0 0 -0.04em;
+  font-size: min(12.36cqw, 20rem);
+  /* One cut at every size, so the name always fills the same share. */
+  font-variation-settings: 'opsz' 96;
+  line-height: 0.9;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.hero .say {
+  /* The unit the phrase is built from: the row is about 30.5 of them wide. */
+  --s: calc(min(100cqw, 2590px) / 30.5);
+  /* Grows with the name, to clear its descenders by the same share. */
+  margin-top: calc(min(12.36cqw, 20rem) * 0.13 + 20px);
+  display: flex;
+  align-items: center;
 }
 /* "Always building" is set as heavy and as large as the letters in the tiles,
    on their baseline, so the two read as one phrase. */
-.hero .who span:not(.said) {
-  grid-area: 2 / 1;
+.hero .lead {
+  flex: none;
   position: relative;
   top: -0.055em;
   font-size: calc(var(--s) * 2.02);
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: #f2f7fa;
   white-space: nowrap;
-}
-.hero .what {
-  grid-column: 1 / -1;
-  margin-top: 0.45em;
-}
-/* The colon before this line is hidden with the word's text, so the line
-   starts its own sentence. */
-.hero .what::first-letter {
-  text-transform: uppercase;
 }
 /* The word is spelled by the tiles, so its text is for screen readers only. */
 .hero .said {
@@ -332,14 +360,14 @@ a.src {
 }
 /* "something", one tile per project. */
 .hero .word {
-  grid-area: 2 / 2;
+  flex: 1;
   display: flex;
-  justify-self: start;
+  margin-left: calc(var(--s) * 0.5);
 }
 .hero .word a {
   position: relative;
-  width: calc(var(--s) * 1.8);
-  aspect-ratio: 4 / 5;
+  flex: 1;
+  height: max(44px, calc(var(--s) * 2.25));
   transition:
     box-shadow 0.2s ease-out,
     filter 0.2s ease-out;
@@ -367,157 +395,130 @@ a.src {
   outline: 2px solid #fff;
   outline-offset: 2px;
 }
-@media (max-width: 760px) {
-  /* The portrait keeps "Software engineer." beside it. The phrase then runs
-     from the left edge: "Always building" above the word at full width, so
-     each letter is wide enough to tap. */
-  .hero {
-    padding-top: clamp(64px, 11vh, 120px);
-  }
-  .hero .intro {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    row-gap: 0;
-  }
-  .hero .bio {
-    display: contents;
-    --s: 1.2rem;
-  }
-  .hero .who b {
-    grid-column: auto;
-    margin-bottom: 0;
-    /* Shrinks on the narrowest phones to stay on one line beside the
-       portrait. */
-    font-size: min(1.5rem, calc((100vw - 140px) / 9.2));
-    white-space: nowrap;
-    line-height: 1.16;
-    letter-spacing: -0.02em;
-  }
-  .hero .who span:not(.said) {
-    grid-area: 2 / 1 / auto / -1;
-    top: 0;
-    margin-top: 14px;
-    font-size: clamp(39px, 10.8vw, 58px);
-  }
-  .hero .word,
-  .hero .what {
-    grid-area: auto / 1 / auto / -1;
-  }
-  .hero .word {
-    justify-self: stretch;
-    margin-top: 10px;
-  }
-  .hero .word a {
-    flex: 1;
-    width: auto;
-    aspect-ratio: auto;
-    height: clamp(44px, 12vw, 64px);
-    /* Keeps the letters smaller than the name on wider phones and tablets. */
-    max-width: 52px;
-  }
-  .hero .what {
-    margin-top: 14px;
-    font-size: 1.2rem;
-    line-height: 1.16;
-    letter-spacing: -0.02em;
-    color: #cfe0ea;
-  }
-}
-.hero h1 {
-  /* Sized so the full name runs edge to edge on one line. */
-  font-size: min(10.7vw, 15rem);
-}
-@media (min-width: 880px) {
-  .hero h1 {
-    font-size: min(11.05vw, 15rem);
-  }
-}
-.hero h1 {
-  line-height: 0.9;
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-  margin: clamp(16px, 3vh, 32px) 0 0 -0.04em;
-}
-.hero .links {
-  margin-top: clamp(20px, 3.4vh, 36px);
-  padding-top: clamp(16px, 2.4vh, 24px);
-  border-top: 1px solid rgba(207, 224, 234, 0.22);
+/* What gets built, with the two mentions at the right end. */
+.hero .foot {
+  margin-top: clamp(14px, 1.9vw, 30px);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  font-size: 17px;
-  font-weight: 500;
+  justify-content: space-between;
+  gap: 4px 32px;
 }
-.hero .links a {
+.hero .what {
+  font-size: clamp(1.2rem, 1.75vw, 1.875rem);
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: #cfe0ea;
+}
+/* The colon before this line is hidden with the word's text, so the line
+   starts its own sentence. */
+.hero .what::first-letter {
+  text-transform: uppercase;
+}
+.hero .mentions {
+  display: flex;
+  gap: 28px;
+  font-size: clamp(17px, 1.05vw, 20px);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.hero .mentions a {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 9px;
-  min-width: 44px;
   height: 44px;
-  border-radius: 999px;
   color: #cfe0ea;
   transition:
     color 0.2s ease-out,
-    background-color 0.2s ease-out;
+    filter 0.2s ease-out;
 }
-.hero .links a:hover,
-.hero .links a:focus-visible {
-  color: #fff;
-  background: rgba(207, 224, 234, 0.12);
-}
-.hero .links svg {
-  width: 22px;
-  height: 22px;
-}
-/* Lines the end icons up with the rule above, inside their round targets. */
-.hero .links a:first-child {
-  margin-left: -11px;
-}
-/* Two things worth a mention, at the right end of the row. */
-.hero .links .aw {
-  margin-left: auto;
-  padding: 0 14px;
-}
-.hero .links .aw .cup {
-  color: #f5cf7a;
-}
-.hero .links .fl {
-  margin-right: -14px;
-  padding: 0 14px;
-  color: #ffc48a;
-}
-@media (max-width: 600px) {
-  /* The two mentions take a row of their own, under the icons. */
-  .hero .links .aw,
-  .hero .links .fl {
-    margin-left: -14px;
-  }
-  .hero .links .aw {
-    justify-content: flex-start;
-    flex-basis: 100%;
-  }
-}
-.hero .links .fl:hover,
-.hero .links .fl:focus-visible {
-  color: #ffe0c2;
-  background: rgba(255, 196, 138, 0.14);
-}
-.hero .links .fl img {
-  /* As wide as the cup, so the two labels start on the same line. */
+.hero .mentions svg,
+.hero .mentions img {
+  /* The same width, so the two labels start on the same line when stacked. */
   width: 22px;
   height: 22px;
   object-fit: contain;
 }
+.hero .mentions .cup {
+  color: #f5cf7a;
+}
+.hero .mentions .fl {
+  color: #ffc48a;
+}
+.hero .mentions a:hover,
+.hero .mentions a:focus-visible {
+  color: #fff;
+  filter: drop-shadow(0 0 10px rgba(207, 224, 234, 0.45));
+}
+.hero .mentions .fl:hover,
+.hero .mentions .fl:focus-visible {
+  color: #ffe0c2;
+  filter: drop-shadow(0 0 10px rgba(255, 196, 138, 0.5));
+}
+@media (max-width: 1000px) {
+  /* The mentions no longer fit beside the line above them. */
+  .hero .foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
 @media (max-width: 600px) {
+  /* The role and social links share the top row. The name stacks, and the
+     portrait fills the space that leaves at its right. The phrase runs from
+     the left edge, above tiles wide enough to tap. */
+  .hero {
+    grid-template-columns: 1fr auto;
+    padding-top: 24px;
+  }
+  .hero .role {
+    grid-area: 1 / 1;
+    margin: 0;
+    font-size: min(1.5rem, 5.4vw);
+  }
+  .hero .links {
+    grid-area: 1 / 2;
+    gap: 0;
+  }
   .hero h1 {
-    font-size: clamp(3rem, 17vw, 6rem);
-    line-height: 0.86;
+    grid-area: 2 / 1 / auto / -1;
+    margin-top: 18px;
+    font-size: 20cqw;
+    line-height: 0.88;
   }
   .hero h1 span {
     display: block;
+  }
+  .hero .face {
+    grid-area: 2 / 2;
+    justify-self: end;
+    width: 28cqw;
+    margin-top: 18px;
+    z-index: 3;
+  }
+  .hero .say {
+    display: block;
+    margin-top: 26px;
+  }
+  .hero .lead {
+    top: 0;
+    font-size: 12cqw;
+  }
+  .hero .word {
+    margin: 10px 0 0;
+  }
+  .hero .word a {
+    height: max(44px, 13.6cqw);
+  }
+  .hero .foot {
+    margin-top: 14px;
+    gap: 12px;
+  }
+  .hero .what {
+    font-size: min(1.5rem, 4.65vw);
+  }
+  .hero .mentions {
+    flex-direction: column;
+    gap: 0;
+    font-size: min(17px, 4.65vw);
   }
 }
 
@@ -2274,6 +2275,11 @@ a.src {
 .panel:not(.hero) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+/* A section takes focus when a letter in the hero leads to it. It is not a
+   control, so it shows no ring. */
+.panel:focus {
+  outline: none;
 }
 /* Set when a letter in the hero is followed, so its glide has a fixed target. */
 .laid-out .panel:not(.hero) {

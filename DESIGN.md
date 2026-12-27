@@ -14,14 +14,20 @@ Used for the hero, the closing list, the fixed name and the not-found page.
 - Text: `#f2f7fa`, secondary `#cfe0ea`.
 - Type: Bricolage Grotesque. Name at weight 800, tight; bio at 400.
 - The hero is only as tall as what is in it, so the first project shows
-  underneath. The name runs edge to edge on one line (stacked on phones).
-- The photo is small, in a round frame with a white ring, beside the bio. A new
-  photo should keep a blue background in the same range.
+  underneath. It is three bands on one left and one right edge. Top: the
+  portrait and "Software engineer.", with the social icons at the right.
+  Middle: the name edge to edge, then "Always building" and the word, also edge
+  to edge. Bottom: "Apps, games and open source dev tools.", with the two
+  mentions at the right.
 - "Always building" and the word after it are one phrase: the two words are
   set at weight 800, as large as the letters in the tiles and on their
-  baseline. On screens up to 760px the phrase runs from the left edge, above
-  tiles at full width, and the portrait keeps "Software engineer." beside it.
-- In the bio, the word "something" is spelled by nine tiles, one per project
+  baseline.
+- On phones (600px and under) the name stacks and the portrait sits in the
+  space beside it; the phrase runs from the left edge above tiles at full
+  width.
+- The photo is small, in a round frame with a white ring. A new photo should
+  keep a blue background in the same range.
+- The word "something" is spelled by nine tiles, one per project
   of his own, each letter in that project's typeface and colours. Each tile
   links to its section and glides there. The letters are outlines in
   `src/screens/Home/letters.ts`; when a project is added or dropped, the word
