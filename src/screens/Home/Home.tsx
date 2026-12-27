@@ -62,39 +62,53 @@ const moreTools = [
   },
 ];
 
+/** The social links. Rendered twice in the hero; CSS shows one at a time, so
+    the tab order follows where they sit at each width. */
+function Elsewhere({ className }: { className: string }) {
+  return (
+    <nav className={`links ${className}`} aria-label="Elsewhere">
+      {socials.map(({ name, href, path }) => (
+        <a key={name} href={href} aria-label={name}>
+          <SocialIcon path={path} />
+        </a>
+      ))}
+    </nav>
+  );
+}
+
 export function HomeScreen() {
   return (
     <>
       <NameMark />
 
       <section className="panel hero" id="top">
-        <img
-          className="face"
-          src={barry}
-          alt="Barry Michael Doyle"
-          width={320}
-          height={320}
-          fetchPriority="high"
-        />
-        <p className="role">Software engineer.</p>
-        <nav className="links" aria-label="Elsewhere">
-          {socials.map(({ name, href, path }) => (
-            <a key={name} href={href} aria-label={name}>
-              <SocialIcon path={path} />
-            </a>
-          ))}
-        </nav>
         <h1>
           <span>Barry</span> <span>Michael</span> <span>Doyle</span>
         </h1>
-        <div className="say">
-          <p className="lead">
-            Always building<span className="said"> something:</span>
-          </p>
-          <Something />
+        {/* Beside the stacked name on phones; `down` takes over when wider. */}
+        <Elsewhere className="up" />
+        <div className="intro">
+          <img
+            className="face"
+            src={barry}
+            alt="Barry Michael Doyle"
+            width={320}
+            height={320}
+            fetchPriority="high"
+          />
+          <div className="bio">
+            <p className="role">Software engineer.</p>
+            <p className="what">Apps, games and open source dev tools.</p>
+          </div>
+          <div className="say">
+            <p className="lead">
+              Always building<span className="said"> something</span>
+            </p>
+            <Something />
+          </div>
         </div>
         <div className="foot">
-          <p className="what">apps, games and open source dev tools.</p>
+          <Elsewhere className="down" />
           <p className="mentions">
             <a className="aw" href="#dispatchlet">
               <svg
@@ -112,11 +126,11 @@ export function HomeScreen() {
                 <path d="M17 5.5h2a1.5 1.5 0 0 1 1.5 1.5v.5a3 3 0 0 1-3 3h-.8" />
                 <path d="M10.5 14v2.5c0 .8-.6 1.5-1.4 1.8L8 18.8v1.7h8v-1.7l-1.1-.5c-.8-.3-1.4-1-1.4-1.8V14" />
               </svg>
-              Buffer Commit Award winner
+              <span>Buffer Commit Award winner</span>
             </a>
             <a className="fl" href="#flint">
               <img src={flintLogo} alt="" width={137} height={168} />
-              Flint committer team
+              <span>Flint committer team</span>
             </a>
           </p>
         </div>

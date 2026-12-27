@@ -1,4 +1,4 @@
-import { type MouseEvent } from 'react';
+import { type MouseEvent, useEffect } from 'react';
 
 import { something } from './letters';
 
@@ -25,17 +25,34 @@ function glide(event: MouseEvent<HTMLAnchorElement>, id: string) {
   window.addEventListener(
     'scrollend',
     () => {
-      if (Math.abs(section.getBoundingClientRect().top) > 1) {
+      const offset = Math.abs(section.getBoundingClientRect().top);
+      // Correct small shifts without undoing Back or an interrupted glide.
+      if (document.activeElement === section && offset > 1 && offset < 100) {
         section.scrollIntoView({ behavior });
       }
     },
     { once: true }
   );
+  history.replaceState({ ...history.state, returnTile: id }, '');
   history.pushState(null, '', `#${id}`);
 }
 
 /** The word "something", one linked letter per project. */
 export function Something() {
+  // Back restores scroll position, but browsers can leave keyboard focus
+  // thousands of pixels away in the project the visitor just left.
+  useEffect(() => {
+    function restoreTile(event: PopStateEvent) {
+      const id = event.state?.returnTile;
+      if (!id) return;
+      document
+        .querySelector<HTMLAnchorElement>(`.word a[href="#${CSS.escape(id)}"]`)
+        ?.focus({ preventScroll: true });
+    }
+    window.addEventListener('popstate', restoreTile);
+    return () => window.removeEventListener('popstate', restoreTile);
+  }, []);
+
   return (
     <nav className="word" aria-label="Projects">
       {something.map(({ letter, id, name, ground, ink, outline }) => (

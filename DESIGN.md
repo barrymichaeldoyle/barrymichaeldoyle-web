@@ -14,17 +14,13 @@ Used for the hero, the closing list, the fixed name and the not-found page.
 - Text: `#f2f7fa`, secondary `#cfe0ea`.
 - Type: Bricolage Grotesque. Name at weight 800, tight; bio at 400.
 - The hero is only as tall as what is in it, so the first project shows
-  underneath. It is three bands on one left and one right edge. Top: the
-  portrait and "Software engineer.", with the social icons at the right.
-  Middle: the name edge to edge, then "Always building" and the word, also edge
-  to edge. Bottom: "Apps, games and open source dev tools.", with the two
-  mentions at the right.
-- "Always building" and the word after it are one phrase: the two words are
-  set at weight 800, as large as the letters in the tiles and on their
-  baseline.
-- On phones (600px and under) the name stacks and the portrait sits in the
-  space beside it; the phrase runs from the left edge above tiles at full
-  width.
+  underneath. The name fills the top line. Below it, the portrait and bio
+  sit on the left and "Always building" sits directly above the project
+  tiles on the right. A rule separates the social icons and the two
+  mentions from the rest of the hero.
+- At 760px and below, the phrase and tiles span the full width below the
+  portrait and bio. At 600px and below, the name stacks with the social
+  icons beside it. Only the mentions remain below the rule.
 - The photo is small, in a round frame with a white ring. A new photo should
   keep a blue background in the same range.
 - The word "something" is spelled by nine tiles, one per project
