@@ -19,6 +19,7 @@ import {
   TrmnlPlugins,
 } from './sections';
 import { emailPath, outPath, SocialIcon, socials } from './socials';
+import { Something } from './Something';
 
 /** The plugins and the games share a rank, with the plugins on top. */
 function Trmnl() {
@@ -76,10 +77,14 @@ export function HomeScreen() {
             height={320}
             fetchPriority="high"
           />
-          <p className="bio">
-            <b>Software engineer.</b> Always building something: apps, games and
-            open source dev tools.
-          </p>
+          <div className="bio">
+            <p className="who">
+              <b>Software engineer.</b> <span>Always building</span>
+              <span className="said"> something:</span>
+            </p>
+            <Something />
+            <p className="what">apps, games and open source dev tools.</p>
+          </div>
         </div>
         <h1>
           <span>Barry</span> <span>Michael</span> <span>Doyle</span>

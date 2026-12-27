@@ -282,13 +282,108 @@ a.src {
   font-weight: 400;
   letter-spacing: -0.02em;
   color: #cfe0ea;
-  max-width: 26ch;
-  text-wrap: balance;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 0.6em;
+  row-gap: 0.12em;
 }
-.hero .bio b {
-  display: block;
+/* The opening two lines stack on the left with the word standing as tall as
+   both beside them, so the sentence still reads straight through. */
+.hero .who {
+  display: contents;
+}
+.hero .who b {
+  align-self: end;
   font-weight: 700;
   color: #f2f7fa;
+}
+.hero .who span:not(.said) {
+  grid-area: 2 / 1;
+  align-self: start;
+}
+.hero .what {
+  grid-column: 1 / -1;
+  margin-top: 0.3em;
+}
+/* The word is spelled by the tiles, so its text is for screen readers only. */
+.hero .said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* "something", one tile per project. */
+.hero .word {
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  justify-self: start;
+}
+.hero .word a {
+  position: relative;
+  width: 2em;
+  aspect-ratio: 4 / 5;
+  transition:
+    box-shadow 0.2s ease-out,
+    filter 0.2s ease-out;
+}
+.hero .word svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hero .word text {
+  font:
+    800 86px -apple-system,
+    'SF Pro Display',
+    system-ui,
+    sans-serif;
+  letter-spacing: 0;
+}
+.hero .word a:hover,
+.hero .word a:focus-visible {
+  z-index: 1;
+  filter: brightness(1.08);
+  box-shadow: 0 0 26px -2px color-mix(in srgb, currentColor 70%, transparent);
+}
+.hero .word a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+@media (max-width: 760px) {
+  /* The word takes the full width under the portrait, so each letter is
+     wide enough to tap. */
+  .hero .intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    row-gap: 14px;
+  }
+  .hero .bio {
+    display: contents;
+  }
+  .hero .who {
+    display: block;
+  }
+  .hero .who b {
+    display: block;
+  }
+  .hero .word,
+  .hero .what {
+    grid-area: auto / 1 / auto / -1;
+  }
+  .hero .word {
+    justify-self: stretch;
+  }
+  .hero .word a {
+    flex: 1;
+    width: auto;
+    aspect-ratio: auto;
+    height: clamp(44px, 12vw, 64px);
+    /* Keeps the letters smaller than the name on wider phones and tablets. */
+    max-width: 52px;
+  }
 }
 .hero h1 {
   /* Sized so the full name runs edge to edge on one line. */
@@ -2133,12 +2228,16 @@ a.src {
 
 /* ---------- Rendering ---------- */
 /* Sections below the first screen are not laid out or painted, and their
-   fonts are not fetched, until the reader gets near them. In-page links
+   fonts are not fetched, until the reader gets near them. Plain in-page links
    jump rather than glide: a glide aims at a position that moves as the
    sections it passes are laid out. */
 .panel:not(.hero) {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
+}
+/* Set when a letter in the hero is followed, so its glide has a fixed target. */
+.laid-out .panel:not(.hero) {
+  content-visibility: visible;
 }
 @media (max-width: 340px) {
   .sudoku h2 {

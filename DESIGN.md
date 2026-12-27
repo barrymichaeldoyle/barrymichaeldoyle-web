@@ -17,6 +17,11 @@ Used for the hero, the closing list, the fixed name and the not-found page.
   underneath. The name runs edge to edge on one line (stacked on phones).
 - The photo is small, in a round frame with a white ring, beside the bio. A new
   photo should keep a blue background in the same range.
+- In the bio, the word "something" is spelled by nine tiles, one per project
+  of his own, each letter in that project's typeface and colours. Each tile
+  links to its section and glides there. The letters are outlines in
+  `src/screens/Home/letters.ts`; when a project is added or dropped, the word
+  has to be rethought. The X and LinkedIn banners use the same tiles.
 - `public/og.png` is the hero captured at 1200 by 630. Capture it again when
   the hero changes.
 - The closing list sits on `#0e0e0d` with `#33332f` rules.
