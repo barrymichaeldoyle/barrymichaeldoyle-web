@@ -277,7 +277,10 @@ a.src {
     0 18px 36px -10px rgba(0, 0, 0, 0.55);
 }
 .hero .bio {
-  font-size: clamp(1.2rem, 2.1vw, 2rem);
+  /* The bio's text size. It shrinks on narrow tablets so "Always building"
+     and the word stay on one line beside the portrait. */
+  --s: min(clamp(1.2rem, 2.1vw, 2rem), calc((90vw - 118px) / 30.6));
+  font-size: var(--s);
   line-height: 1.16;
   font-weight: 400;
   letter-spacing: -0.02em;
@@ -285,26 +288,38 @@ a.src {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
-  column-gap: 0.6em;
-  row-gap: 0.12em;
+  column-gap: calc(var(--s) * 0.45);
 }
-/* The opening two lines stack on the left with the word standing as tall as
-   both beside them, so the sentence still reads straight through. */
 .hero .who {
   display: contents;
 }
 .hero .who b {
-  align-self: end;
+  grid-column: 1 / -1;
+  margin-bottom: 0.4em;
   font-weight: 700;
   color: #f2f7fa;
 }
+/* "Always building" is set as heavy and as large as the letters in the tiles,
+   on their baseline, so the two read as one phrase. */
 .hero .who span:not(.said) {
   grid-area: 2 / 1;
-  align-self: start;
+  position: relative;
+  top: -0.055em;
+  font-size: calc(var(--s) * 2.02);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #f2f7fa;
+  white-space: nowrap;
 }
 .hero .what {
   grid-column: 1 / -1;
-  margin-top: 0.3em;
+  margin-top: 0.45em;
+}
+/* The colon before this line is hidden with the word's text, so the line
+   starts its own sentence. */
+.hero .what::first-letter {
+  text-transform: uppercase;
 }
 /* The word is spelled by the tiles, so its text is for screen readers only. */
 .hero .said {
@@ -317,13 +332,13 @@ a.src {
 }
 /* "something", one tile per project. */
 .hero .word {
-  grid-area: 1 / 2 / 3 / 3;
+  grid-area: 2 / 2;
   display: flex;
   justify-self: start;
 }
 .hero .word a {
   position: relative;
-  width: 2em;
+  width: calc(var(--s) * 1.8);
   aspect-ratio: 4 / 5;
   transition:
     box-shadow 0.2s ease-out,
@@ -353,21 +368,36 @@ a.src {
   outline-offset: 2px;
 }
 @media (max-width: 760px) {
-  /* The word takes the full width under the portrait, so each letter is
-     wide enough to tap. */
+  /* The portrait keeps "Software engineer." beside it. The phrase then runs
+     from the left edge: "Always building" above the word at full width, so
+     each letter is wide enough to tap. */
+  .hero {
+    padding-top: clamp(64px, 11vh, 120px);
+  }
   .hero .intro {
     display: grid;
     grid-template-columns: auto 1fr;
-    row-gap: 14px;
+    row-gap: 0;
   }
   .hero .bio {
     display: contents;
-  }
-  .hero .who {
-    display: block;
+    --s: 1.2rem;
   }
   .hero .who b {
-    display: block;
+    grid-column: auto;
+    margin-bottom: 0;
+    /* Shrinks on the narrowest phones to stay on one line beside the
+       portrait. */
+    font-size: min(1.5rem, calc((100vw - 140px) / 9.2));
+    white-space: nowrap;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+  }
+  .hero .who span:not(.said) {
+    grid-area: 2 / 1 / auto / -1;
+    top: 0;
+    margin-top: 14px;
+    font-size: clamp(39px, 10.8vw, 58px);
   }
   .hero .word,
   .hero .what {
@@ -375,6 +405,7 @@ a.src {
   }
   .hero .word {
     justify-self: stretch;
+    margin-top: 10px;
   }
   .hero .word a {
     flex: 1;
@@ -384,12 +415,19 @@ a.src {
     /* Keeps the letters smaller than the name on wider phones and tablets. */
     max-width: 52px;
   }
+  .hero .what {
+    margin-top: 14px;
+    font-size: 1.2rem;
+    line-height: 1.16;
+    letter-spacing: -0.02em;
+    color: #cfe0ea;
+  }
 }
 .hero h1 {
   /* Sized so the full name runs edge to edge on one line. */
   font-size: min(10.7vw, 15rem);
 }
-@media (min-width: 1000px) {
+@media (min-width: 880px) {
   .hero h1 {
     font-size: min(11.05vw, 15rem);
   }
@@ -468,8 +506,10 @@ a.src {
   background: rgba(255, 196, 138, 0.14);
 }
 .hero .links .fl img {
+  /* As wide as the cup, so the two labels start on the same line. */
+  width: 22px;
   height: 22px;
-  width: auto;
+  object-fit: contain;
 }
 @media (max-width: 600px) {
   .hero h1 {

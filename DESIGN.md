@@ -17,6 +17,10 @@ Used for the hero, the closing list, the fixed name and the not-found page.
   underneath. The name runs edge to edge on one line (stacked on phones).
 - The photo is small, in a round frame with a white ring, beside the bio. A new
   photo should keep a blue background in the same range.
+- "Always building" and the word after it are one phrase: the two words are
+  set at weight 800, as large as the letters in the tiles and on their
+  baseline. On screens up to 760px the phrase runs from the left edge, above
+  tiles at full width, and the portrait keeps "Software engineer." beside it.
 - In the bio, the word "something" is spelled by nine tiles, one per project
   of his own, each letter in that project's typeface and colours. Each tile
   links to its section and glides there. The letters are outlines in
