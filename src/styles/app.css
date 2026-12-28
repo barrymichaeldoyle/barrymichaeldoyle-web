@@ -318,6 +318,9 @@ a.src {
 /* "Always building" is set as heavy as the letters in the tiles under it and
    shares their left edge, so the two lines read as one phrase. */
 .hero .lead {
+  /* Above the glow of the tiles. */
+  position: relative;
+  z-index: 1;
   margin: 0 0 0.23em -0.015em;
   font-size: calc(var(--m) * 0.059);
   font-weight: 800;
@@ -337,14 +340,26 @@ a.src {
 /* "something", one tile per project. */
 .hero .word {
   display: flex;
+  isolation: isolate;
 }
 .hero .word a {
   position: relative;
   flex: 1;
   height: max(44px, calc(var(--m) * 0.068));
-  transition:
-    box-shadow 0.2s ease-out,
-    filter 0.2s ease-out;
+  background-color: var(--ground);
+  color: var(--ink);
+  transition: background-color 0.3s ease-out;
+}
+/* The glow sits behind the whole row, so it never crosses the letters next to
+   it. That only holds while the tile has no z-index or filter of its own. */
+.hero .word a::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  box-shadow: 0 0 26px var(--glow);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
 }
 .hero .word svg {
   display: block;
@@ -359,15 +374,27 @@ a.src {
     sans-serif;
   letter-spacing: 0;
 }
-.hero .word a:hover,
+/* A dark tile also takes a little of its ink. A light one keeps its colour,
+   since any tint would dull it. Quick to light and slower to fade, so a sweep along the row leaves a trail.
+   Touch screens are left out, where a tap would leave the tile lit. */
+@media (hover: hover) {
+  .hero .word a:hover {
+    background-color: color-mix(in srgb, var(--glow) 16%, var(--ground));
+    transition-duration: 0.12s;
+  }
+  .hero .word a:hover::before {
+    opacity: 0.75;
+    transition-duration: 0.12s;
+  }
+}
+/* Raised so the next tile does not cover the ring. */
 .hero .word a:focus-visible {
   z-index: 1;
-  filter: brightness(1.08);
-  box-shadow: 0 0 26px -2px color-mix(in srgb, currentColor 70%, transparent);
-}
-.hero .word a:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
+}
+.hero .word a:focus-visible::before {
+  display: none;
 }
 .hero .links {
   --icon: clamp(22px, 1.6vw, 27px);

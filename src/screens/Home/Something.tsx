@@ -1,4 +1,4 @@
-import { type MouseEvent, useEffect } from 'react';
+import { type CSSProperties, type MouseEvent, useEffect } from 'react';
 
 import { something } from './letters';
 
@@ -55,13 +55,19 @@ export function Something() {
 
   return (
     <nav className="word" aria-label="Projects">
-      {something.map(({ letter, id, name, ground, ink, outline }) => (
+      {something.map(({ letter, id, name, ground, ink, glow, outline }) => (
         <a
           key={id}
           href={`#${id}`}
           aria-label={name}
           title={name}
-          style={{ background: ground, color: ink }}
+          style={
+            {
+              '--ground': ground,
+              '--ink': ink,
+              '--glow': `var(--${glow})`,
+            } as CSSProperties
+          }
           onClick={(event) => glide(event, id)}
         >
           <svg viewBox="0 0 80 100" aria-hidden="true">

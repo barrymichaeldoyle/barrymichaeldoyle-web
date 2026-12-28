@@ -28,6 +28,10 @@ Used for the hero, the footer, the fixed name and the not-found page.
   links to its section and glides there. The letters are outlines in
   `src/screens/Home/letters.ts`; when a project is added or dropped, the word
   has to be rethought. The X and LinkedIn banners use the same tiles.
+- A hovered tile glows from behind the row, so the glow never covers the
+  letters beside it. A dark tile also takes a tint of its own ink.
+- The favicon and `public/apple-touch-icon.png` are the B of the name over four
+  of the project colours, on the hero's navy.
 - `public/og.png` is the hero captured at 1200 by 630. Capture it again when
   the hero changes.
 - The footer sits on `#0e0e0d`.
