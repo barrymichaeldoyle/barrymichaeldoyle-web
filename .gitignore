@@ -16,3 +16,13 @@ skills-lock.json
 
 # Design sketches and screenshots
 .impeccable
+
+# Tooling set up on one machine
+.github/hooks
+.playwright-mcp
+.claude/settings.local.json
+
+# Private planning notes
+docs/revamp.md
+
+.DS_Store
