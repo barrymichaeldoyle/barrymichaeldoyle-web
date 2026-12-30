@@ -1,6 +1,6 @@
 import { BONK_PRIVACY_UPDATED, BonkEmail, BonkPage } from './BonkPage';
 
-/** Has to match what the game does. Its own copy is docs/store/privacy.md in the game's repo. */
+/** Has to match what the game does. The game's repo lists what to check in docs/store/pages.md. */
 export function BonkPrivacyScreen() {
   return (
     <BonkPage back={{ to: '/bonk/', label: 'Chess Boxing' }}>
@@ -28,6 +28,14 @@ export function BonkPrivacyScreen() {
           phones: a name the game made up for you, how your boxer looks, and
           your moves and fights. A match is deleted about six hours after its
           last message.
+        </li>
+        <li>
+          <b>Keeping a friend.</b> If you ask to keep somebody as a friend, our
+          server stores a random ID for your phone, your boxer’s made-up name
+          and looks, who your friends are and when you last had the game open.
+          Friends can see whether you’re playing now. Removing a friend deletes
+          the friendship from our server, and removing your last one deletes the
+          rest too. Anything unused for a year is deleted.
         </li>
         <li>
           <b>Stopping people guessing codes.</b> When you start a friend match

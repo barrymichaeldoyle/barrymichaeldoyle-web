@@ -11,6 +11,11 @@ const answers = [
       'Codes last 15 minutes. Make a new one, and check that you both have the latest version of the game.',
   },
   {
+    question: 'How do I add a friend?',
+    answer:
+      'Play them once with a room code, then both tap “Keep as friend” at the end. After that they’re on your Friend screen, and you can challenge them whenever you both have the game open.',
+  },
+  {
     question: 'The advert button is missing',
     answer:
       'It only shows when an advert is ready, and there are two a day at most.',
