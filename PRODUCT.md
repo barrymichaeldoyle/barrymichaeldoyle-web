@@ -53,7 +53,8 @@ project is the headline.
 - No "work with me", hiring or freelance intake.
 - Pages for apps without their own domain must keep their URLs and their
   factual and legal content: `/howzit/`, `/howzit/privacy/`, `/howzit/terms/`,
-  `/sudoku/` and `/app-ads.txt`. Their look may change freely.
+  `/sudoku/`, `/bonk/`, `/bonk/help/`, `/bonk/privacy/` and
+  `/app-ads.txt`. Their look may change freely.
 
 ## Brand Commitments
 
