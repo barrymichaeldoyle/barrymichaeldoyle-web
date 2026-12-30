@@ -38,6 +38,14 @@ export function BonkPrivacyScreen() {
           rest too. Anything unused for a year is deleted.
         </li>
         <li>
+          <b>Friends’ calls while the game is closed.</b> If you turn on “Friend
+          fights”, Apple or Google gives your phone an address for
+          notifications, and our server keeps it. When a friend calls, we send
+          Apple or Google that address and a short message with your friend’s
+          made-up name. The address is deleted when you next open the game with
+          the switch off, or when you remove your last friend.
+        </li>
+        <li>
           <b>Stopping people guessing codes.</b> When you start a friend match
           or type a wrong code, our server keeps your internet address for up to
           an hour, only to count tries. Then it’s deleted.
@@ -58,17 +66,18 @@ export function BonkPrivacyScreen() {
 
       <h2>Who else handles it</h2>
       <p>
-        Convex runs our server for us, and Google provides the adverts. Like
-        most internet services, they may keep technical logs for a while, and
-        their computers may be in another country. We don’t sell your
-        information.
+        Convex runs our server for us, Google provides the adverts, and Apple or
+        Google delivers notifications about friends’ calls. Like most internet
+        services, they may keep technical logs for a while, and their computers
+        may be in another country. We don’t sell your information.
       </p>
 
       <h2>Your phone’s features</h2>
       <ul>
         <li>
-          <b>Reminders</b> are made by your phone, and only if you say yes.
-          Nothing about them is sent to us.
+          <b>Daily reminders</b> are made by your phone, and only if you say
+          yes. Nothing about them is sent to us. Friends’ calls are different,
+          and are covered above.
         </li>
         <li>
           <b>Sharing a picture</b> opens your phone’s share menu. We don’t see
