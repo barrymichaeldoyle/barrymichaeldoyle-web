@@ -1,0 +1,90 @@
+import { BONK_PRIVACY_UPDATED, BonkEmail, BonkPage } from './BonkPage';
+
+/** Has to match what the game does. Its own copy is docs/store/privacy.md in the game's repo. */
+export function BonkPrivacyScreen() {
+  return (
+    <BonkPage back={{ to: '/bonk/', label: 'Chess Boxing' }}>
+      <h1>Privacy policy</h1>
+      <p className="updated">Last updated {BONK_PRIVACY_UPDATED}</p>
+      <p className="intro">
+        Chess Boxing: Bonk’s Gambit has no accounts, and we don’t collect your
+        name, email address, contacts or location.
+      </p>
+      <p>
+        The game is made by Barry Michael Doyle, who is “we” on this page. Your
+        matches, teeth, looks and settings are saved on your phone. Deleting the
+        game deletes them there, though your phone’s own backups may keep a
+        copy.
+      </p>
+
+      <h2>When the game uses the internet</h2>
+      <ul>
+        <li>
+          <b>Opening the game.</b> It asks our server whether there’s an update
+          and for a few game settings. The question doesn’t say who you are.
+        </li>
+        <li>
+          <b>Playing a friend.</b> Our server passes messages between your two
+          phones: a name the game made up for you, how your boxer looks, and
+          your moves and fights. A match is deleted about six hours after its
+          last message.
+        </li>
+        <li>
+          <b>Stopping people guessing codes.</b> When you start a friend match
+          or type a wrong code, our server keeps your internet address for up to
+          an hour, only to count tries. Then it’s deleted.
+        </li>
+        <li>
+          <b>Adverts.</b> You only see one if you tap “Watch ad” in the locker.
+          They come from Google AdMob. Google’s code starts when you open the
+          locker, and Google receives things like your internet address, the
+          kind of phone you have and how the advert performed. We ask for
+          adverts that are suitable for all ages and never personalised, and we
+          tell Google to treat every player as a child.{' '}
+          <a href="https://policies.google.com/technologies/partner-sites">
+            Google explains how it uses this information
+          </a>
+          .
+        </li>
+      </ul>
+
+      <h2>Who else handles it</h2>
+      <p>
+        Convex runs our server for us, and Google provides the adverts. Like
+        most internet services, they may keep technical logs for a while, and
+        their computers may be in another country. We don’t sell your
+        information.
+      </p>
+
+      <h2>Your phone’s features</h2>
+      <ul>
+        <li>
+          <b>Reminders</b> are made by your phone, and only if you say yes.
+          Nothing about them is sent to us.
+        </li>
+        <li>
+          <b>Sharing a picture</b> opens your phone’s share menu. We don’t see
+          where it goes.
+        </li>
+        <li>The game doesn’t use your camera, microphone or location.</li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>
+        The game is made to be safe if a child picks it up: no chat, no typed
+        names, no personalised adverts and nothing to buy.
+      </p>
+
+      <h2>Questions, or something you want deleted</h2>
+      <p>
+        Write to <BonkEmail />. You can ask what we hold about you, ask us to
+        delete it, or complain. In South Africa you can also complain to the
+        Information Regulator, and elsewhere to your local data protection
+        authority.
+      </p>
+
+      <h2>Changes</h2>
+      <p>When this policy changes, the date at the top changes too.</p>
+    </BonkPage>
+  );
+}

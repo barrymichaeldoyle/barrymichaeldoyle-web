@@ -11,6 +11,9 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as SudokuRouteImport } from './routes/sudoku'
+import { Route as BonkIndexRouteImport } from './routes/bonk.index'
+import { Route as BonkHelpRouteImport } from './routes/bonk.help'
+import { Route as BonkPrivacyRouteImport } from './routes/bonk.privacy'
 import { Route as HowzitIndexRouteImport } from './routes/howzit.index'
 import { Route as HowzitPrivacyRouteImport } from './routes/howzit.privacy'
 import { Route as HowzitTermsRouteImport } from './routes/howzit.terms'
@@ -23,6 +26,21 @@ const IndexRoute = IndexRouteImport.update({
 const SudokuRoute = SudokuRouteImport.update({
   id: '/sudoku',
   path: '/sudoku',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BonkIndexRoute = BonkIndexRouteImport.update({
+  id: '/bonk/',
+  path: '/bonk/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BonkHelpRoute = BonkHelpRouteImport.update({
+  id: '/bonk/help',
+  path: '/bonk/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BonkPrivacyRoute = BonkPrivacyRouteImport.update({
+  id: '/bonk/privacy',
+  path: '/bonk/privacy',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HowzitIndexRoute = HowzitIndexRouteImport.update({
@@ -44,44 +62,75 @@ const HowzitTermsRoute = HowzitTermsRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/sudoku': typeof SudokuRoute
+  '/bonk/help': typeof BonkHelpRoute
+  '/bonk/privacy': typeof BonkPrivacyRoute
   '/howzit/privacy': typeof HowzitPrivacyRoute
   '/howzit/terms': typeof HowzitTermsRoute
+  '/bonk/': typeof BonkIndexRoute
   '/howzit/': typeof HowzitIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/sudoku': typeof SudokuRoute
+  '/bonk/help': typeof BonkHelpRoute
+  '/bonk/privacy': typeof BonkPrivacyRoute
   '/howzit/privacy': typeof HowzitPrivacyRoute
   '/howzit/terms': typeof HowzitTermsRoute
+  '/bonk': typeof BonkIndexRoute
   '/howzit': typeof HowzitIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/sudoku': typeof SudokuRoute
+  '/bonk/help': typeof BonkHelpRoute
+  '/bonk/privacy': typeof BonkPrivacyRoute
   '/howzit/privacy': typeof HowzitPrivacyRoute
   '/howzit/terms': typeof HowzitTermsRoute
+  '/bonk/': typeof BonkIndexRoute
   '/howzit/': typeof HowzitIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sudoku' | '/howzit/privacy' | '/howzit/terms' | '/howzit/'
+  fullPaths:
+    | '/'
+    | '/sudoku'
+    | '/bonk/help'
+    | '/bonk/privacy'
+    | '/howzit/privacy'
+    | '/howzit/terms'
+    | '/bonk/'
+    | '/howzit/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/sudoku' | '/howzit/privacy' | '/howzit/terms' | '/howzit'
+  to:
+    | '/'
+    | '/sudoku'
+    | '/bonk/help'
+    | '/bonk/privacy'
+    | '/howzit/privacy'
+    | '/howzit/terms'
+    | '/bonk'
+    | '/howzit'
   id:
     | '__root__'
     | '/'
     | '/sudoku'
+    | '/bonk/help'
+    | '/bonk/privacy'
     | '/howzit/privacy'
     | '/howzit/terms'
+    | '/bonk/'
     | '/howzit/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   SudokuRoute: typeof SudokuRoute
+  BonkHelpRoute: typeof BonkHelpRoute
+  BonkPrivacyRoute: typeof BonkPrivacyRoute
   HowzitPrivacyRoute: typeof HowzitPrivacyRoute
   HowzitTermsRoute: typeof HowzitTermsRoute
+  BonkIndexRoute: typeof BonkIndexRoute
   HowzitIndexRoute: typeof HowzitIndexRoute
 }
 
@@ -99,6 +148,27 @@ declare module '@tanstack/react-router' {
       path: '/sudoku'
       fullPath: '/sudoku'
       preLoaderRoute: typeof SudokuRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bonk/': {
+      id: '/bonk/'
+      path: '/bonk'
+      fullPath: '/bonk/'
+      preLoaderRoute: typeof BonkIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bonk/help': {
+      id: '/bonk/help'
+      path: '/bonk/help'
+      fullPath: '/bonk/help'
+      preLoaderRoute: typeof BonkHelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/bonk/privacy': {
+      id: '/bonk/privacy'
+      path: '/bonk/privacy'
+      fullPath: '/bonk/privacy'
+      preLoaderRoute: typeof BonkPrivacyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/howzit/': {
@@ -128,8 +198,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   SudokuRoute: SudokuRoute,
+  BonkHelpRoute: BonkHelpRoute,
+  BonkPrivacyRoute: BonkPrivacyRoute,
   HowzitPrivacyRoute: HowzitPrivacyRoute,
   HowzitTermsRoute: HowzitTermsRoute,
+  BonkIndexRoute: BonkIndexRoute,
   HowzitIndexRoute: HowzitIndexRoute,
 }
 export const routeTree = rootRouteImport
