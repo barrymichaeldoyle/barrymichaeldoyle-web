@@ -63,6 +63,54 @@ export function BonkPrivacyScreen() {
           and an order number. We never see your card details.
         </li>
         <li>
+          <b>Counting fights, if you say yes.</b> The first time you open the
+          game, Coach Bonk asks whether he can count your fights. Nothing is
+          counted unless you say yes, and the game plays the same either way. If
+          you do, the game sends us:
+          <ul>
+            <li>
+              when you open and leave the game, for how long, and which screen
+              you left from
+            </li>
+            <li>how far you get in the training</li>
+            <li>
+              each match: the opponent, the cards, the speed, any silly rule,
+              who won, how, and how long it took
+            </li>
+            <li>
+              whether looking for a friend worked, but not who the friend is
+            </li>
+            <li>
+              whether you opened an advert or looked at the Supporter Pack, and
+              how that went
+            </li>
+            <li>
+              how quickly the game starts and how smoothly it runs, with the
+              kind of phone and its system version, such as “iPhone 17, iOS 26”
+            </li>
+          </ul>
+          <p>
+            It comes with a random number that the game makes up just for this.
+            That number is how we tell that the same phone came back the next
+            day. It has nothing to do with your friends, your notifications or
+            any other app, and it’s swapped for a new one after 13 months. We
+            never send your boxer’s name, and we don’t ask for yours.
+          </p>
+          <p>
+            We use this only to run and improve the game: to find where people
+            get stuck, which opponents are unfair and which phones struggle. We
+            don’t use it to contact anybody, to choose adverts or to build a
+            picture of any one person, and we don’t sell it.
+          </p>
+          <p>
+            <b>To stop,</b> turn off “Share stats” in the settings. The game
+            stops at once and throws away the random number and anything it
+            hadn’t sent. What was already sent stays, but nothing connects it to
+            you or your phone any more. “Forget me” does the same and starts
+            again with a new number.
+          </p>
+        </li>
+        <li>
           <b>Adverts.</b> You only see one if you tap a button that offers it:
           “Watch ad” in the locker, or doubling your teeth after a win. They
           come from Google AdMob. Google’s code starts when you open the locker,
@@ -87,6 +135,12 @@ export function BonkPrivacyScreen() {
         for a while, and their computers may be in another country. We don’t
         sell your information.
       </p>
+      <p>
+        PostHog keeps the stats for us, on computers in the European Union. Like
+        any website, it sees your internet address when your phone connects.
+        We’ve set it not to keep the address or work out where you are. It keeps
+        the stats for about two years, then deletes them.
+      </p>
 
       <h2>Your phone’s features</h2>
       <ul>
@@ -109,6 +163,12 @@ export function BonkPrivacyScreen() {
         Supporter Pack. Apple or Google handles it, so you can have your phone
         ask you before a child buys anything. It’s paid for once, nothing in it
         is random, and it doesn’t help anyone win.
+      </p>
+      <p>
+        If you’re under 16, ask a grown-up before you say yes to counting
+        fights. We don’t know how old anybody is, and nothing we get says who
+        you are. Parents can turn it off in the settings, or write to{' '}
+        <BonkEmail /> with questions.
       </p>
 
       <h2>Questions, or something you want deleted</h2>

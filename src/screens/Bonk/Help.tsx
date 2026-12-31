@@ -66,6 +66,11 @@ const answers = [
       'Open Settings, then Reminders. You can turn each kind on or off, and Quiet nights stops friends’ calls between 9pm and 8am.',
   },
   {
+    question: 'What does “Share stats” do?',
+    answer:
+      'It lets us count things like which opponents win too often and which phones run slowly, so we can fix them. It never includes your name. Turn it on or off whenever you like. The game plays the same.',
+  },
+  {
     question: 'How do I delete what you know about me?',
     answer:
       'Open Settings, then About, then Forget me. Our server deletes your friends and everything else it has about your phone. Your teeth and looks stay on the phone.',
