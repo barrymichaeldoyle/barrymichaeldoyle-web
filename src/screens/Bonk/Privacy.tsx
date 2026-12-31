@@ -86,9 +86,7 @@ export function BonkPrivacyScreen() {
               and gold teeth you have, how much of the game you’ve finished, and
               whether you have the Supporter Pack
             </li>
-            <li>
-              when you open the locker, and what you spend gold teeth on
-            </li>
+            <li>when you open the locker, and what you spend gold teeth on</li>
             <li>
               whether you opened an advert or looked at the Supporter Pack, and
               how that went
