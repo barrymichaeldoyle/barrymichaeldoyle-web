@@ -4,7 +4,7 @@ import bonkIcon from '~/assets/bonk-icon.webp';
 import type { ReactNode } from 'react';
 
 export const BONK_CONTACT_EMAIL = 'barry@barrymichaeldoyle.com';
-export const BONK_PRIVACY_UPDATED = '30 December 2026';
+export const BONK_PRIVACY_UPDATED = '31 December 2026';
 
 export function BonkEmail() {
   return <a href={`mailto:${BONK_CONTACT_EMAIL}`}>{BONK_CONTACT_EMAIL}</a>;

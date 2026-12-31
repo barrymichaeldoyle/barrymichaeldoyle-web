@@ -35,15 +35,17 @@ export function BonkPrivacyScreen() {
           and looks, who your friends are and when you last had the game open.
           Friends can see whether you’re playing now. Removing a friend deletes
           the friendship from our server, and removing your last one deletes the
-          rest too. Anything unused for a year is deleted.
+          rest too, within a day at most. Anything unused for a year is deleted.
         </li>
         <li>
           <b>Friends’ calls while the game is closed.</b> If you turn on “Friend
           fights”, Apple or Google gives your phone an address for
           notifications, and our server keeps it. When a friend calls, we send
           Apple or Google that address and a short message with your friend’s
-          made-up name. The address is deleted when you next open the game with
-          the switch off, or when you remove your last friend.
+          made-up name. Unless you turn off “Quiet nights”, our server also
+          keeps how many hours your phone’s clock is from universal time, so
+          nobody’s call wakes you. Both are deleted when you next open the game
+          with the switch off, or when you remove your last friend.
         </li>
         <li>
           <b>Stopping people guessing codes.</b> When you start a friend match
@@ -51,12 +53,13 @@ export function BonkPrivacyScreen() {
           an hour, only to count tries. Then it’s deleted.
         </li>
         <li>
-          <b>Adverts.</b> You only see one if you tap “Watch ad” in the locker.
-          They come from Google AdMob. Google’s code starts when you open the
-          locker, and Google receives things like your internet address, the
-          kind of phone you have and how the advert performed. We ask for
-          adverts that are suitable for all ages and never personalised, and we
-          tell Google to treat every player as a child.{' '}
+          <b>Adverts.</b> You only see one if you tap a button that offers it:
+          “Watch ad” in the locker, or doubling your teeth after a win. They
+          come from Google AdMob. Google’s code starts when you open the locker,
+          or after a round of boxing, and Google receives things like your
+          internet address, the kind of phone you have and how the advert
+          performed. We ask for adverts that are suitable for all ages and never
+          personalised, and we tell Google to treat every player as a child.{' '}
           <a href="https://policies.google.com/technologies/partner-sites">
             Google explains how it uses this information
           </a>
@@ -95,9 +98,10 @@ export function BonkPrivacyScreen() {
       <h2>Questions, or something you want deleted</h2>
       <p>
         Write to <BonkEmail />. You can ask what we hold about you, ask us to
-        delete it, or complain. In South Africa you can also complain to the
-        Information Regulator, and elsewhere to your local data protection
-        authority.
+        delete it, or complain. To delete everything our server holds about your
+        phone straight away, open Settings, then About, then “Forget me”. In
+        South Africa you can also complain to the Information Regulator, and
+        elsewhere to your local data protection authority.
       </p>
 
       <h2>Changes</h2>
