@@ -33,7 +33,7 @@ const answers = [
   {
     question: 'Can I move my teeth to a new phone?',
     answer:
-      'Only by restoring a full backup of your old phone. The game has no accounts, so we can’t move them for you. Friends don’t move with it, so play them once more with a room code. The Supporter Pack is different: it moves by itself.',
+      'Yes. On the old phone, open Settings, then Account, and sign in with Apple or Google. Then sign in the same way on the new one. Your matches, teeth, looks, level and friends all come with you, even between iPhone and Android. If you never signed in and the old phone is gone, only a full backup of it can bring them back.',
   },
   {
     question: 'What’s in the Supporter Pack?',
@@ -73,7 +73,7 @@ const answers = [
   {
     question: 'How do I delete what you know about me?',
     answer:
-      'Open Settings, then About, then Forget me. Our server deletes your friends and everything else it has about your phone. Your teeth and looks stay on the phone.',
+      'Open Settings, then About, then Forget me. Our server deletes your account, your friends and everything else it has about you. Your teeth and looks stay on the phone.',
   },
 ];
 

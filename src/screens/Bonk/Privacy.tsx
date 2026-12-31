@@ -7,8 +7,9 @@ export function BonkPrivacyScreen() {
       <h1>Privacy policy</h1>
       <p className="updated">Last updated {BONK_PRIVACY_UPDATED}</p>
       <p className="intro">
-        Chess Boxing: Rooks &amp; Hooks has no accounts, and we don’t collect
-        your name, email address, contacts or location.
+        You don’t need an account to play Chess Boxing: Rooks &amp; Hooks. We
+        don’t collect your name, email address, contacts or location, even if
+        you sign in.
       </p>
       <p>
         The game is made by Barry Michael Doyle, who is “we” on this page. Your
@@ -39,6 +40,23 @@ export function BonkPrivacyScreen() {
           rest too, within a day at most. Anything unused for a year is deleted.
         </li>
         <li>
+          <b>Signing in, if you want to.</b> You can sign in with Apple or
+          Google to keep your progress on all your phones. The sign-in page is
+          theirs. They give us a number that stands for you in this game, and we
+          don’t ask them for your name or email address. Our server keeps that
+          number, your matches, teeth, looks, level, settings such as your
+          boxer’s made-up name, and your friends, so your other phones can fetch
+          them. Apple also gives us a key that we only use to tell Apple when
+          you delete your account. An account nobody has used for three years is
+          deleted.
+        </li>
+        <li>
+          <b>Game Center and Google Play Games.</b> If your phone is signed in
+          to one of these, the game tells it which achievements you’ve earned.
+          Apple or Google keeps those, and shows them to others as your settings
+          there allow. Nothing from them comes to our server.
+        </li>
+        <li>
           <b>Friends’ calls while the game is closed.</b> If you turn on “Friend
           fights”, Apple or Google gives your phone an address for
           notifications, and our server keeps it. When a friend calls, we send
@@ -50,9 +68,9 @@ export function BonkPrivacyScreen() {
         </li>
         <li>
           <b>Stopping people guessing codes.</b> When you start a friend match,
-          type a wrong code or keep your first friend, our server keeps your
-          internet address for up to an hour, only to count tries. Then it’s
-          deleted.
+          type a wrong code, keep your first friend or sign in, our server keeps
+          your internet address for up to an hour, only to count tries. Then
+          it’s deleted.
         </li>
         <li>
           <b>Buying the Supporter Pack.</b> Apple or Google takes the payment.
@@ -137,10 +155,10 @@ export function BonkPrivacyScreen() {
       <h2>Who else handles it</h2>
       <p>
         Convex runs our server for us, Google provides the adverts, and Apple or
-        Google delivers notifications about friends’ calls and handles payments
-        and refunds. Like most internet services, they may keep technical logs
-        for a while, and their computers may be in another country. We don’t
-        sell your information.
+        Google handles signing in, achievements, notifications about friends’
+        calls, payments and refunds. Like most internet services, they may keep
+        technical logs for a while, and their computers may be in another
+        country. We don’t sell your information.
       </p>
       <p>
         PostHog keeps the stats for us, on computers in the European Union. Like
@@ -178,13 +196,29 @@ export function BonkPrivacyScreen() {
         <BonkEmail /> with questions.
       </p>
 
+      <h2 id="delete">Deleting your account</h2>
+      <p>
+        In Chess Boxing: Rooks &amp; Hooks, open Settings, then About, then
+        “Forget me”. This deletes your account and everything in it from our
+        server straight away: the number from Apple or Google, your matches,
+        teeth, looks, level and friends. Your teeth and looks stay on the phone
+        you’re holding until you delete the game.
+      </p>
+      <p>
+        If you don’t have the game any more, write to <BonkEmail />. We don’t
+        know your name or email address, so the surest way is to install the
+        game, sign in and delete it there. Achievements belong to Apple or
+        Google, and a purchase stays with the store that sold it. Signing out
+        only takes the account off that phone.
+      </p>
+
       <h2>Questions, or something you want deleted</h2>
       <p>
         Write to <BonkEmail />. You can ask what we hold about you, ask us to
-        delete it, or complain. To delete everything our server holds about your
-        phone straight away, open Settings, then About, then “Forget me”. In
-        South Africa you can also complain to the Information Regulator, and
-        elsewhere to your local data protection authority.
+        delete it, or complain. To delete everything our server holds about you
+        or your phone straight away, open Settings, then About, then “Forget
+        me”. In South Africa you can also complain to the Information Regulator,
+        and elsewhere to your local data protection authority.
       </p>
 
       <h2>Changes</h2>
