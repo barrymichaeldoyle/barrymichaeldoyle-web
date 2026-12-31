@@ -13,7 +13,12 @@ const answers = [
   {
     question: 'How do I add a friend?',
     answer:
-      'Play them once with a room code, then both tap “Keep as friend” at the end. After that they’re on your Friend screen, and you can challenge them whenever you both have the game open.',
+      'Play them once with a room code, then both tap “Keep as friend” at the end. After that they’re on your Friend screen, and you can challenge them whenever they have the game open. If they’ve turned on “Friend fights” in their reminders, you can call them when it’s closed too.',
+  },
+  {
+    question: 'My friend is much better than me',
+    answer:
+      'Ask them to go easy on you. The chess piece next to their Fight button lets them start without a horse or their queen, and in softer gloves. You both need the latest version of the game.',
   },
   {
     question: 'The advert button is missing',
@@ -28,11 +33,17 @@ const answers = [
   {
     question: 'Can I move my teeth to a new phone?',
     answer:
-      'Only by restoring a full backup of your old phone. The game has no accounts, so we can’t move them for you.',
+      'Only by restoring a full backup of your old phone. The game has no accounts, so we can’t move them for you. Friends don’t move with it, so play them once more with a room code.',
   },
   {
     question: 'How do I turn off reminders?',
-    answer: 'Open Settings, then Reminders.',
+    answer:
+      'Open Settings, then Reminders. You can turn each kind on or off, and Quiet nights stops friends’ calls between 9pm and 8am.',
+  },
+  {
+    question: 'How do I delete what you know about me?',
+    answer:
+      'Open Settings, then About, then Forget me. Our server deletes your friends and everything else it has about your phone. Your teeth and looks stay on the phone.',
   },
 ];
 
