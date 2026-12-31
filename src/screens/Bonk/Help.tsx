@@ -51,7 +51,7 @@ export function BonkHelpScreen() {
   return (
     <BonkPage back={{ to: '/bonk/', label: 'Chess Boxing' }}>
       <h1>Help</h1>
-      <p className="intro">For Chess Boxing: Bonk’s Gambit.</p>
+      <p className="intro">For Chess Boxing: Rooks &amp; Hooks.</p>
       {answers.map(({ question, answer }) => (
         <section key={question}>
           <h2>{question}</h2>

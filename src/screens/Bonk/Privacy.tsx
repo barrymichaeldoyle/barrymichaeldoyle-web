@@ -7,8 +7,8 @@ export function BonkPrivacyScreen() {
       <h1>Privacy policy</h1>
       <p className="updated">Last updated {BONK_PRIVACY_UPDATED}</p>
       <p className="intro">
-        Chess Boxing: Bonk’s Gambit has no accounts, and we don’t collect your
-        name, email address, contacts or location.
+        Chess Boxing: Rooks &amp; Hooks has no accounts, and we don’t collect
+        your name, email address, contacts or location.
       </p>
       <p>
         The game is made by Barry Michael Doyle, who is “we” on this page. Your
