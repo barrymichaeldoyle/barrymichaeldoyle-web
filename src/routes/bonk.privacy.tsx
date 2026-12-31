@@ -10,7 +10,7 @@ export const Route = createFileRoute('/bonk/privacy')({
     meta: seo({
       title: 'Chess Boxing privacy policy | Barry Michael Doyle',
       description:
-        'What Chess Boxing: Bonk’s Gambit sends over the internet, and why.',
+        'What Chess Boxing: Rooks & Hooks sends over the internet, and why.',
       url,
     }),
     links: [canonicalLink(url)],

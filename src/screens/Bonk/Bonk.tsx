@@ -30,7 +30,7 @@ export function BonkScreen() {
   return (
     <BonkPage back={{ to: '/', label: 'Barry Michael Doyle' }}>
       <h1>
-        Chess Boxing: <em>Bonk’s Gambit</em>
+        Chess Boxing: <em>Rooks &amp; Hooks</em>
       </h1>
       <p className="intro">
         Chess, with a concussion. A silly game for iPhone and Android, and you

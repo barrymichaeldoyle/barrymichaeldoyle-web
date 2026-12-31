@@ -8,7 +8,7 @@ const url = `${SITE_URL}/bonk/`;
 export const Route = createFileRoute('/bonk/')({
   head: () => ({
     meta: seo({
-      title: 'Chess Boxing: Bonk’s Gambit | Barry Michael Doyle',
+      title: 'Chess Boxing: Rooks & Hooks | Barry Michael Doyle',
       description:
         'Chess, with a concussion. Play chess, pick a card, get punched.',
       url,
