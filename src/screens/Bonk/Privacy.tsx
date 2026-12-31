@@ -21,7 +21,8 @@ export function BonkPrivacyScreen() {
       <ul>
         <li>
           <b>Opening the game.</b> It asks our server whether there’s an update
-          and for a few game settings. The question doesn’t say who you are.
+          and for a few game settings. If the server can’t be reached, it looks
+          on this website for a new address. Neither question says who you are.
         </li>
         <li>
           <b>Playing a friend.</b> Our server passes messages between your two
@@ -48,9 +49,73 @@ export function BonkPrivacyScreen() {
           with the switch off, or when you remove your last friend.
         </li>
         <li>
-          <b>Stopping people guessing codes.</b> When you start a friend match
-          or type a wrong code, our server keeps your internet address for up to
-          an hour, only to count tries. Then it’s deleted.
+          <b>Stopping people guessing codes.</b> When you start a friend match,
+          type a wrong code or keep your first friend, our server keeps your
+          internet address for up to an hour, only to count tries. Then it’s
+          deleted.
+        </li>
+        <li>
+          <b>Buying the Supporter Pack.</b> Apple or Google takes the payment.
+          When you open the game, it asks the store on your phone what the pack
+          costs and whether you’ve bought it, and your phone remembers the
+          answer. Nothing about it goes to our server. Apple or Google tells us
+          that a sale was made, with things like the price, the country or area,
+          and an order number. We never see your card details.
+        </li>
+        <li>
+          <b>Counting fights, if you say yes.</b> The first time you open the
+          game, Coach Bonk asks whether he can count your fights. Nothing is
+          counted unless you say yes, and the game plays the same either way. If
+          you do, the game sends us:
+          <ul>
+            <li>
+              when you open and leave the game, for how long, and which screen
+              you left from
+            </li>
+            <li>how far you get in the training</li>
+            <li>
+              each match: the opponent, the cards, the speed, any silly rule,
+              who won, how, and how long it took
+            </li>
+            <li>
+              whether looking for a friend worked, but not who the friend is
+            </li>
+            <li>
+              how far you’ve got: your level, how many matches you’ve played,
+              how many opponents you’ve beaten or signed, how many looks, teeth
+              and gold teeth you have, how much of the game you’ve finished, and
+              whether you have the Supporter Pack
+            </li>
+            <li>when you open the locker, and what you spend gold teeth on</li>
+            <li>
+              whether you opened an advert or looked at the Supporter Pack, and
+              how that went
+            </li>
+            <li>
+              how quickly the game starts and how smoothly it runs, with the
+              kind of phone and its system version, such as “iPhone 17, iOS 26”
+            </li>
+          </ul>
+          <p>
+            It comes with a random number that the game makes up just for this.
+            That number is how we tell that the same phone came back the next
+            day. It has nothing to do with your friends, your notifications or
+            any other app, and it’s swapped for a new one after 13 months. We
+            never send your boxer’s name, and we don’t ask for yours.
+          </p>
+          <p>
+            We use this only to run and improve the game: to find where people
+            get stuck, which opponents are unfair and which phones struggle. We
+            don’t use it to contact anybody, to choose adverts or to build a
+            picture of any one person, and we don’t sell it.
+          </p>
+          <p>
+            <b>To stop,</b> turn off “Share stats” in the settings. The game
+            stops at once and throws away the random number and anything it
+            hadn’t sent. What was already sent stays, but nothing connects it to
+            you or your phone any more. “Forget me” does the same and starts
+            again with a new number.
+          </p>
         </li>
         <li>
           <b>Adverts.</b> You only see one if you tap a button that offers it:
@@ -59,7 +124,9 @@ export function BonkPrivacyScreen() {
           or after a round of boxing, and Google receives things like your
           internet address, the kind of phone you have and how the advert
           performed. We ask for adverts that are suitable for all ages and never
-          personalised, and we tell Google to treat every player as a child.{' '}
+          personalised, and we tell Google to treat every player as a child.
+          With the Supporter Pack there are no adverts, and Google’s advert code
+          doesn’t start the next time you open the game.{' '}
           <a href="https://policies.google.com/technologies/partner-sites">
             Google explains how it uses this information
           </a>
@@ -70,9 +137,16 @@ export function BonkPrivacyScreen() {
       <h2>Who else handles it</h2>
       <p>
         Convex runs our server for us, Google provides the adverts, and Apple or
-        Google delivers notifications about friends’ calls. Like most internet
-        services, they may keep technical logs for a while, and their computers
-        may be in another country. We don’t sell your information.
+        Google delivers notifications about friends’ calls and handles payments
+        and refunds. Like most internet services, they may keep technical logs
+        for a while, and their computers may be in another country. We don’t
+        sell your information.
+      </p>
+      <p>
+        PostHog keeps the stats for us, on computers in the European Union. Like
+        any website, it sees your internet address when your phone connects.
+        We’ve set it not to keep the address or work out where you are. It keeps
+        the stats for about two years, then deletes them.
       </p>
 
       <h2>Your phone’s features</h2>
@@ -92,7 +166,16 @@ export function BonkPrivacyScreen() {
       <h2>Children</h2>
       <p>
         The game is made to be safe if a child picks it up: no chat, no typed
-        names, no personalised adverts and nothing to buy.
+        names and no personalised adverts. There’s one thing to buy, the
+        Supporter Pack. Apple or Google handles it, so you can have your phone
+        ask you before a child buys anything. It’s paid for once, nothing in it
+        is random, and it doesn’t help anyone win.
+      </p>
+      <p>
+        If you’re under 16, ask a grown-up before you say yes to counting
+        fights. We don’t know how old anybody is, and nothing we get says who
+        you are. Parents can turn it off in the settings, or write to{' '}
+        <BonkEmail /> with questions.
       </p>
 
       <h2>Questions, or something you want deleted</h2>
