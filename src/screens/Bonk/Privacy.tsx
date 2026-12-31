@@ -81,6 +81,15 @@ export function BonkPrivacyScreen() {
               whether looking for a friend worked, but not who the friend is
             </li>
             <li>
+              how far you’ve got: your level, how many matches you’ve played,
+              how many opponents you’ve beaten or signed, how many looks, teeth
+              and gold teeth you have, how much of the game you’ve finished, and
+              whether you have the Supporter Pack
+            </li>
+            <li>
+              when you open the locker, and what you spend gold teeth on
+            </li>
+            <li>
               whether you opened an advert or looked at the Supporter Pack, and
               how that went
             </li>
