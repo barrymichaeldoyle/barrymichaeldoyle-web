@@ -21,7 +21,8 @@ export function BonkPrivacyScreen() {
       <ul>
         <li>
           <b>Opening the game.</b> It asks our server whether there’s an update
-          and for a few game settings. The question doesn’t say who you are.
+          and for a few game settings. If the server can’t be reached, it looks
+          on this website for a new address. Neither question says who you are.
         </li>
         <li>
           <b>Playing a friend.</b> Our server passes messages between your two
@@ -48,9 +49,18 @@ export function BonkPrivacyScreen() {
           with the switch off, or when you remove your last friend.
         </li>
         <li>
-          <b>Stopping people guessing codes.</b> When you start a friend match
-          or type a wrong code, our server keeps your internet address for up to
-          an hour, only to count tries. Then it’s deleted.
+          <b>Stopping people guessing codes.</b> When you start a friend match,
+          type a wrong code or keep your first friend, our server keeps your
+          internet address for up to an hour, only to count tries. Then it’s
+          deleted.
+        </li>
+        <li>
+          <b>Buying the Supporter Pack.</b> Apple or Google takes the payment.
+          When you open the game, it asks the store on your phone what the pack
+          costs and whether you’ve bought it, and your phone remembers the
+          answer. Nothing about it goes to our server. Apple or Google tells us
+          that a sale was made, with things like the price, the country or area,
+          and an order number. We never see your card details.
         </li>
         <li>
           <b>Adverts.</b> You only see one if you tap a button that offers it:
@@ -59,7 +69,9 @@ export function BonkPrivacyScreen() {
           or after a round of boxing, and Google receives things like your
           internet address, the kind of phone you have and how the advert
           performed. We ask for adverts that are suitable for all ages and never
-          personalised, and we tell Google to treat every player as a child.{' '}
+          personalised, and we tell Google to treat every player as a child.
+          With the Supporter Pack there are no adverts, and Google’s advert code
+          doesn’t start the next time you open the game.{' '}
           <a href="https://policies.google.com/technologies/partner-sites">
             Google explains how it uses this information
           </a>
@@ -70,9 +82,10 @@ export function BonkPrivacyScreen() {
       <h2>Who else handles it</h2>
       <p>
         Convex runs our server for us, Google provides the adverts, and Apple or
-        Google delivers notifications about friends’ calls. Like most internet
-        services, they may keep technical logs for a while, and their computers
-        may be in another country. We don’t sell your information.
+        Google delivers notifications about friends’ calls and handles payments
+        and refunds. Like most internet services, they may keep technical logs
+        for a while, and their computers may be in another country. We don’t
+        sell your information.
       </p>
 
       <h2>Your phone’s features</h2>
@@ -92,7 +105,10 @@ export function BonkPrivacyScreen() {
       <h2>Children</h2>
       <p>
         The game is made to be safe if a child picks it up: no chat, no typed
-        names, no personalised adverts and nothing to buy.
+        names and no personalised adverts. There’s one thing to buy, the
+        Supporter Pack. Apple or Google handles it, so you can have your phone
+        ask you before a child buys anything. It’s paid for once, nothing in it
+        is random, and it doesn’t help anyone win.
       </p>
 
       <h2>Questions, or something you want deleted</h2>

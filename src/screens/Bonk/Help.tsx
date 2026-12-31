@@ -23,7 +23,7 @@ const answers = [
   {
     question: 'The advert button is missing',
     answer:
-      'It only shows when an advert is ready, and there are two a day at most.',
+      'It only shows when an advert is ready, and there are two a day at most. With the Supporter Pack there’s no advert to watch: the button says “Free teeth” instead, twice a day.',
   },
   {
     question: 'I watched an advert and got no teeth',
@@ -33,7 +33,32 @@ const answers = [
   {
     question: 'Can I move my teeth to a new phone?',
     answer:
-      'Only by restoring a full backup of your old phone. The game has no accounts, so we can’t move them for you. Friends don’t move with it, so play them once more with a room code.',
+      'Only by restoring a full backup of your old phone. The game has no accounts, so we can’t move them for you. Friends don’t move with it, so play them once more with a room code. The Supporter Pack is different: it moves by itself.',
+  },
+  {
+    question: 'What’s in the Supporter Pack?',
+    answer:
+      'A pair of shorts, a boxing ring and a coach that nobody else has, and the two daily advert rewards without the adverts. You pay once. It won’t help you win.',
+  },
+  {
+    question: 'I paid, but the pack hasn’t turned up',
+    answer:
+      'Close the game and open it again while you’re online. If it’s still missing, open the locker, tap the Supporter Pack, then “Bought it before?”. Check that your phone is signed in to the App Store or Google Play with the account that paid.',
+  },
+  {
+    question: 'It says it’s waiting for the OK',
+    answer:
+      'Somebody still has to approve the payment, or it hasn’t cleared yet. You haven’t got the pack until then. On Android, open the game within three days of paying, or Google sends the money back.',
+  },
+  {
+    question: 'Does the pack move to a new phone?',
+    answer:
+      'Yes, by itself, if you use the same Apple or Google account. It can’t move between iPhone and Android, because each store only knows about its own sales.',
+  },
+  {
+    question: 'How do I get my money back?',
+    answer:
+      'Apple and Google handle refunds. On iPhone, go to reportaproblem.apple.com. On Android, find the order in your Google Play payment history. The pack goes away when the money comes back.',
   },
   {
     question: 'How do I turn off reminders?',
