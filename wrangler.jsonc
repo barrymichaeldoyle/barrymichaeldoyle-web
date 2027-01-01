@@ -18,6 +18,8 @@
     },
   ],
   "assets": {
+    // The worker serves /videos/ itself, in pieces, as Safari insists.
+    "binding": "ASSETS",
     "run_worker_first": [
       "/*",
       // Vite's own dev URLs. The worker must not see these, or the router's

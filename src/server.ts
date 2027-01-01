@@ -1,4 +1,6 @@
 import handler, { createServerEntry } from '@tanstack/react-start/server-entry';
+import { env } from 'cloudflare:workers';
+import { byteRange } from '~/lib/byteRange';
 import { canonicalRedirectUrl } from '~/lib/canonicalUrl';
 import { isRetiredPath } from '~/lib/retiredPaths';
 
@@ -38,7 +40,12 @@ export default createServerEntry({
       return Response.redirect(new URL('/', url), 302);
     }
 
-    const response = await handler.fetch(request);
+    const response = url.pathname.startsWith('/videos/')
+      ? await byteRange(
+          await env.ASSETS.fetch(new Request(url)),
+          request.headers.get('Range')
+        )
+      : await handler.fetch(request);
     const securedResponse = new Response(response.body, response);
 
     const headers = isHttps

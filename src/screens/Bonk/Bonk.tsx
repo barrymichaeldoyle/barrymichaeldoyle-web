@@ -3,7 +3,6 @@ import bonkCards from '~/assets/bonk-cards.webp';
 import bonkChess from '~/assets/bonk-chess.webp';
 import bonkFight from '~/assets/bonk-fight.webp';
 import bonkVideoPoster from '~/assets/bonk-video-poster.jpg';
-import bonkVideo from '~/assets/bonk-video.mp4';
 
 import { BonkEmail, BonkPage } from './BonkPage';
 
@@ -41,7 +40,7 @@ export function BonkScreen() {
 
       <video
         className="trailer"
-        src={bonkVideo}
+        src="/videos/chess-boxing.mp4"
         poster={bonkVideoPoster}
         width={720}
         height={1280}
