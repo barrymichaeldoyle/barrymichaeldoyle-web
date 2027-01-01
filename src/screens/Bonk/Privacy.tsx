@@ -8,8 +8,8 @@ export function BonkPrivacyScreen() {
       <p className="updated">Last updated {BONK_PRIVACY_UPDATED}</p>
       <p className="intro">
         You don’t need an account to play Chess Boxing: Rooks &amp; Hooks. We
-        don’t collect your name, email address, contacts or location, even if
-        you sign in.
+        don’t collect your name, email address or contacts, and the game never
+        asks your phone where it is, even if you sign in.
       </p>
       <p>
         The game is made by Barry Michael Doyle, who is “we” on this page. Your
@@ -29,7 +29,8 @@ export function BonkPrivacyScreen() {
           <b>Playing a friend.</b> Our server passes messages between your two
           phones: a name the game made up for you, how your boxer looks, and
           your moves and fights. A match is deleted about six hours after its
-          last message.
+          last message. We also count how many friend matches start each day,
+          with nothing about who played.
         </li>
         <li>
           <b>Keeping a friend.</b> If you ask to keep somebody as a friend, our
@@ -44,11 +45,11 @@ export function BonkPrivacyScreen() {
           Google to keep your progress on all your phones. The sign-in page is
           theirs. They give us a number that stands for you in this game, and we
           don’t ask them for your name or email address. Our server keeps that
-          number, your matches, teeth, looks, level, settings such as your
-          boxer’s made-up name, and your friends, so your other phones can fetch
-          them. Apple also gives us a key that we only use to tell Apple when
-          you delete your account. An account nobody has used for three years is
-          deleted.
+          number, your matches, teeth, looks, level, how many of the day’s
+          adverts you’ve used, settings such as your boxer’s made-up name, and
+          your friends, so your other phones can fetch them. Apple also gives us
+          a key that we only use to tell Apple when you delete your account. An
+          account nobody has used for three years is deleted.
         </li>
         <li>
           <b>Game Center and Google Play Games.</b> If your phone is signed in
@@ -82,9 +83,9 @@ export function BonkPrivacyScreen() {
         </li>
         <li>
           <b>Counting fights, if you say yes.</b> The first time you open the
-          game, Coach Bonk asks whether he can count your fights. Nothing is
-          counted unless you say yes, and the game plays the same either way. If
-          you do, the game sends us:
+          game, Coach Bonk asks whether he can count your fights. Nothing about
+          how you play is counted unless you say yes, and the game plays the
+          same either way. If you do, the game sends us:
           <ul>
             <li>
               when you open and leave the game, for how long, and which screen
@@ -140,11 +141,14 @@ export function BonkPrivacyScreen() {
           “Watch ad” in the locker, or doubling your teeth after a win. They
           come from Google AdMob. Google’s code starts when you open the locker,
           or after a round of boxing, and Google receives things like your
-          internet address, the kind of phone you have and how the advert
-          performed. We ask for adverts that are suitable for all ages and never
-          personalised, and we tell Google to treat every player as a child.
-          With the Supporter Pack there are no adverts, and Google’s advert code
-          doesn’t start the next time you open the game.{' '}
+          internet address, which can show roughly what area you’re in, the kind
+          of phone you have and how the advert performed. We ask for adverts
+          that are suitable for all ages and never personalised, and we tell
+          Google to treat every player as a child. In Europe we also tell it
+          that it has no permission to keep things on your phone for adverts, so
+          it only sends what it calls limited ads. With the Supporter Pack there
+          are no adverts, and Google’s advert code doesn’t start the next time
+          you open the game.{' '}
           <a href="https://policies.google.com/technologies/partner-sites">
             Google explains how it uses this information
           </a>
@@ -199,10 +203,13 @@ export function BonkPrivacyScreen() {
       <h2 id="delete">Deleting your account</h2>
       <p>
         In Chess Boxing: Rooks &amp; Hooks, open Settings, then About, then
-        “Forget me”. This deletes your account and everything in it from our
-        server straight away: the number from Apple or Google, your matches,
-        teeth, looks, level and friends. Your teeth and looks stay on the phone
-        you’re holding until you delete the game.
+        “Forget me”. This closes your account at once and deletes what’s in it
+        from our server: the number from Apple or Google, your matches, teeth,
+        looks, level and friends. A long list of matches can take a few minutes,
+        a record that you’ve just signed in goes within the hour, and the
+        messages of a friend match go about six hours after the last one. Your
+        teeth and looks stay on the phone you’re holding until you delete the
+        game.
       </p>
       <p>
         If you don’t have the game any more, write to <BonkEmail />. We don’t
@@ -215,10 +222,10 @@ export function BonkPrivacyScreen() {
       <h2>Questions, or something you want deleted</h2>
       <p>
         Write to <BonkEmail />. You can ask what we hold about you, ask us to
-        delete it, or complain. To delete everything our server holds about you
-        or your phone straight away, open Settings, then About, then “Forget
-        me”. In South Africa you can also complain to the Information Regulator,
-        and elsewhere to your local data protection authority.
+        delete it, or complain. To delete what our server holds about you or
+        your phone, open Settings, then About, then “Forget me”. In South Africa
+        you can also complain to the Information Regulator, and elsewhere to
+        your local data protection authority.
       </p>
 
       <h2>Changes</h2>
