@@ -2,6 +2,8 @@ import { Link } from '@tanstack/react-router';
 import bonkCards from '~/assets/bonk-cards.webp';
 import bonkChess from '~/assets/bonk-chess.webp';
 import bonkFight from '~/assets/bonk-fight.webp';
+import bonkVideoPoster from '~/assets/bonk-video-poster.jpg';
+import bonkVideo from '~/assets/bonk-video.mp4';
 
 import { BonkEmail, BonkPage } from './BonkPage';
 
@@ -36,6 +38,18 @@ export function BonkScreen() {
         Chess, with a concussion. A silly game for iPhone and Android, and you
         don’t need to be good at chess. It isn’t out yet.
       </p>
+
+      <video
+        className="trailer"
+        src={bonkVideo}
+        poster={bonkVideoPoster}
+        width={720}
+        height={1280}
+        controls
+        playsInline
+        preload="none"
+        aria-label="Chess Boxing trailer, 22 seconds: a chess move, a bell, then a knockout"
+      />
 
       <ol className="rounds">
         {rounds.map((round) => (
