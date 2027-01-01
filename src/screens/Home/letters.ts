@@ -1,8 +1,8 @@
 /**
- * The word "something" in the hero, one letter per project. Each letter is set
+ * "something!" in the hero, one character per project. Each letter is set
  * in its project's own typeface and colours and links to that project's
  * section. The letters are outlines, drawn on an 80 by 100 tile, so the hero
- * does not fetch seven more fonts for nine characters. Howzit uses the system
+ * does not fetch seven more fonts for ten characters. Howzit uses the system
  * font, which has no file to take an outline from, so its letter stays text.
  */
 export const something: {
@@ -102,5 +102,15 @@ export const something: {
     glow: 'ink',
     outline:
       'M39 92.6Q32.8 92.6 28.3 91Q23.7 89.5 20.9 86.7Q18 83.9 17.2 80.2L29.9 77.6Q30.3 78.9 31.5 80Q32.6 81.1 34.4 81.7Q36.3 82.4 38.9 82.4Q43.4 82.4 45.8 80.3Q48.2 78.3 48.2 74.1V65.8H47.1Q46.2 67.9 44.6 69.6Q42.9 71.4 40.4 72.4Q37.9 73.4 34.3 73.4Q29.2 73.4 24.9 71Q20.7 68.5 18.1 63.5Q15.5 58.4 15.5 50.5Q15.5 42.3 18.2 37Q20.8 31.6 25.1 29.1Q29.4 26.5 34.3 26.5Q38.1 26.5 40.7 27.7Q43.4 29 45.1 31Q46.9 33 47.8 35.1H48.2V27.1H62.6V73Q62.6 79.4 59.6 83.8Q56.6 88.2 51.3 90.4Q46 92.6 39 92.6ZM39.4 62.6Q42.2 62.6 44.1 61.2Q46.1 59.7 47.2 57Q48.2 54.3 48.2 50.5Q48.2 46.6 47.2 43.8Q46.1 41 44.2 39.5Q42.2 37.9 39.4 37.9Q36.5 37.9 34.6 39.5Q32.6 41.1 31.6 43.9Q30.6 46.7 30.6 50.5Q30.6 54.2 31.6 57Q32.6 59.7 34.6 61.2Q36.6 62.6 39.4 62.6Z',
+  },
+  {
+    letter: '!',
+    id: 'chess-boxing',
+    name: 'Chess Boxing: Rooks & Hooks',
+    ground: '#e5383b',
+    ink: '#fff1d6',
+    glow: 'ground',
+    outline:
+      'M30.5 13H49.5L46.5 53H33.5ZM40 58A8.6 8.6 0 1 1 40 75.2A8.6 8.6 0 1 1 40 58Z',
   },
 ];
