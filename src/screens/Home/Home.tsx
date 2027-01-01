@@ -5,9 +5,9 @@ import { links } from '~/constants';
 import { activity, rankedProjects } from '~/data/activity';
 import { type ProjectId } from '~/data/repos';
 
+import { ChessBoxing } from './arena/ChessBoxing';
 import { NameMark } from './NameMark';
 import {
-  ChessBoxing,
   Dispatchlet,
   Flint,
   GrandPrixPicks,
@@ -21,6 +21,7 @@ import {
 } from './sections';
 import { emailPath, SocialIcon, socials } from './socials';
 import { Something } from './Something';
+import { useArrivals } from './useArrivals';
 
 /** The plugins and the games share a rank, with the plugins on top. */
 function Trmnl() {
@@ -58,6 +59,8 @@ function Elsewhere({ className }: { className: string }) {
 }
 
 export function HomeScreen() {
+  useArrivals();
+
   return (
     <>
       <NameMark />
@@ -111,7 +114,9 @@ export function HomeScreen() {
             </a>
             <a className="fl" href="#flint">
               <img src={flintLogo} alt="" width={137} height={168} />
-              <span>Flint committer team</span>
+              <span>
+                Flint <span className="nb">committer team</span>
+              </span>
             </a>
           </p>
         </div>

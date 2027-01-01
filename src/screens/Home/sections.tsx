@@ -1,9 +1,6 @@
 import { Link } from '@tanstack/react-router';
 import { type CSSProperties } from 'react';
 import boilerRoom from '~/assets/boiler_room.png';
-import bonkChess from '~/assets/bonk-chess.webp';
-import bonkIcon from '~/assets/bonk-icon.webp';
-import bonkVideoPoster from '~/assets/bonk-video-poster.jpg';
 import bufferCommit from '~/assets/buffer-commit-lockup.svg';
 import cafeteriaDepths from '~/assets/cafeteria_depths.png';
 import deskCrawler from '~/assets/dc-screen.webp';
@@ -11,7 +8,6 @@ import deepSea from '~/assets/deep_sea.png';
 import dispatchletRunPhone from '~/assets/dispatchlet-run-phone.webp';
 import dispatchletRun from '~/assets/dispatchlet-run.webp';
 import dispatchletWordmark from '~/assets/dispatchlet-wordmark.svg';
-import flintLogo from '~/assets/flint-logo.svg';
 import gppBoard from '~/assets/gpp-board.webp';
 import gppCar from '~/assets/gpp-car.webp';
 import harbourPier from '~/assets/harbour_pier.png';
@@ -45,9 +41,11 @@ import {
 } from '~/data/repos';
 import { trmnlPlugins } from '~/data/trmnl';
 
+import { FlintMark } from './FlintMark';
 import { GppMark } from './GppMark';
 import { PodiumHelmet } from './PodiumHelmet';
 import { SocialIcon, socials } from './socials';
+import { TrmnlDevice } from './TrmnlDevice';
 
 const githubPath = socials.find(({ name }) => name === 'GitHub')!.path;
 
@@ -79,67 +77,15 @@ function Phone({ src, alt }: { src: string; alt: string }) {
   );
 }
 
-/** Barry's pick for the top of the page, above the ranked projects. */
-export function ChessBoxing() {
-  return (
-    <section className="panel cb" id="chess-boxing">
-      <div className="hd">
-        <div className="brand">
-          <img src={bonkIcon} alt="" width={256} height={256} />
-          Chess Boxing: Rooks &amp; Hooks
-        </div>
-        <span className="src closed">Closed source</span>
-      </div>
-      <div className="in">
-        <div className="say">
-          <h2>
-            <span>This is chess.</span>{' '}
-            <span>
-              This is <em>also</em> chess.
-            </span>
-          </h2>
-          <p className="lead">
-            Play chess until the bell rings, pick a card, then get punched. Win
-            by checkmate or by knockout.
-          </p>
-          <div className="facts">
-            <a className="go" href="https://chessbox.ing/">
-              See the game
-            </a>
-            <span>Coming soon to iPhone and Android.</span>
-          </div>
-        </div>
-        <div className="shots">
-          <img
-            src={bonkChess}
-            alt="A chess board partly hidden by black eyes, with some pieces turned into question marks"
-            width={540}
-            height={960}
-            decoding="async"
-          />
-          <video
-            src="/videos/chess-boxing.mp4"
-            poster={bonkVideoPoster}
-            width={720}
-            height={1280}
-            controls
-            playsInline
-            preload="none"
-            aria-label="Chess Boxing trailer, 22 seconds: a chess move, a bell, then a knockout"
-          />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 export function Howzit() {
   return (
     <section className="panel howzit" id="howzit">
       <div className="hd">
         <div className="brand">
           <img src={howzitIcon} alt="" width={256} height={256} />
-          Howzit: Health Coach
+          <span>
+            Howzit: <span className="nb">Health Coach</span>
+          </span>
         </div>
         <SourceLink href={sourceUrl('howzit')} />
       </div>
@@ -161,7 +107,7 @@ export function Howzit() {
       <p className="status">
         In closed testing. Coming soon to iOS and Android.
       </p>
-      <div className="screens">
+      <div className="screens" data-act="">
         <Phone src={howzitToday} alt="Howzit's Today screen" />
         <Phone src={howzitCoach} alt="Chatting with the Howzit coach" />
         <Phone src={howzitPhoto} alt="Logging a meal from a photo" />
@@ -202,9 +148,9 @@ export function GrandPrixPicks() {
         <span>Predict the</span> <span>F1 Top 5</span>
       </h2>
       <p className="eg">An example top five</p>
-      <ol className="podium">
+      <ol className="podium" data-act="">
         {exampleTopFive.map(({ driver, team, chin }, index) => (
-          <li key={driver}>
+          <li key={driver} style={{ '--place': index + 1 } as CSSProperties}>
             <PodiumHelmet fill={team} chin={chin} />
             <div style={{ '--t': team } as CSSProperties}>
               <small>{index + 1}</small>
@@ -213,7 +159,7 @@ export function GrandPrixPicks() {
           </li>
         ))}
       </ol>
-      <div className="phones">
+      <div className="phones" data-act="">
         <Phone src={gppBoard} alt="The Grand Prix Picks leaderboard" />
         <Phone
           src={gppCar}
@@ -250,16 +196,29 @@ export function Sudoku() {
         />
       </div>
       <div className="art">
-        <img
-          src={sudokuHeader}
-          srcSet={`${sudokuHeaderSmall} 1000w, ${sudokuHeader} 2000w`}
-          sizes="(max-width: 600px) 170vw, 100vw"
-          alt="A black cat lying across an open Sudoku book, beside a coffee mug and a red pencil"
-          width={2000}
-          height={857}
-          loading="lazy"
-          decoding="async"
-        />
+        <div className="scene" data-act="">
+          <img
+            src={sudokuHeader}
+            srcSet={`${sudokuHeaderSmall} 1000w, ${sudokuHeader} 2000w`}
+            sizes="(max-width: 600px) 126vw, 100vw"
+            alt="A black cat lying across an open Sudoku book, beside a coffee mug and a red pencil"
+            width={2000}
+            height={857}
+            loading="lazy"
+            decoding="async"
+          />
+          {/* Drawn over the picture, in its own pixels. */}
+          <svg viewBox="0 0 1800 771" aria-hidden="true">
+            <g className="steam">
+              <path d="M238 372C208 332 268 306 238 262S250 200 236 176" />
+              <path d="M284 376C256 336 312 300 284 250S298 190 286 158" />
+            </g>
+            <g className="lids">
+              <path d="M778 236H850V254Q836 272 812 271Q786 268 778 236Z" />
+              <path d="M890 234L962 230Q956 264 928 268Q900 269 890 250Z" />
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
   );
@@ -317,18 +276,20 @@ export function TrmnlPlugins() {
             </a>
           </div>
         </div>
-        <ul className="plugins">
+        <ul className="plugins" data-act="">
           {trmnlPlugins.map((plugin) => (
             <li key={plugin.id}>
               <a href={plugin.url}>
-                <img
-                  src={plugin.screenshot}
-                  alt=""
-                  width={800}
-                  height={480}
-                  loading="lazy"
-                  decoding="async"
-                />
+                <TrmnlDevice model="og">
+                  <img
+                    src={plugin.screenshot}
+                    alt=""
+                    width={800}
+                    height={480}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </TrmnlDevice>
                 <strong>{plugin.name}</strong>
                 <span>{plugin.description}</span>
               </a>
@@ -357,8 +318,8 @@ export function TrmnlGames() {
       </p>
       <div className="games">
         {trmnlGames.map(({ name, about, href, screen, alt, strips }) => (
-          <article className="game" key={name}>
-            <div className="device">
+          <article className="game" key={name} data-act="">
+            <TrmnlDevice model="x">
               <img
                 src={screen}
                 alt={alt}
@@ -367,17 +328,11 @@ export function TrmnlGames() {
                 loading="lazy"
                 decoding="async"
               />
-            </div>
+            </TrmnlDevice>
             <div className="floors" aria-hidden="true">
+              {/* Not lazy: they start fully clipped, which would hold off the load. */}
               {strips.map((strip) => (
-                <img
-                  key={strip}
-                  src={strip}
-                  alt=""
-                  width={152}
-                  height={40}
-                  loading="lazy"
-                />
+                <img key={strip} src={strip} alt="" width={152} height={40} />
               ))}
             </div>
             <h3>{name}</h3>
@@ -446,7 +401,7 @@ export function Dispatchlet() {
         </span>{' '}
         posts.
       </h2>
-      <div className="run">
+      <div className="run" data-act="">
         {/* The same run. On a phone its four columns are stacked and pan
             slowly inside a phone frame. */}
         <picture>
@@ -495,21 +450,36 @@ export function ReportBuddy() {
         <a className="go" href="https://report-buddy.com">
           Visit Report Buddy
         </a>
-        <span>For neuropsychologists. I&apos;m a co-founder.</span>
+        <span>
+          For neuropsychologists.{' '}
+          <span className="nb">I&apos;m a co-founder.</span>
+        </span>
       </div>
-      <div className="win">
-        <img
-          src={reportBuddyEditor}
-          alt="The Report Buddy editor with a drafted report for a sample patient"
-          width={1920}
-          height={1245}
-          loading="lazy"
-          decoding="async"
-        />
+      {/* The tilt would move the window off its own trigger point, so the
+          frame around it is what is watched. */}
+      <div className="stage" data-act="">
+        <div className="win">
+          <img
+            src={reportBuddyEditor}
+            alt="The Report Buddy editor with a drafted report for a sample patient"
+            width={1920}
+            height={1245}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
     </section>
   );
 }
+
+/** The unticked rows of the Mealy picture: their height, and where each name
+    ends, in the picture's own pixels. */
+const shoppingLeft = [
+  { y: 402, end: 807 },
+  { y: 492, end: 776 },
+  { y: 582, end: 671 },
+];
 
 export function Mealy() {
   return (
@@ -529,15 +499,27 @@ export function Mealy() {
             shopping lists, split by shop, with the quantities added up.
           </p>
         </div>
-        <img
-          className="week"
-          src={mealyWeek}
-          alt="A week in Mealy: three planned dinners beside the shopping list they add up to"
-          width={956}
-          height={670}
-          loading="lazy"
-          decoding="async"
-        />
+        <div className="week" data-act="">
+          <img
+            src={mealyWeek}
+            alt="A week in Mealy: three planned dinners beside the shopping list they add up to"
+            width={956}
+            height={670}
+            loading="lazy"
+            decoding="async"
+          />
+          {/* Ticks off the rest of the list, over the picture. */}
+          <svg viewBox="0 0 956 670" aria-hidden="true">
+            {shoppingLeft.map(({ y, end }) => (
+              <g className="tick" key={y}>
+                <path className="dim" d={`M578 ${y}H${end + 6}`} />
+                <path className="line" pathLength={1} d={`M584 ${y}H${end}`} />
+                <circle cx={540} cy={y} r={20} />
+                <path className="check" d={`M531 ${y}l6 7 12-13`} />
+              </g>
+            ))}
+          </svg>
+        </div>
       </div>
       <div className="facts">
         <a className="go" href="https://mealy.barrymichaeldoyle.com">
@@ -559,7 +541,7 @@ const patchPulseWays = [
   },
   {
     name: 'VS Code',
-    about: 'See updates next to your package.json. In development.',
+    about: 'See updates next to your package.json. In\u00a0development.',
     href: `${PATCH_PULSE_DOCS}vscode/overview/`,
   },
   {
@@ -585,14 +567,13 @@ const pulseTrace =
 export function PatchPulse() {
   return (
     <section className="panel pp" id="patch-pulse">
-      <div className="hd">
+      <div className="hd" data-act="">
         <img
           className="logo"
           src={patchPulseLogo}
           alt="Patch Pulse"
           width={720}
           height={120}
-          loading="lazy"
         />
         <SourceLink href={sourceUrl('patchPulse')} />
       </div>
@@ -607,7 +588,7 @@ export function PatchPulse() {
           </li>
         ))}
       </ul>
-      <div className="beat" aria-hidden="true">
+      <div className="beat" aria-hidden="true" data-act="">
         <svg viewBox="0 -60 3972 280" preserveAspectRatio="none">
           {/* The same trace twice, so sliding it half its width loops. */}
           {[0, 1986].map((x) => (
@@ -655,14 +636,7 @@ export function Flint() {
             triage issues and review pull requests.
           </p>
         </div>
-        <img
-          className="mark"
-          src={flintLogo}
-          alt="Flint"
-          width={137}
-          height={168}
-          loading="lazy"
-        />
+        <FlintMark />
       </div>
       <div className="facts">
         <a className="go" href="https://flint.fyi">
