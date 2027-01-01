@@ -10,8 +10,7 @@ import dispatchletRun from '~/assets/dispatchlet-run.webp';
 import dispatchletWordmark from '~/assets/dispatchlet-wordmark.svg';
 import flintLogo from '~/assets/flint-logo.svg';
 import gppBoard from '~/assets/gpp-board.webp';
-import gppMark from '~/assets/gpp-mark.svg';
-import gppTop5 from '~/assets/gpp-top5.webp';
+import gppCar from '~/assets/gpp-car.webp';
 import harbourPier from '~/assets/harbour_pier.png';
 import howzitCoach from '~/assets/howzit-coach.webp';
 import howzitIcon from '~/assets/howzit-icon.webp';
@@ -43,6 +42,7 @@ import {
 } from '~/data/repos';
 import { trmnlPlugins } from '~/data/trmnl';
 
+import { GppMark } from './GppMark';
 import { PodiumHelmet } from './PodiumHelmet';
 import { SocialIcon, socials } from './socials';
 
@@ -136,12 +136,14 @@ export function GrandPrixPicks() {
     <section className="panel gpp" id="gpp">
       <div className="hd">
         <div className="brand">
-          <img src={gppMark} alt="" width={26} height={26} />
+          <GppMark />
           Grand Prix Picks
         </div>
         <SourceLink href={sourceUrl('gpp')} />
       </div>
-      <h2>Predict the F1 Top 5, session by session.</h2>
+      <h2>
+        <span>Predict the</span> <span>F1 Top 5</span>
+      </h2>
       <p className="eg">An example top five</p>
       <ol className="podium">
         {exampleTopFive.map(({ driver, team, chin }, index) => (
@@ -155,11 +157,11 @@ export function GrandPrixPicks() {
         ))}
       </ol>
       <div className="phones">
-        <Phone
-          src={gppTop5}
-          alt="Picking a top five in the Grand Prix Picks app"
-        />
         <Phone src={gppBoard} alt="The Grand Prix Picks leaderboard" />
+        <Phone
+          src={gppCar}
+          alt="Choosing car colours in the Grand Prix Picks app"
+        />
       </div>
       <div className="facts">
         <a className="go" href="https://grandprixpicks.com">

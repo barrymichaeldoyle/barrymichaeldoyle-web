@@ -41,10 +41,12 @@ export function PodiumHelmet({
         stroke={INK}
         strokeWidth={5}
       />
-      <circle cx={37} cy={51} r={11} fill="#fff" />
-      <circle cx={63} cy={51} r={11} fill="#fff" />
-      <circle cx={40} cy={52} r={5.5} fill={INK} />
-      <circle cx={66} cy={52} r={5.5} fill={INK} />
+      <g className="eyes">
+        <circle cx={37} cy={51} r={11} fill="#fff" />
+        <circle cx={63} cy={51} r={11} fill="#fff" />
+        <circle cx={40} cy={52} r={5.5} fill={INK} />
+        <circle cx={66} cy={52} r={5.5} fill={INK} />
+      </g>
     </svg>
   );
 }

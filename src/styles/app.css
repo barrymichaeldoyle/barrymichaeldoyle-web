@@ -579,21 +579,22 @@ a.src {
   font-size: 20px;
   letter-spacing: -0.02em;
 }
-.gpp .brand img {
-  width: 32px;
-  height: 32px;
+.gpp .brand svg {
+  width: 34px;
 }
 .gpp h2 {
   margin-top: clamp(24px, 5vh, 56px);
-  font-size: clamp(2.6rem, 6.6vw, 5.4rem);
-  line-height: 1;
+  font-size: clamp(3rem, 8vw, 7.5rem);
+  line-height: 0.98;
   font-weight: 900;
   letter-spacing: -0.03em;
   color: #d4ff3f;
   text-shadow: 0 0.055em 0 #0d0c08;
-  max-width: 11ch;
   position: relative;
   z-index: 2;
+}
+.gpp h2 span {
+  display: block;
 }
 .gpp .eg {
   margin-top: clamp(24px, 4vh, 44px);
@@ -625,6 +626,37 @@ a.src {
   display: block;
   width: 78%;
   margin-bottom: -8px;
+}
+/* They blink, as they do in the game, but never all at once. */
+.gpp .eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gpp-blink 4.4s infinite;
+}
+.gpp .podium li:nth-child(1) .eyes {
+  animation-delay: -1.1s;
+}
+.gpp .podium li:nth-child(2) .eyes {
+  animation-delay: -3.5s;
+}
+.gpp .podium li:nth-child(3) .eyes {
+  animation-delay: -0.3s;
+}
+.gpp .podium li:nth-child(4) .eyes {
+  animation-delay: -2.6s;
+}
+.gpp .podium li:nth-child(5) .eyes {
+  animation-delay: -1.9s;
+}
+@keyframes gpp-blink {
+  0%,
+  95%,
+  100% {
+    transform: none;
+  }
+  97.5% {
+    transform: scaleY(0.1);
+  }
 }
 .gpp .podium div {
   width: 100%;
@@ -668,7 +700,7 @@ a.src {
 .gpp .phones {
   position: absolute;
   right: clamp(-40px, 2vw, 60px);
-  bottom: -18%;
+  bottom: -4%;
   display: flex;
   gap: 28px;
   z-index: 1;
