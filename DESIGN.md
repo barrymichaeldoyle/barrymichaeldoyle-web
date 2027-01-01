@@ -44,7 +44,7 @@ product before changing one.
 | Section          | Ground                     | Accent                            | Type                          |
 | ---------------- | -------------------------- | --------------------------------- | ----------------------------- |
 | Howzit           | `#000`                     | orange `#ff7a2e`, green `#a8f000` | system sans, 800              |
-| Grand Prix Picks | lime `#d4ff3f`             | ink `#101113`                     | Archivo, IBM Plex Mono        |
+| Grand Prix Picks | night `#1b1911`            | lime `#d4ff3f`                    | Rubik                         |
 | Offline Sudoku   | `#ffe68e`                  | green `#103624`                   | Fredoka                       |
 | TRMNL plugins    | paper `#f2efe9`            | orange `#f8654b`                  | Inter                         |
 | TRMNL Games      | `#15122b`                  | gold `#ffd166`                    | Pixelify Sans, Press Start 2P |

@@ -13,9 +13,6 @@ importers:
 
   .:
     dependencies:
-      '@fontsource-variable/archivo':
-        specifier: ^5.3.1
-        version: 5.3.1
       '@fontsource-variable/bricolage-grotesque':
         specifier: ^5.3.2
         version: 5.3.2
@@ -34,12 +31,12 @@ importers:
       '@fontsource-variable/pixelify-sans':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource-variable/rubik':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@fontsource-variable/schibsted-grotesk':
         specifier: ^5.3.1
         version: 5.3.1
-      '@fontsource/ibm-plex-mono':
-        specifier: ^5.3.2
-        version: 5.3.2
       '@fontsource/platypi':
         specifier: ^5.3.1
         version: 5.3.1
@@ -480,9 +477,6 @@ packages:
       '@noble/hashes':
         optional: true
 
-  '@fontsource-variable/archivo@5.3.1':
-    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
-
   '@fontsource-variable/bricolage-grotesque@5.3.2':
     resolution: {integrity: sha512-Q4zdPkiFwxUc4xSvYU5fUrmBErcyiB/Il1ovE91Esz5GG/IzVHRK5GJsYmc/TINqlWnoM8UVqJkpjP7x2awYIQ==}
 
@@ -501,11 +495,11 @@ packages:
   '@fontsource-variable/pixelify-sans@5.3.1':
     resolution: {integrity: sha512-sg5jnOgspD2IsMOf0U/NTCEcBPK9SYywJNqmiZj03mn1UNdsm5m4vZZ8Mhd4RbpQYXFIB4Z/ELSs4Rdk1aju6A==}
 
+  '@fontsource-variable/rubik@6.0.1':
+    resolution: {integrity: sha512-ZF9nloUYmItOc4O5QcLV4Lst+HGJ02vc/H+8Fp+87bRJCDg5SCpHDVqWvwG00oucRIdJptHJsIuIOJDuNdDzwg==}
+
   '@fontsource-variable/schibsted-grotesk@5.3.1':
     resolution: {integrity: sha512-DGwLap+tg8ssTRMU7ih/qbg9HKKWTe9AXGTbrJS9ikk/6YWUpSSiWPhTK0DpaQoTAuMlPoJEmn9RKP7fioBgSQ==}
-
-  '@fontsource/ibm-plex-mono@5.3.2':
-    resolution: {integrity: sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==}
 
   '@fontsource/platypi@5.3.1':
     resolution: {integrity: sha512-CvIqCV3YK2oEdsFxZMaxQ8OWTBLfpN9rFZ37qikyppEmV9MOR2QL8VeMcdsiqVO30MBC/8XoEfDVM7iyjHIh7A==}
@@ -2899,8 +2893,6 @@ snapshots:
 
   '@exodus/bytes@1.15.1': {}
 
-  '@fontsource-variable/archivo@5.3.1': {}
-
   '@fontsource-variable/bricolage-grotesque@5.3.2': {}
 
   '@fontsource-variable/fraunces@5.3.2': {}
@@ -2913,9 +2905,9 @@ snapshots:
 
   '@fontsource-variable/pixelify-sans@5.3.1': {}
 
-  '@fontsource-variable/schibsted-grotesk@5.3.1': {}
+  '@fontsource-variable/rubik@6.0.1': {}
 
-  '@fontsource/ibm-plex-mono@5.3.2': {}
+  '@fontsource-variable/schibsted-grotesk@5.3.1': {}
 
   '@fontsource/platypi@5.3.1': {}
 

@@ -43,6 +43,7 @@ import {
 } from '~/data/repos';
 import { trmnlPlugins } from '~/data/trmnl';
 
+import { PodiumHelmet } from './PodiumHelmet';
 import { SocialIcon, socials } from './socials';
 
 const githubPath = socials.find(({ name }) => name === 'GitHub')!.path;
@@ -123,11 +124,11 @@ export function Howzit() {
 }
 
 const exampleTopFive = [
-  { position: 'P1', driver: 'NOR', team: '#ff8000' },
-  { position: 'P2', driver: 'PIA', team: '#ff8000' },
-  { position: 'P3', driver: 'ANT', team: '#27f4d2' },
-  { position: 'P4', driver: 'RUS', team: '#27f4d2' },
-  { position: 'P5', driver: 'VER', team: '#3671c6' },
+  { driver: 'NOR', team: '#f47600' },
+  { driver: 'PIA', team: '#f47600', chin: true },
+  { driver: 'ANT', team: '#00d7b6', chin: true },
+  { driver: 'RUS', team: '#00d7b6' },
+  { driver: 'VER', team: '#4781d7' },
 ];
 
 export function GrandPrixPicks() {
@@ -142,14 +143,17 @@ export function GrandPrixPicks() {
       </div>
       <h2>Predict the F1 Top 5, session by session.</h2>
       <p className="eg">An example top five</p>
-      <ul className="grid">
-        {exampleTopFive.map(({ position, driver, team }) => (
-          <li key={position} style={{ '--t': team } as CSSProperties}>
-            <small>{position}</small>
-            <b>{driver}</b>
+      <ol className="podium">
+        {exampleTopFive.map(({ driver, team, chin }, index) => (
+          <li key={driver}>
+            <PodiumHelmet fill={team} chin={chin} />
+            <div style={{ '--t': team } as CSSProperties}>
+              <small>{index + 1}</small>
+              <b>{driver}</b>
+            </div>
           </li>
         ))}
-      </ul>
+      </ol>
       <div className="phones">
         <Phone
           src={gppTop5}
@@ -159,12 +163,12 @@ export function GrandPrixPicks() {
       </div>
       <div className="facts">
         <a className="go" href="https://grandprixpicks.com">
-          <span>Play it</span>
+          Play it
         </a>
         <StoreBadges appStore={links.gppAppStore} />
         <span>Android in beta.</span>
       </div>
-      <div className="cheq" aria-hidden="true" />
+      <div className="kerb" aria-hidden="true" />
     </section>
   );
 }

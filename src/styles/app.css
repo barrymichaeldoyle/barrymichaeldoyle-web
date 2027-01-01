@@ -3,16 +3,13 @@
  * type, so the rules below are grouped by project rather than by component.
  */
 @import '@fontsource-variable/bricolage-grotesque/opsz.css';
-@import '@fontsource-variable/archivo/wght.css';
-@import '@fontsource-variable/archivo/wght-italic.css';
 @import '@fontsource-variable/fraunces/wght.css';
 @import '@fontsource-variable/fredoka/wght.css';
 @import '@fontsource-variable/inter/wght.css';
 @import '@fontsource-variable/noto-sans/wght.css';
 @import '@fontsource-variable/pixelify-sans/wght.css';
+@import '@fontsource-variable/rubik/wght.css';
 @import '@fontsource-variable/schibsted-grotesk/wght.css';
-@import '@fontsource/ibm-plex-mono/latin-400.css';
-@import '@fontsource/ibm-plex-mono/latin-500.css';
 @import '@fontsource/platypi/latin-600.css';
 @import '@fontsource/press-start-2p/latin-400.css';
 *,
@@ -554,77 +551,119 @@ a.src {
 
 /* ---------- Grand Prix Picks ---------- */
 .gpp {
-  --accent: #101113;
-  --link-ink: #d4ff3f;
-  background: #d4ff3f;
-  color: #101113;
-  font-family: 'Archivo Variable', sans-serif;
+  --accent: #d4ff3f;
+  --link-ink: #0d0c08;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 45%, #3a3a1c, #1b1911 70%) #1b1911;
+  color: #fff6dc;
+  font-family: 'Rubik Variable', sans-serif;
+}
+/* Two floodlights. */
+.gpp::before,
+.gpp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(230 255 138 / 0.15), transparent 85%);
+  clip-path: polygon(2% 0, 12% 0, 60% 100%, 16% 100%, 0 50%, 0 0);
+}
+.gpp::after {
+  transform: scaleX(-1);
 }
 .gpp .brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-weight: 600;
+  font-weight: 800;
   font-size: 20px;
   letter-spacing: -0.02em;
 }
 .gpp .brand img {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
 }
 .gpp h2 {
   margin-top: clamp(24px, 5vh, 56px);
-  font-size: clamp(2.6rem, 7.4vw, 6rem);
-  line-height: 0.95;
-  font-weight: 600;
-  letter-spacing: -0.04em;
+  font-size: clamp(2.6rem, 6.6vw, 5.4rem);
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: #d4ff3f;
+  text-shadow: 0 0.055em 0 #0d0c08;
   max-width: 11ch;
   position: relative;
   z-index: 2;
 }
 .gpp .eg {
   margin-top: clamp(24px, 4vh, 44px);
-  font:
-    500 13px/1 'IBM Plex Mono',
-    monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  opacity: 0.7;
+  font-size: 15px;
+  font-weight: 500;
+  color: #cfc6a9;
   position: relative;
   z-index: 2;
 }
-.gpp .grid {
+.gpp .podium {
   display: flex;
-  flex-wrap: wrap;
+  align-items: flex-end;
   gap: 8px;
-  margin-top: 12px;
-  max-width: 760px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  max-width: 560px;
   position: relative;
   z-index: 2;
 }
-.gpp .grid li {
-  background: #101113;
-  color: #f2f2f0;
-  transform: skewX(-12deg);
-  padding: 12px 26px 12px 22px;
-  border-left: 4px solid var(--t);
-  min-width: 128px;
+.gpp .podium li {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
-.gpp .grid li > * {
+.gpp .podium svg {
   display: block;
-  transform: skewX(12deg);
+  width: 78%;
+  margin-bottom: -8px;
 }
-.gpp .grid small {
-  font:
-    400 13px/1 'IBM Plex Mono',
-    monospace;
-  color: #b7c7e1;
+.gpp .podium div {
+  width: 100%;
+  height: var(--h);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: var(--t);
+  color: #0d0c08;
+  border: 4px solid #0d0c08;
+  border-radius: 16px;
+  box-shadow: inset 0 -7px 0 rgb(13 12 8 / 0.2);
+  font-weight: 900;
+  line-height: 1;
 }
-.gpp .grid b {
-  font-size: 32px;
-  font-weight: 600;
+.gpp .podium li:nth-child(1) {
+  --h: 150px;
+}
+.gpp .podium li:nth-child(2) {
+  --h: 134px;
+}
+.gpp .podium li:nth-child(3) {
+  --h: 120px;
+}
+.gpp .podium li:nth-child(4) {
+  --h: 107px;
+}
+.gpp .podium li:nth-child(5) {
+  --h: 95px;
+}
+.gpp .podium small {
+  font-size: 16px;
+}
+.gpp .podium b {
+  font-size: clamp(17px, 2vw, 25px);
+  font-weight: 900;
   letter-spacing: -0.02em;
-  margin-top: 6px;
 }
 .gpp .phones {
   position: absolute;
@@ -637,8 +676,8 @@ a.src {
 .gpp .phones img {
   width: clamp(200px, 21vw, 310px);
   border-radius: 38px;
-  border: 8px solid #101113;
-  box-shadow: 0 40px 60px -30px rgba(16, 17, 19, 0.6);
+  border: 8px solid #0d0c08;
+  outline: 2px solid #4a4632;
 }
 .gpp .phones img:first-child {
   transform: translateY(90px) rotate(-4deg);
@@ -648,49 +687,43 @@ a.src {
 }
 .gpp .facts {
   max-width: min(100%, 640px);
-  font:
-    500 14px/1.4 'IBM Plex Mono',
-    monospace;
-  border-top: 1px solid rgba(16, 17, 19, 0.35);
-  padding-top: 18px;
+  font-size: 15px;
+  font-weight: 500;
+  padding-bottom: 20px;
 }
-.gpp .cheq {
+.gpp .kerb {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 20px;
-  background: conic-gradient(
-      #101113 25%,
-      transparent 0 50%,
-      #101113 0 75%,
-      transparent 0
-    )
-    0 0/20px 20px;
+  height: 22px;
+  border-top: 4px solid #0d0c08;
+  background: repeating-linear-gradient(
+    90deg,
+    #d63f3f 0 46px,
+    #cfc6a9 46px 92px
+  );
+  z-index: 2;
 }
 .gpp .go {
-  font:
-    italic 900 15px/1 'Archivo Variable',
-    sans-serif;
-  text-transform: uppercase;
-  --go: #101113;
-  --go-ink: #d4ff3f;
-  padding: 12px 18px;
-  letter-spacing: -0.01em;
-}
-/* All capitals, so the label is centred on the capitals themselves rather
-   than on a line box that leaves room for descenders. */
-.gpp .go span {
-  display: block;
-  text-box: trim-both cap alphabetic;
+  --go: #d4ff3f;
+  --go-ink: #0d0c08;
+  font-size: 18px;
+  font-weight: 900;
+  padding: 10px 24px 16px;
+  border: 4px solid #0d0c08;
+  border-radius: 16px;
+  background-image: linear-gradient(#8fb01c, #8fb01c);
+  background-position: bottom;
+  background-size: 100% 6px;
+  background-repeat: no-repeat;
 }
 @media (max-width: 1000px) {
-  .gpp .facts {
-    max-width: none;
-  }
   /* The phones go last and run off the bottom, so the button stays clear. */
   .gpp .facts {
+    max-width: none;
     margin-top: clamp(28px, 5vh, 44px);
+    padding-bottom: 0;
   }
   .gpp .phones {
     order: 1;
@@ -702,21 +735,6 @@ a.src {
   }
   .gpp .phones img {
     width: 44vw;
-  }
-}
-@media (max-width: 480px) {
-  /* Three and two, so the fifth tile is not left alone on a row. */
-  .gpp .grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    margin-left: 6px;
-  }
-  .gpp .grid li {
-    min-width: 0;
-    padding: 10px 10px 10px 12px;
-  }
-  .gpp .grid b {
-    font-size: 24px;
   }
 }
 
@@ -2155,26 +2173,6 @@ a.src {
   align-items: center;
   justify-content: center;
 }
-/* Five picks stay in one row until there is room for the wide tiles. */
-@media (min-width: 481px) and (max-width: 760px) {
-  .gpp .grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    margin-inline: 6px;
-  }
-  .gpp .grid li {
-    min-width: 0;
-    padding: 10px 10px 10px 12px;
-  }
-  .gpp .grid b {
-    font-size: 24px;
-  }
-}
-@media (max-width: 480px) {
-  .gpp .grid {
-    margin-inline: 6px;
-  }
-}
 @media (max-width: 700px) {
   /* The button comes before the phone, next to the copy it belongs to. */
   .disp .facts {
@@ -2212,22 +2210,11 @@ a.src {
 }
 
 /* ---------- Mid-width refinements ---------- */
-/* Beside the phones, the five picks share whatever width is left. */
+/* Beside the phones, the podium takes whatever width is left. */
 @media (min-width: 1001px) and (max-width: 1500px) {
-  .gpp .grid,
+  .gpp .podium,
   .gpp .facts {
-    max-width: min(640px, calc(100% - 47vw));
-  }
-  .gpp .grid {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-  }
-  .gpp .grid li {
-    min-width: 0;
-    padding: 10px 10px 10px 12px;
-  }
-  .gpp .grid b {
-    font-size: 24px;
+    max-width: min(560px, calc(100% - 47vw));
   }
 }
 @media (min-width: 601px) and (max-width: 1000px) {
