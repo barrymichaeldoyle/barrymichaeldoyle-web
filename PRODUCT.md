@@ -27,8 +27,8 @@ real they can open.
 
 The site is a workshop, not a CV. Its content is the work itself, ordered by
 real activity: the projects with the most recent commits come first, and that
-order changes on its own as Barry's focus moves between projects. No single
-project is the headline.
+order changes on its own as Barry's focus moves between projects. Chess Boxing
+is pinned above them for its launch.
 
 ## Operating Context
 
@@ -82,7 +82,8 @@ project is the headline.
 1. The work is the content. Show the things, not claims about the person.
 2. Stay current without effort. Anything that can come from real activity
    should, so the site never goes stale between hand-written updates.
-3. No headline project. The order follows where the work actually is.
+3. The order follows where the work actually is. The one exception is Chess
+   Boxing, which Barry pinned to the top for its launch.
 4. Nothing employer-shaped. No titles, timelines or company names.
 5. Written parts sound like one person talking.
 

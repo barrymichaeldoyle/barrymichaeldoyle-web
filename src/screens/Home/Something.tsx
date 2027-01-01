@@ -37,7 +37,7 @@ function glide(event: MouseEvent<HTMLAnchorElement>, id: string) {
   history.pushState(null, '', `#${id}`);
 }
 
-/** The word "something", one linked letter per project. */
+/** "something!", one linked character per project. */
 export function Something() {
   // Back restores scroll position, but browsers can leave keyboard focus
   // thousands of pixels away in the project the visitor just left.

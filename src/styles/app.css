@@ -770,6 +770,130 @@ a.src {
   }
 }
 
+/* ---------- Chess Boxing: Barry's pick, so it is pinned to the top ---------- */
+.cb {
+  --accent: #f4b41a;
+  background: #2b2140;
+  color: #fff1d6;
+  font-family: 'Noto Sans Variable', system-ui, sans-serif;
+}
+.cb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    50% 70% at 78% 0%,
+    rgba(244, 180, 26, 0.2),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+.cb .brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.cb .brand img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.cb .src {
+  color: #c3b4d6;
+}
+.cb .in {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
+  margin-top: clamp(28px, 4vh, 48px);
+}
+.cb h2 {
+  font-size: clamp(2.6rem, 4.3vw, 5rem);
+  line-height: 1.02;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+.cb h2 span {
+  display: block;
+  text-wrap: balance;
+}
+.cb h2 span + span {
+  margin-top: 0.3em;
+}
+.cb h2 em {
+  font-style: normal;
+  color: #f4b41a;
+}
+.cb .lead {
+  margin-top: 28px;
+  max-width: 36ch;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.45;
+  color: #e6daea;
+}
+.cb .facts {
+  margin-top: 0;
+  padding-top: 32px;
+  font-size: 16px;
+  color: #e6daea;
+}
+.cb .go {
+  --go: #f4b41a;
+  --go-ink: #231b2e;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+/* The board, then the fight a little lower, like the two lines of the heading. */
+.cb .shots {
+  --w: min(21vw, 340px, 36svh);
+  display: flex;
+  gap: clamp(12px, 1.8vw, 28px);
+  align-items: flex-start;
+}
+.cb .shots > * {
+  display: block;
+  flex: none;
+  width: var(--w);
+  height: auto;
+  aspect-ratio: 9 / 16;
+  border: 4px solid #231b2e;
+  border-radius: 20px;
+  background: #231b2e;
+}
+.cb .shots video {
+  margin-top: 48px;
+}
+@media (max-width: 1000px) {
+  .cb .in {
+    grid-template-columns: 1fr;
+  }
+  .cb .shots {
+    --w: min(calc(50% - 6px), 320px);
+  }
+  .cb .shots video {
+    margin-top: 32px;
+  }
+}
+/* Two halves would be too small to watch, so the trailer stands alone. */
+@media (max-width: 600px) {
+  .cb .shots {
+    --w: min(100%, 320px);
+  }
+  .cb .shots img {
+    display: none;
+  }
+  .cb .shots video {
+    margin: 0 auto;
+  }
+}
+
 /* ---------- Howzit ---------- */
 .howzit {
   --accent: #ff7a2e;

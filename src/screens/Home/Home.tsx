@@ -7,6 +7,7 @@ import { type ProjectId } from '~/data/repos';
 
 import { NameMark } from './NameMark';
 import {
+  ChessBoxing,
   Dispatchlet,
   Flint,
   GrandPrixPicks,
@@ -115,6 +116,8 @@ export function HomeScreen() {
           </p>
         </div>
       </section>
+
+      <ChessBoxing />
 
       {rankedProjects(activity).map((id) => {
         const Section = sections[id];

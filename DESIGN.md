@@ -23,7 +23,7 @@ Used for the hero, the footer, the fixed name and the not-found page.
   icons beside it. Only the mentions remain below the rule.
 - The photo is small, in a round frame with a white ring. A new photo should
   keep a blue background in the same range.
-- The word "something" is spelled by nine tiles, one per project
+- "something!" is spelled by ten tiles, one per project
   of his own, each letter in that project's typeface and colours. Each tile
   links to its section and glides there. The letters are outlines in
   `src/screens/Home/letters.ts`; when a project is added or dropped, the word
@@ -43,6 +43,7 @@ product before changing one.
 
 | Section          | Ground                     | Accent                            | Type                          |
 | ---------------- | -------------------------- | --------------------------------- | ----------------------------- |
+| Chess Boxing     | purple `#2b2140`           | mustard `#f4b41a`, red `#e5383b`  | Noto Sans, 800                |
 | Howzit           | `#000`                     | orange `#ff7a2e`, green `#a8f000` | system sans, 800              |
 | Grand Prix Picks | night `#1b1911`            | lime `#d4ff3f`                    | Rubik                         |
 | Offline Sudoku   | `#ffe68e`                  | green `#103624`                   | Fredoka                       |
@@ -58,6 +59,8 @@ product before changing one.
 
 - Sections are ordered by recent focus, read from GitHub. The page never
   explains the ordering.
+- Chess Boxing is pinned to the top, above the ranked projects, because Barry
+  asked for it there.
 - Flint is a role, not a project, so it has a fixed place after the projects.
 - Every section has one main action and a line of facts beside it.
 - Where a project's code lives sits at the right end of the section's header

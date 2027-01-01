@@ -1,6 +1,9 @@
 import { Link } from '@tanstack/react-router';
 import { type CSSProperties } from 'react';
 import boilerRoom from '~/assets/boiler_room.png';
+import bonkChess from '~/assets/bonk-chess.webp';
+import bonkIcon from '~/assets/bonk-icon.webp';
+import bonkVideoPoster from '~/assets/bonk-video-poster.jpg';
 import bufferCommit from '~/assets/buffer-commit-lockup.svg';
 import cafeteriaDepths from '~/assets/cafeteria_depths.png';
 import deskCrawler from '~/assets/dc-screen.webp';
@@ -73,6 +76,60 @@ function Phone({ src, alt }: { src: string; alt: string }) {
       loading="lazy"
       decoding="async"
     />
+  );
+}
+
+/** Barry's pick for the top of the page, above the ranked projects. */
+export function ChessBoxing() {
+  return (
+    <section className="panel cb" id="chess-boxing">
+      <div className="hd">
+        <div className="brand">
+          <img src={bonkIcon} alt="" width={256} height={256} />
+          Chess Boxing: Rooks &amp; Hooks
+        </div>
+        <span className="src closed">Closed source</span>
+      </div>
+      <div className="in">
+        <div className="say">
+          <h2>
+            <span>This is chess.</span>{' '}
+            <span>
+              This is <em>also</em> chess.
+            </span>
+          </h2>
+          <p className="lead">
+            Play chess until the bell rings, pick a card, then get punched. Win
+            by checkmate or by knockout.
+          </p>
+          <div className="facts">
+            <Link className="go" to="/bonk/">
+              See the game
+            </Link>
+            <span>Coming soon to iPhone and Android.</span>
+          </div>
+        </div>
+        <div className="shots">
+          <img
+            src={bonkChess}
+            alt="A chess board partly hidden by black eyes, with some pieces turned into question marks"
+            width={540}
+            height={960}
+            decoding="async"
+          />
+          <video
+            src="/videos/chess-boxing.mp4"
+            poster={bonkVideoPoster}
+            width={720}
+            height={1280}
+            controls
+            playsInline
+            preload="none"
+            aria-label="Chess Boxing trailer, 22 seconds: a chess move, a bell, then a knockout"
+          />
+        </div>
+      </div>
+    </section>
   );
 }
 
