@@ -31,6 +31,9 @@
       "!/*.png",
       "!/*.webp",
       "!/*.svg",
+      // Chess Boxing looks here if its server is ever gone. The worker would
+      // redirect it, so the file has to be served as it is.
+      "!/bonk/server.json",
       "!/app-ads.txt",
       "!/robots.txt",
       "!/sitemap.xml",

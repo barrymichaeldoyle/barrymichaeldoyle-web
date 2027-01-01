@@ -103,9 +103,9 @@ export function ChessBoxing() {
             by checkmate or by knockout.
           </p>
           <div className="facts">
-            <Link className="go" to="/bonk/">
+            <a className="go" href="https://chessbox.ing/">
               See the game
-            </Link>
+            </a>
             <span>Coming soon to iPhone and Android.</span>
           </div>
         </div>

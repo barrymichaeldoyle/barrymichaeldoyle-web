@@ -2,6 +2,7 @@ import handler, { createServerEntry } from '@tanstack/react-start/server-entry';
 import { env } from 'cloudflare:workers';
 import { byteRange } from '~/lib/byteRange';
 import { canonicalRedirectUrl } from '~/lib/canonicalUrl';
+import { movedPageUrl } from '~/lib/movedPages';
 import { isRetiredPath } from '~/lib/retiredPaths';
 
 const securityHeaders = {
@@ -24,6 +25,11 @@ const httpsOnlyHeaders = {
 export default createServerEntry({
   async fetch(request) {
     const isHttps = new URL(request.url).protocol === 'https:';
+
+    const movedUrl = movedPageUrl(new URL(request.url).pathname);
+    if (movedUrl) {
+      return Response.redirect(movedUrl, isHttps ? 301 : 307);
+    }
 
     const redirectUrl = canonicalRedirectUrl(request.url);
     if (redirectUrl) {
