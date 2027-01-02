@@ -64,7 +64,7 @@ product before changing one.
 - It is the top of chessbox.ing: the logo over a full-width ring, with a live
   fight that visitors can join (`src/screens/Home/arena`). A still picture
   stands in until the fight loads, and for reduced motion. The trailer opens
-  over the page.
+  over the page: its phone swings up into place, and drops away when closed.
 - Flint is a role, not a project, so it has a fixed place after the projects.
 - Every section has one main action and a line of facts beside it.
 - Where a project's code lives sits at the right end of the section's header

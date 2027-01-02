@@ -20,6 +20,18 @@ export function ChessBoxing() {
     video.current?.play().catch(() => {});
   }
 
+  // The dialog leaves the page the moment it closes, so it drops away first.
+  async function closeTrailer() {
+    const dialog = trailer.current;
+    if (!dialog?.open || 'closing' in dialog.dataset) return;
+    dialog.dataset.closing = '';
+    video.current?.pause();
+    await Promise.allSettled(
+      dialog.getAnimations({ subtree: true }).map((each) => each.finished)
+    );
+    dialog.close();
+  }
+
   return (
     <section className="panel cb" id="chess-boxing">
       <span className="src closed">Closed source</span>
@@ -50,26 +62,34 @@ export function ChessBoxing() {
       <dialog
         ref={trailer}
         aria-label="Chess Boxing trailer"
-        onClose={() => video.current?.pause()}
+        onCancel={(event) => {
+          event.preventDefault();
+          void closeTrailer();
+        }}
+        onClose={(event) => {
+          delete event.currentTarget.dataset.closing;
+          video.current?.pause();
+        }}
         onClick={(event) => {
           // A click on the dialog itself is a click outside the video.
-          if (event.target === event.currentTarget) event.currentTarget.close();
+          if (event.target === event.currentTarget) void closeTrailer();
         }}
       >
         <video
           ref={video}
-          src="/videos/chess-boxing.mp4"
+          src="/videos/chess-boxing-trailer.mp4"
           poster={trailerPoster}
           width={720}
           height={1280}
           controls
+          loop
           playsInline
           preload="none"
-          aria-label="22 seconds: a chess move, a bell, then a knockout"
+          aria-label="27 seconds: mate in one, a bell, a concussion, then a knockout"
         />
-        <form method="dialog">
-          <button type="submit">Close</button>
-        </form>
+        <button type="button" onClick={() => void closeTrailer()}>
+          Close
+        </button>
       </dialog>
     </section>
   );
