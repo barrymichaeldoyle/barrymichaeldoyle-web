@@ -27,7 +27,8 @@ Used for the hero, the footer, the fixed name and the not-found page.
   of his own, each letter in that project's typeface and colours. Each tile
   links to its section and glides there. The letters are outlines in
   `src/screens/Home/letters.ts`; when a project is added or dropped, the word
-  has to be rethought. The X and LinkedIn banners use the same tiles.
+  has to be rethought. The X, LinkedIn and YouTube banners use the
+  same tiles.
 - A hovered tile glows from behind the row, so the glow never covers the
   letters beside it. A dark tile also takes a tint of its own ink.
 - The favicon and `public/apple-touch-icon.png` are the B of the name over four

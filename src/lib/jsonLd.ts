@@ -10,7 +10,7 @@ function personEntityJsonLd() {
     image: `${SITE_URL}/profile.png`,
     jobTitle: 'Software Engineer',
     description: BIO,
-    sameAs: [links.github, links.linkedin, links.twitter],
+    sameAs: [links.github, links.linkedin, links.twitter, links.youtube],
   };
 }
 
