@@ -18,6 +18,8 @@ export const links = {
   sudokuPlayStore:
     'https://play.google.com/store/apps/details?id=com.barrymichaeldoyle.sudokuoffline',
   gppAppStore: 'https://apps.apple.com/app/grand-prix-picks/id6810265048',
+  gppPlayStore:
+    'https://play.google.com/store/apps/details?id=com.barrymichaeldoyle.grandprixpicks',
   sudokuSite: 'https://barrymichaeldoyle.github.io/sudoku-offline/',
   sudokuRepo: 'https://github.com/barrymichaeldoyle/sudoku-offline',
 } as const;

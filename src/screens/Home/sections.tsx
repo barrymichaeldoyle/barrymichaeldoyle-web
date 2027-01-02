@@ -170,8 +170,10 @@ export function GrandPrixPicks() {
         <a className="go" href="https://grandprixpicks.com">
           Play it
         </a>
-        <StoreBadges appStore={links.gppAppStore} />
-        <span>Android in beta.</span>
+        <StoreBadges
+          appStore={links.gppAppStore}
+          playStore={links.gppPlayStore}
+        />
       </div>
       <div className="kerb" aria-hidden="true" />
     </section>
