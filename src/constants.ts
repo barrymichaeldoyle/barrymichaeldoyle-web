@@ -12,6 +12,7 @@ export const links = {
   github: 'https://github.com/barrymichaeldoyle',
   linkedin: 'https://www.linkedin.com/in/barry-michael-doyle-11369683/',
   twitter: 'https://x.com/barrymdoyle',
+  youtube: 'https://www.youtube.com/@BarryMichaelDoyle',
   email: 'mailto:barry@barrymichaeldoyle.com',
   sudokuAppStore: 'https://apps.apple.com/app/offline-sudoku/id6782209083',
   sudokuPlayStore:
